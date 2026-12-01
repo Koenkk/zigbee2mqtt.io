@@ -33,6 +33,8 @@ pageClass: device-page
 ## Options
 *[How to use device type specific configuration](../guide/configuration/devices-groups.md#specific-device-options)*
 
+* `filter_level_jumps`: Ignore false echoes by dropping levels jumping more than 5 cm, unless read steadily for 12 hours. Leave disabled for small or fast-changing tanks (e.g. filled by a pump) where the level would get stuck. Levels below zero, or above an exposed installation height, are always dropped (default false). The value must be `true` or `false`
+
 * `time_start`: Reply to Tuya-specific time synchronization requests: "1970" - Reply with seconds since 1970/01/01 (recommended, should stop the device from asking), "2000" - Reply with seconds since 2000/01/01 (use if the weekday is wrong with 1970), "off" - Don't reply (use if replying causes too much traffic). Default for this device: "off". The value must be one of `1970`, `2000`, `off`
 
 * `voltage_calibration`: Calibrates the voltage value (percentual offset), takes into effect on next report of device. The value must be a number.
@@ -83,7 +85,7 @@ The minimal value is `0` and the maximum value is `100`.
 The unit of this value is `%`.
 
 ### Liquid depth max (numeric)
-Distance from sensor to liquid surface.
+Maximum liquid depth, from the tank bottom up to the full level (the level percentage is relative to it).
 Value can be found in the published state on the `liquid_depth_max` property.
 It's not possible to read (`/get`) this value.
 To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"liquid_depth_max": VALUE}`.

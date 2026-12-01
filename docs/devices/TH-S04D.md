@@ -18,7 +18,7 @@ pageClass: device-page
 | Model | TH-S04D  |
 | Vendor  | [Aqara](/supported-devices/#v=Aqara)  |
 | Description | Climate Sensor W100 |
-| Exposes | thermostat_mode, climate (system_mode, fan_mode, occupied_heating_setpoint, local_temperature), PMTSD_from_W100_Data, battery, temperature, humidity, sensor, external_temperature, external_humidity, auto_hide_middle_line, high_temperature, low_temperature, high_humidity, low_humidity, sampling, period, temp_report_mode, temp_period, temp_threshold, humi_report_mode, humi_period, humi_threshold, identify, action |
+| Exposes | thermostat_mode, battery, climate (system_mode, occupied_heating_setpoint, local_temperature, fan_mode), PMTSD_from_W100_Data, temperature, humidity, sensor, external_temperature, external_humidity, auto_hide_middle_line, high_temperature, low_temperature, high_humidity, low_humidity, sampling, period, temp_report_mode, temp_period, temp_threshold, humi_report_mode, humi_period, humi_threshold, identify, action |
 | Picture | ![Aqara TH-S04D](https://www.zigbee2mqtt.io/images/devices/TH-S04D.png) |
 
 
@@ -84,6 +84,14 @@ This device supports OTA updates, for more information see [OTA updates](../guid
 
 * `max_target_temp`: Maximum target temperature for the thermostat (default: 30°C). The value must be a number with a minimum value of `-20` and with a maximum value of `60`
 
+* `thermostat_protocol`: Thermostat protocol: auto (default, detected from the firmware), legacy (PMTSD, older firmware) or ha (0x0174, newer firmware). The value must be one of `auto`, `legacy`, `ha`
+
+* `setpoint_step`: Target temperature step (default: 0.5°C). Only supported by newer firmware. The value must be a number with a minimum value of `0.1` and with a maximum value of `1`
+
+* `system_modes`: Modes offered by the thermostat (default: all). Firmware without this setting still offers them, they are then reverted. The value must be a list of `off`, `heat`, `cool`, `auto`
+
+* `fan_modes`: Fan modes offered by the thermostat (default: all), 'none' for no fan. Firmware without this setting still offers them, they are then reverted. The value must be a list of `auto`, `low`, `medium`, `high`, `none`
+
 * `temperature_calibration`: Calibrates the temperature value (absolute offset), takes into effect on next report of device. The value must be a number.
 
 * `temperature_precision`: Number of digits after decimal point for temperature, takes into effect on next report of device. This option can only decrease the precision, not increase it. The value must be a number with a minimum value of `0` and with a maximum value of `3`
@@ -104,8 +112,15 @@ To read (`/get`) the value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME
 To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"thermostat_mode": "VALUE"}`.
 If value equals `ON` thermostat mode is ON, if `OFF` OFF.
 
+### Battery (numeric)
+Remaining battery in %, can take up to 24 hours before reported.
+Value can be found in the published state on the `battery` property.
+It's not possible to read (`/get`) or write (`/set`) this value.
+The minimal value is `0` and the maximum value is `100`.
+The unit of this value is `%`.
+
 ### Climate 
-This climate device supports the following features: `system_mode`, `fan_mode`, `occupied_heating_setpoint`, `local_temperature`.
+This climate device supports the following features: `system_mode`, `occupied_heating_setpoint`, `local_temperature`, `fan_mode`.
 - `occupied_heating_setpoint`: Temperature setpoint. To control publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"occupied_heating_setpoint": VALUE}` where `VALUE` is the °C between `5` and `30`. To read send a message to `zigbee2mqtt/FRIENDLY_NAME/get` with payload `{"occupied_heating_setpoint": ""}`.
 - `local_temperature`: Current temperature measured on the device (in °C). To read send a message to `zigbee2mqtt/FRIENDLY_NAME/get` with payload `{"local_temperature": ""}`.
 - `system_mode`: Mode of this device. To control publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"system_mode": "VALUE"}` where `VALUE` is one of: `off`, `heat`, `cool`, `auto`. To read send a message to `zigbee2mqtt/FRIENDLY_NAME/get` with payload `{"system_mode": ""}`.
@@ -114,13 +129,6 @@ This climate device supports the following features: `system_mode`, `fan_mode`, 
 Latest PMTSD values sent by the W100 when manually changed, formatted as "YYYY-MM-DD HH:mm:ss_Px_Mx_Tx_Sx_Dx".
 Value can be found in the published state on the `PMTSD_from_W100_Data` property.
 It's not possible to read (`/get`) or write (`/set`) this value.
-
-### Battery (numeric)
-Remaining battery in %, can take up to 24 hours before reported.
-Value can be found in the published state on the `battery` property.
-It's not possible to read (`/get`) or write (`/set`) this value.
-The minimal value is `0` and the maximum value is `100`.
-The unit of this value is `%`.
 
 ### Temperature (numeric)
 Measured temperature value.

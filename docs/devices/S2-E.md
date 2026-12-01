@@ -18,7 +18,7 @@ pageClass: device-page
 | Model | S2-E  |
 | Vendor  | [Heiman](/supported-devices/#v=Heiman)  |
 | Description | Smart smoke alarm |
-| Exposes | battery, identify, temperature, smoke, battery_low, test, alarm_state, fault_state, muted, trigger_selftest, temporary_mute, heartbeat_indicator, interconnectable, smoke_level, smoke_unit, chamber_contamination, link_available, siren_for_automation_only, shielding_sensor_detection, temperature_offset, reported_packages, rejoin_count, reboot_count |
+| Exposes | battery, identify, temperature, smoke, battery_low, test, fault_state, muted, trigger_selftest, temporary_mute, heartbeat_indicator, interconnectable, smoke_level, smoke_unit, chamber_contamination, link_available, siren_for_automation_only, shielding_sensor_detection, temperature_offset, reported_packages, rejoin_count, reboot_count |
 | Picture | ![Heiman S2-E](https://www.zigbee2mqtt.io/images/devices/S2-E.png) |
 
 
@@ -84,13 +84,6 @@ Indicates whether the device is currently performing a test.
 Value can be found in the published state on the `test` property.
 It's not possible to read (`/get`) or write (`/set`) this value.
 If value equals `true` test is ON, if `false` OFF.
-
-### Alarm state (enum)
-It indicates the level of alarm states.
-Value can be found in the published state on the `alarm_state` property.
-To read (`/get`) the value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/get` with payload `{"alarm_state": ""}`.
-It's not possible to write (`/set`) this value.
-The possible values are: `normal`, `prealarm`, `alarmed`, `critical_alarm`.
 
 ### Fault state (text)
 Device fault status (normal or fault types)..

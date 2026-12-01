@@ -18,7 +18,7 @@ pageClass: device-page
 | Model | ZM16B  |
 | Vendor  | [Zemismart](/supported-devices/#v=Zemismart)  |
 | Description | Tubular motor |
-| Exposes | cover (state, position), motor_direction, cover_limit, battery |
+| Exposes | cover (state, position), motor_direction, cover_limit, battery, click_control |
 | Picture | ![Zemismart ZM16B](https://www.zigbee2mqtt.io/images/devices/ZM16B.png) |
 
 
@@ -36,6 +36,8 @@ pageClass: device-page
 * `invert_cover`: Inverts the reported cover position and the state derived from it, false: open=100,close=0, true: open=0,close=100 (default false). The value must be `true` or `false`
 
 * `time_start`: Reply to Tuya-specific time synchronization requests: "1970" - Reply with seconds since 1970/01/01 (recommended, should stop the device from asking), "2000" - Reply with seconds since 2000/01/01 (use if the weekday is wrong with 1970), "off" - Don't reply (use if replying causes too much traffic). Default for this device: "off". The value must be one of `1970`, `2000`, `off`
+
+* `data_query_interval`: Interval between Tuya datapoint queries (useful if your device does not automatically report data). Set to 0 or a negative value to disable polling. Default for this device: 43200. The value must be a number with a maximum value of `1728000`
 
 
 ## Exposes
@@ -67,4 +69,11 @@ To read (`/get`) the value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME
 It's not possible to write (`/set`) this value.
 The minimal value is `0` and the maximum value is `100`.
 The unit of this value is `%`.
+
+### Click control (enum)
+Step control.
+Value can be found in the published state on the `click_control` property.
+It's not possible to read (`/get`) this value.
+To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"click_control": "VALUE"}`.
+The possible values are: `up`, `down`.
 

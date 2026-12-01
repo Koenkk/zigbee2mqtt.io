@@ -18,7 +18,7 @@ pageClass: device-page
 | Model | ZM25TQ  |
 | Vendor  | [Zemismart](/supported-devices/#v=Zemismart)  |
 | Description | Tubular motor |
-| Exposes | cover (state, position), reverse_direction, motor_fault, upper_stroke_limit, middle_stroke_limit, lower_stroke_limit, motor_working_mode |
+| Exposes | cover (state, position), work_state, motor_fault, reverse_direction, motor_working_mode, upper_stroke_limit, middle_stroke_limit, lower_stroke_limit, remote_pairing |
 | Picture | ![Zemismart ZM25TQ](https://www.zigbee2mqtt.io/images/devices/ZM25TQ.png) |
 
 
@@ -46,6 +46,18 @@ To control this cover publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set`
 It's not possible to read (`/get`) this value.
 To change the position publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"position": VALUE}` where `VALUE` is a number between `0` and `100`.
 
+### Work state (enum)
+Direction of the last movement.
+Value can be found in the published state on the `work_state` property.
+It's not possible to read (`/get`) or write (`/set`) this value.
+The possible values are: `opening`, `closing`.
+
+### Motor fault (binary)
+Motor fault, reported while a limit is not set.
+Value can be found in the published state on the `motor_fault` property.
+It's not possible to read (`/get`) or write (`/set`) this value.
+If value equals `true` motor fault is ON, if `false` OFF.
+
 ### Reverse direction (enum)
 Reverse the motor direction.
 Value can be found in the published state on the `reverse_direction` property.
@@ -53,11 +65,12 @@ It's not possible to read (`/get`) this value.
 To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"reverse_direction": "VALUE"}`.
 The possible values are: `forward`, `back`.
 
-### Motor fault (binary)
-Motor Fault.
-Value can be found in the published state on the `motor_fault` property.
-It's not possible to read (`/get`) or write (`/set`) this value.
-If value equals `true` motor fault is ON, if `false` OFF.
+### Motor working mode (enum)
+Motor operating mode.
+Value can be found in the published state on the `motor_working_mode` property.
+It's not possible to read (`/get`) this value.
+To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"motor_working_mode": "VALUE"}`.
+The possible values are: `continuous`, `intermittently`.
 
 ### Upper stroke limit (enum)
 Set or Reset the upper stroke limit.
@@ -80,10 +93,10 @@ It's not possible to read (`/get`) this value.
 To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"lower_stroke_limit": "VALUE"}`.
 The possible values are: `SET`, `RESET`.
 
-### Motor working mode (enum)
-Motor operating mode.
-Value can be found in the published state on the `motor_working_mode` property.
+### Remote pairing (enum)
+Put the motor in remote pairing mode, then press up on the remote.
+Value will **not** be published in the state.
 It's not possible to read (`/get`) this value.
-To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"motor_working_mode": "VALUE"}`.
-The possible values are: `continuous`, `intermittently`.
+To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"remote_pairing": "VALUE"}`.
+The possible values are: `PAIR`.
 

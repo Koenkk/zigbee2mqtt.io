@@ -986,6 +986,20 @@ frontend:
 - Type: `boolean,null`
 - <span style="color: red">Restart required to be effective</span>
 
+### websocket_ping_interval
+
+Interval in seconds between WebSocket pings sent to connected frontend clients. Keeps the socket alive through reverse proxies that drop idle connections (for example Home Assistant Ingress, about 40 seconds). Set to 0 to disable.
+
+```yaml
+frontend:
+    websocket_ping_interval: 30
+```
+
+- Type: `number`
+- Default: `30`
+- Minimum: `0`
+- <span style="color: red">Restart required to be effective</span>
+
 ## groups
 
 #### friendly_name <span style="color: red">*</span>

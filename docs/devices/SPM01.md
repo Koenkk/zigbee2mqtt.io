@@ -18,7 +18,7 @@ pageClass: device-page
 | Model | SPM01  |
 | Vendor  | [Tuya](/supported-devices/#v=Tuya)  |
 | Description | Smart energy monitor for 1P+N system |
-| Exposes | voltage, power, current, energy, produced_energy |
+| Exposes | voltage, power, current, energy, produced_energy, faults |
 | Picture | ![Tuya SPM01](https://www.zigbee2mqtt.io/images/devices/SPM01.png) |
 
 
@@ -86,4 +86,8 @@ Total reverse active energy.
 Value can be found in the published state on the `produced_energy` property.
 It's not possible to read (`/get`) or write (`/set`) this value.
 The unit of this value is `kWh`.
+
+### Faults (list)
+List of current faults.
+Can be set by publishing to `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"faults": ["short_circuit", "surge", "overload", "leakage_current", "temperature", "fire", "high_power", "self_test", "over_current", "unbalance", "over_voltage", "under_voltage", "miss_phase", "outage", "magnetism", "credit", "no_balance"]}`
 

@@ -1,6 +1,6 @@
 ---
-title: "Custom devices (DiY) ZG-204ZL-z control via MQTT"
-description: "Integrate your Custom devices (DiY) ZG-204ZL-z via Zigbee2MQTT with whatever smart home infrastructure you are using without the vendor's bridge or gateway."
+title: "HOBEIAN ZG-204ZL-z control via MQTT"
+description: "Integrate your HOBEIAN ZG-204ZL-z via Zigbee2MQTT with whatever smart home infrastructure you are using without the vendor's bridge or gateway."
 addedAt: 2026-05-31T19:17:58
 pageClass: device-page
 ---
@@ -11,15 +11,15 @@ pageClass: device-page
 <!-- Do not use h1 or h2 heading within "## Notes"-Section. -->
 <!-- !!!! -->
 
-# Custom devices (DiY) ZG-204ZL-z
+# HOBEIAN ZG-204ZL-z
 
 |     |     |
 |-----|-----|
 | Model | ZG-204ZL-z  |
-| Vendor  | [Custom devices (DiY)](/supported-devices/#v=Custom%20devices%20(DiY))  |
+| Vendor  | [HOBEIAN](/supported-devices/#v=HOBEIAN)  |
 | Description | Luminance motion sensor (pvvx/ZigbeeTLc) |
-| Exposes | battery, occupancy, illuminance, power_on_behavior, pir_timeout |
-| Picture | ![Custom devices (DiY) ZG-204ZL-z](https://www.zigbee2mqtt.io/images/devices/ZG-204ZL-z.png) |
+| Exposes | battery, voltage, illuminance, occupancy, switch (state), power_on_behavior, pir_timeout, light_level, illuminance_threshold, illuminance_measurement_interval, illuminance_offset, illuminance_maximum, action |
+| Picture | ![HOBEIAN ZG-204ZL-z](https://www.zigbee2mqtt.io/images/devices/ZG-204ZL-z.png) |
 
 
 
@@ -38,9 +38,11 @@ This device supports OTA updates, for more information see [OTA updates](../guid
 
 * `illuminance_calibration`: Calibrates the illuminance value (percentual offset), takes into effect on next report of device. The value must be a number.
 
+* `illuminance_raw`: Expose the raw illuminance value. The value must be `true` or `false`
+
 * `no_occupancy_since`: Sends a message after the last time no occupancy (occupancy: false) was detected. When setting this for example to [10, 60] a `{"no_occupancy_since": 10}` will be sent after 10 seconds and a `{"no_occupancy_since": 60}` after 60 seconds. The value must be a list of numbers.
 
-* `illuminance_raw`: Expose the raw illuminance value. The value must be `true` or `false`
+* `state_action`: State actions will also be published as 'action' when true (default false). The value must be `true` or `false`
 
 
 ## Exposes
@@ -53,12 +55,12 @@ It's not possible to write (`/set`) this value.
 The minimal value is `0` and the maximum value is `100`.
 The unit of this value is `%`.
 
-### Occupancy (binary)
-Indicates whether the device detected occupancy.
-Value can be found in the published state on the `occupancy` property.
-To read (`/get`) the value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/get` with payload `{"occupancy": ""}`.
+### Voltage (numeric)
+Reported battery voltage in millivolts.
+Value can be found in the published state on the `voltage` property.
+To read (`/get`) the value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/get` with payload `{"voltage": ""}`.
 It's not possible to write (`/set`) this value.
-If value equals `true` occupancy is ON, if `false` OFF.
+The unit of this value is `mV`.
 
 ### Illuminance (numeric)
 Measured illuminance. 0 = too low to be measured.
@@ -67,18 +69,80 @@ To read (`/get`) the value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME
 It's not possible to write (`/set`) this value.
 The unit of this value is `lx`.
 
+### Occupancy (binary)
+Indicates whether the device detected occupancy.
+Value can be found in the published state on the `occupancy` property.
+To read (`/get`) the value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/get` with payload `{"occupancy": ""}`.
+It's not possible to write (`/set`) this value.
+If value equals `true` occupancy is ON, if `false` OFF.
+
+### Switch 
+The current state of this switch is in the published state under the `state` property (value is `ON` or `OFF`).
+To control this switch publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"state": "ON"}`, `{"state": "OFF"}` or `{"state": "TOGGLE"}`.
+To read the current state of this switch publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/get` with payload `{"state": ""}`.
+
+#### On with timed off
+When setting the state to ON, it might be possible to specify an automatic shutoff after a certain amount of time. To do this add an additional property `on_time` to the payload which is the time in seconds the state should remain on.
+Additionally an `off_wait_time` property can be added to the payload to specify the cooldown time in seconds when the switch will not answer to other on with timed off commands.
+Support depends on the switch firmware. Some devices might require both `on_time` and `off_wait_time` to work
+Examples : `{"state" : "ON", "on_time": 300}`, `{"state" : "ON", "on_time": 300, "off_wait_time": 120}`.
+
 ### Power on behavior (enum)
-Power-on behavior.
+Power-on behavior for state (remote On/Off enable).
 Value can be found in the published state on the `power_on_behavior` property.
 To read (`/get`) the value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/get` with payload `{"power_on_behavior": ""}`.
 To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"power_on_behavior": "VALUE"}`.
 The possible values are: `off`, `on`, `toggle`, `previous`.
 
 ### Pir timeout (numeric)
-PIR timeout in seconds.
+Occupancy hold time, 0 disables motion detection.
 Value can be found in the published state on the `pir_timeout` property.
 To read (`/get`) the value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/get` with payload `{"pir_timeout": ""}`.
 To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"pir_timeout": VALUE}`.
 The minimal value is `0` and the maximum value is `65535`.
 The unit of this value is `s`.
+
+### Light level (enum)
+Illuminance relative to the illuminance threshold.
+Value can be found in the published state on the `light_level` property.
+To read (`/get`) the value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/get` with payload `{"light_level": ""}`.
+It's not possible to write (`/set`) this value.
+The possible values are: `on_target`, `below_target`, `above_target`, `unknown`.
+
+### Illuminance threshold (numeric)
+On motion, "on" is only sent if the illuminance is not above this, 0 disables the check.
+Value can be found in the published state on the `illuminance_threshold` property.
+To read (`/get`) the value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/get` with payload `{"illuminance_threshold": ""}`.
+To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"illuminance_threshold": VALUE}`.
+The minimal value is `0` and the maximum value is `3576000`.
+The unit of this value is `lx`.
+
+### Illuminance measurement interval (numeric)
+Illuminance measurement interval.
+Value can be found in the published state on the `illuminance_measurement_interval` property.
+To read (`/get`) the value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/get` with payload `{"illuminance_measurement_interval": ""}`.
+To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"illuminance_measurement_interval": VALUE}`.
+The minimal value is `3` and the maximum value is `60`.
+The unit of this value is `s`.
+
+### Illuminance offset (numeric)
+Illuminance sensor zero calibration in raw ADC units.
+Value can be found in the published state on the `illuminance_offset` property.
+To read (`/get`) the value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/get` with payload `{"illuminance_offset": ""}`.
+To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"illuminance_offset": VALUE}`.
+The minimal value is `0` and the maximum value is `65535`.
+
+### Illuminance maximum (numeric)
+Reported illuminance at full scale.
+Value can be found in the published state on the `illuminance_maximum` property.
+To read (`/get`) the value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/get` with payload `{"illuminance_maximum": ""}`.
+To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"illuminance_maximum": VALUE}`.
+The minimal value is `0` and the maximum value is `65535`.
+The unit of this value is `lx`.
+
+### Action (enum)
+Triggered action (e.g. a button click).
+Value can be found in the published state on the `action` property.
+It's not possible to read (`/get`) or write (`/set`) this value.
+The possible values are: `on`, `off`, `toggle`.
 

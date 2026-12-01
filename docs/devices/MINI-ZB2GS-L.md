@@ -18,7 +18,7 @@ pageClass: device-page
 | Model | MINI-ZB2GS-L  |
 | Vendor  | [SONOFF](/supported-devices/#v=SONOFF)  |
 | Description | Zigbee dual-channel smart switch |
-| Exposes | switch (state), power_on_behavior, external_trigger_mode, detach_relay_mode, delayed_power_on_state_channel_1, delayed_power_on_state_channel_2, delayed_power_on_time, action |
+| Exposes | action, switch (state), power_on_behavior, external_trigger_mode, detach_relay_mode, delayed_power_on_state_channel_1, delayed_power_on_state_channel_2, delayed_power_on_time |
 | Picture | ![SONOFF MINI-ZB2GS-L](https://www.zigbee2mqtt.io/images/devices/MINI-ZB2GS-L.png) |
 
 
@@ -40,6 +40,12 @@ This device supports OTA updates, for more information see [OTA updates](../guid
 
 
 ## Exposes
+
+### Action (enum)
+Triggered action (e.g. a button click).
+Value can be found in the published state on the `action` property.
+It's not possible to read (`/get`) or write (`/set`) this value.
+The possible values are: `toggle_l1`, `toggle_l2`, `double_click_l1`, `double_click_l2`, `long_press_l1`, `long_press_l2`, `switch_on_l1`, `switch_on_l2`, `switch_off_l1`, `switch_off_l2`.
 
 ### Switch (l1 endpoint)
 The current state of this switch is in the published state under the `state_l1` property (value is `ON` or `OFF`).
@@ -127,10 +133,4 @@ To read (`/get`) the value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME
 To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"delayed_power_on_time_l2": VALUE}`.
 The minimal value is `0.5` and the maximum value is `3599.5`.
 The unit of this value is `seconds`.
-
-### Action (enum)
-Triggered action (e.g. a button click).
-Value can be found in the published state on the `action` property.
-It's not possible to read (`/get`) or write (`/set`) this value.
-The possible values are: `toggle_l1`, `toggle_l2`.
 

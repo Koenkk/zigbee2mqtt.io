@@ -18,7 +18,7 @@ pageClass: device-page
 | Model | EFEKTA_TDS_Monitor  |
 | Vendor  | [EFEKTA](/supported-devices/#v=EFEKTA)  |
 | Description | TDS Monitor with DS18B20 temperature sensor |
-| Exposes | temperature, tds, tds_coefficient, reading_interval, tds_offset, tx_radio_power |
+| Exposes | temperature, tds, salinity, sg, ec, osmotic_pressure, osmotic_pressure_engineering, water_type, tds_coefficient, reading_interval, tds_offset, tx_radio_power |
 | Picture | ![EFEKTA EFEKTA_TDS_Monitor](https://www.zigbee2mqtt.io/images/devices/EFEKTA_TDS_Monitor.png) |
 
 
@@ -51,6 +51,43 @@ Measured TDS value.
 Value can be found in the published state on the `tds` property.
 It's not possible to read (`/get`) or write (`/set`) this value.
 The unit of this value is `ppm`.
+
+### Salinity (numeric)
+Measured Salinity value.
+Value can be found in the published state on the `salinity` property.
+It's not possible to read (`/get`) or write (`/set`) this value.
+The unit of this value is `‰`.
+
+### Sg (numeric)
+Measured Specific Gravity value.
+Value can be found in the published state on the `sg` property.
+It's not possible to read (`/get`) or write (`/set`) this value.
+The unit of this value is `-`.
+
+### Ec (numeric)
+Measured Electrical Conductivity value.
+Value can be found in the published state on the `ec` property.
+It's not possible to read (`/get`) or write (`/set`) this value.
+The unit of this value is `µS/cm`.
+
+### Osmotic pressure (numeric)
+Measured Osmotic pressure value in bar.
+Value can be found in the published state on the `osmotic_pressure` property.
+It's not possible to read (`/get`) or write (`/set`) this value.
+The unit of this value is `bar`.
+
+### Osmotic pressure engineering (numeric)
+Measured Osmotic pressure engineering value in bar.
+Value can be found in the published state on the `osmotic_pressure_engineering` property.
+It's not possible to read (`/get`) or write (`/set`) this value.
+The unit of this value is `bar`.
+
+### Water type (enum)
+Water type.
+Value can be found in the published state on the `water_type` property.
+It's not possible to read (`/get`) this value.
+To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"water_type": "VALUE"}`.
+The possible values are: `Fresh Water`, `Sea Water`.
 
 ### Tds coefficient (enum)
 TDS coefficient.
