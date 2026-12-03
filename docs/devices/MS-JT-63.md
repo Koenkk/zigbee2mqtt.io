@@ -1,7 +1,7 @@
 ---
 title: "MoveSmart MS-JT-63 control via MQTT"
 description: "Integrate your MoveSmart MS-JT-63 via Zigbee2MQTT with whatever smart home infrastructure you are using without the vendor's bridge or gateway."
-addedAt: 2026-12-01T14:10:53.717Z
+addedAt: 2026-12-03T03:36:19.182Z
 pageClass: device-page
 ---
 
