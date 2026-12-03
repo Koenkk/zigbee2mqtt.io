@@ -47,7 +47,8 @@ Different light variants have identical ZigBee modelID `CCT light`.
 In consequence those devices can show up inaccurate.
 
 Variants with 2200-6500K color temperature range
-are the [503.91], [503.92], [503.93], [503.94], [503.95](./503.95.md) and [503.96]
+are the [503.91], [503.92], [503.93], [503.94], [503.95](./503.95.md) and [503.96].
+Other variants with the identical controller embedded will match accordingly.
 <!-- Notes END: Do not edit below this line -->
 
 
