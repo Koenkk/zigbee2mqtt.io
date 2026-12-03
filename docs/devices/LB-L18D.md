@@ -24,6 +24,17 @@ pageClass: device-page
 
 
 <!-- Notes BEGIN: You can edit here. Add "## Notes" headline if not already present. -->
+## Notes
+
+### Zone colors
+The lamp has 18 zones, zone 1 at the bottom. `segment_colors` sets them in one go; zones that are not listed, or set to black, are switched off:
+
+```json
+{"segment_colors": [{"segment": 1, "color": {"r": 255, "g": 0, "b": 0}}, {"segment": 18, "color": {"r": 0, "g": 0, "b": 255}}]}
+```
+
+### Scenes
+`scene` starts one of the lamp's 48 built-in scenes (0-47); it is empty while none runs, for example after `segment_colors`. The lamp does not report scenes started with its button or the Aqara app. To follow those, set the `scene_poll_interval` option, e.g. to 30 seconds, so Zigbee2MQTT reads the active scene regularly (default -1, disabled).
 
 
 <!-- Notes END: Do not edit below this line -->
