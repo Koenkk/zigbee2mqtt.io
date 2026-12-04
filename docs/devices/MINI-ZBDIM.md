@@ -26,18 +26,14 @@ pageClass: device-page
 <!-- Notes BEGIN: You can edit here. Add "## Notes" headline if not already present. -->
 ## Notes
 
-### Issues
+### Firmware
 
-#### Groups not supported
+The v1.0.7 update adds new features and fixes previously mentioned issues. (More info [in this thread](https://github.com/Koenkk/zigbee-OTA/pull/1402))
 
-This device can be added to groups, but it does **not** respond to any group commands. Tested on v1.0.5. Discussion in [this thread](https://github.com/Koenkk/zigbee2mqtt/discussions/31480)
-
-#### Inverted moving
-
-This device performs inverse effects on receipt of *Move*  
-(whether it's sent through Zigbee2MQTT, or a bound remote). Tested on version v1.0.5. Discussion in [this issue](https://github.com/Koenkk/zigbee2mqtt/issues/31463)
-
-For example `{"brightness_move": -40}` will start **increasing** the brightness (instead of decreasing it).
+> 1. Optimized turn-on response speed for faster light activation.
+> 2. Added the ability to switch to Single Momentary Switch mode by triple-clicking the device button.
+> 3. Added support for Groups cluster and On with Timed Off command.
+> 4. Added Manual Calibration mode with external switch and app-based brightness adjustment.
 <!-- Notes END: Do not edit below this line -->
 
 
