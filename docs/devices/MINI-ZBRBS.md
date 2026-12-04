@@ -26,7 +26,7 @@ pageClass: device-page
 <!-- Notes BEGIN: You can edit here. Add "## Notes" headline if not already present. -->
 ## Notes
 
-- Pairing the device is done by pressing the back button of the device for around 5 seconds.
+- Pairing the device is done by pressing the back button of the device for around 5 seconds. Or in build-in state pressing 5 times rapidly one of the two switches.
 - **Automatic calibration** can be triggered via Zigbee2MQTT by setting `motor_travel_calibration_action` to `start_automatic`. Alternatively, it can be initiated physically by holding the device button for around 10 seconds until the LED enters breathing mode; the device will then drive the motor through the full stroke automatically.
 - **Manual calibration** via Zigbee2MQTT:
   1. Set `motor_travel_calibration_action` to `start_manual` to begin.
