@@ -24,7 +24,12 @@ pageClass: device-page
 
 
 <!-- Notes BEGIN: You can edit here. Add "## Notes" headline if not already present. -->
-The pairing requires 19 steps, here's how to enter pairing mode: https://files.catbox.moe/r9gq6v.png
+## Notes
+
+### Pairing
+Entering pairing mode requires 19 steps. Follow the user manual:
+
+![TS0601_water_valve_pairing.png](../../docs/images/TS0601_water_valve_pairing.png)
 <!-- Notes END: Do not edit below this line -->
 
 
