@@ -1,0 +1,28 @@
+name: Prepare AERVOLA device image
+
+on:
+  push:
+    branches: [feat/aervola-device-image]
+permissions:
+  contents: write
+
+jobs:
+  rename:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - name: Copy existing official photo under new device model
+        run: |
+          set -euxo pipefail
+          test -f public/images/devices/AirWick_nRF52840.png
+          cp public/images/devices/AirWick_nRF52840.png public/images/devices/AERVOLA_nRF52840.png
+          test -s public/images/devices/AERVOLA_nRF52840.png
+          # Remove this temporary automation in the same commit, so the PR only adds the PNG.
+          rm .github/workflows/prepare-aervola-image.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "docs: add AERVOLA_nRF52840 device picture"
+          git push origin HEAD:feat/aervola-device-image
