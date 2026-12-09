@@ -32,6 +32,10 @@ Pair the plug to Zigbee2MQTT by pressing the pair button (small hole below the r
 The white light next to the button should flash four times times and then turn off.
 After a few seconds it turns back on and pulsate.
 When connected, the light turns off.
+
+### Issues
+The plug has a firmware bug which causes **occasional energy jumps**. It affects both v2.4.34 and v2.4.45. More info in [this issue](https://github.com/Koenkk/zigbee2mqtt/issues/25929#issuecomment-7552703471) 
+
 <!-- Notes END: Do not edit below this line -->
 
 
