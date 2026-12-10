@@ -45,6 +45,8 @@ The Device only provides an estimated CO2 value (aka eCO2) based on the two Sens
 
 * `voc_calibration`: Calibrates the voc value (absolute offset), takes into effect on next report of device. The value must be a number.
 
+* `voc_precision`: Number of digits after decimal point for voc, takes into effect on next report of device. This option can only decrease the precision, not increase it. The value must be a number with a minimum value of `0` and with a maximum value of `3`
+
 * `formaldehyd_calibration`: Calibrates the formaldehyd value (absolute offset), takes into effect on next report of device. The value must be a number.
 
 * `pm25_calibration`: Calibrates the pm25 value (absolute offset), takes into effect on next report of device. The value must be a number.

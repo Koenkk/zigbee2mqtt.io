@@ -1,6 +1,6 @@
 ---
-title: "Wirenboard WB-MSW-ZIGBEE v.3 control via MQTT"
-description: "Integrate your Wirenboard WB-MSW-ZIGBEE v.3 via Zigbee2MQTT with whatever smart home infrastructure you are using without the vendor's bridge or gateway."
+title: "Wiren Board WB-MSW-ZIGBEE v.3 control via MQTT"
+description: "Integrate your Wiren Board WB-MSW-ZIGBEE v.3 via Zigbee2MQTT with whatever smart home infrastructure you are using without the vendor's bridge or gateway."
 addedAt: 2021-12-31T16:51:16
 pageClass: device-page
 ---
@@ -11,15 +11,15 @@ pageClass: device-page
 <!-- Do not use h1 or h2 heading within "## Notes"-Section. -->
 <!-- !!!! -->
 
-# Wirenboard WB-MSW-ZIGBEE v.3
+# Wiren Board WB-MSW-ZIGBEE v.3
 
 |     |     |
 |-----|-----|
 | Model | WB-MSW-ZIGBEE v.3  |
-| Vendor  | [Wirenboard](/supported-devices/#v=Wirenboard)  |
+| Vendor  | [Wiren Board](/supported-devices/#v=Wiren%20Board)  |
 | Description | Wall-mounted multi sensor |
 | Exposes | temperature, humidity, occupancy, occupancy_level, co2, voc, noise, noise_detected, switch (state), noise_timeout, occupancy_timeout, temperature_offset, occupancy_sensitivity, noise_detect_level, co2_autocalibration, co2_manual_calibration, th_heater, illuminance |
-| Picture | ![Wirenboard WB-MSW-ZIGBEE v.3](https://www.zigbee2mqtt.io/images/devices/WB-MSW-ZIGBEE-v.3.png) |
+| Picture | ![Wiren Board WB-MSW-ZIGBEE v.3](https://www.zigbee2mqtt.io/images/devices/WB-MSW-ZIGBEE-v.3.png) |
 
 
 
@@ -132,6 +132,8 @@ This device supports OTA updates, for more information see [OTA updates](../guid
 * `co2_calibration`: Calibrates the co2 value (absolute offset), takes into effect on next report of device. The value must be a number.
 
 * `voc_calibration`: Calibrates the voc value (absolute offset), takes into effect on next report of device. The value must be a number.
+
+* `voc_precision`: Number of digits after decimal point for voc, takes into effect on next report of device. This option can only decrease the precision, not increase it. The value must be a number with a minimum value of `0` and with a maximum value of `3`
 
 * `illuminance_calibration`: Calibrates the illuminance value (percentual offset), takes into effect on next report of device. The value must be a number.
 

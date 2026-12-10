@@ -18,7 +18,7 @@ pageClass: device-page
 | Model | TS0601_thermostat_thermosphere  |
 | Vendor  | [Tuya](/supported-devices/#v=Tuya)  |
 | Description | ThermoSphere thermostat |
-| Exposes | climate (system_mode, current_heating_setpoint, local_temperature), sensor_mode, adaptive_start, max_temperature_limit, min_temperature_limit, boost, display_brightness, holiday_start_stop, holiday_temperature, frost_protection, switch_delay, power_rating, open_window_active, open_window_sensing_time, open_window_drop_limit, open_window_off_time |
+| Exposes | climate (system_mode, current_heating_setpoint, local_temperature), sensor_mode, adaptive_start, max_temperature_limit, min_temperature_limit, boost, display_brightness, holiday_start_stop, holiday_temperature, frost_protection, switch_delay, power_rating, open_window_active, open_window_sensing_time, open_window_drop_limit, open_window_off_time, schedule_monday, schedule_tuesday, schedule_wednesday, schedule_thursday, schedule_friday, schedule_saturday, schedule_sunday |
 | Picture | ![Tuya TS0601_thermostat_thermosphere](https://www.zigbee2mqtt.io/images/devices/TS0601_thermostat_thermosphere.png) |
 
 
@@ -156,4 +156,46 @@ It's not possible to read (`/get`) this value.
 To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"open_window_off_time": VALUE}`.
 The minimal value is `10` and the maximum value is `60`.
 The unit of this value is `minutes`.
+
+### Schedule monday (text)
+Schedule for monday, example: "06:00/19.0 09:00/16.0 16:00/25.0 23:30/16.0".
+Value can be found in the published state on the `schedule_monday` property.
+It's not possible to read (`/get`) this value.
+To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"schedule_monday": "VALUE"}`.
+
+### Schedule tuesday (text)
+Schedule for tuesday, example: "06:00/19.0 09:00/16.0 16:00/25.0 23:30/16.0".
+Value can be found in the published state on the `schedule_tuesday` property.
+It's not possible to read (`/get`) this value.
+To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"schedule_tuesday": "VALUE"}`.
+
+### Schedule wednesday (text)
+Schedule for wednesday, example: "06:00/19.0 09:00/16.0 16:00/25.0 23:30/16.0".
+Value can be found in the published state on the `schedule_wednesday` property.
+It's not possible to read (`/get`) this value.
+To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"schedule_wednesday": "VALUE"}`.
+
+### Schedule thursday (text)
+Schedule for thursday, example: "06:00/19.0 09:00/16.0 16:00/25.0 23:30/16.0".
+Value can be found in the published state on the `schedule_thursday` property.
+It's not possible to read (`/get`) this value.
+To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"schedule_thursday": "VALUE"}`.
+
+### Schedule friday (text)
+Schedule for friday, example: "06:00/19.0 09:00/16.0 16:00/25.0 23:30/16.0".
+Value can be found in the published state on the `schedule_friday` property.
+It's not possible to read (`/get`) this value.
+To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"schedule_friday": "VALUE"}`.
+
+### Schedule saturday (text)
+Schedule for saturday, example: "06:00/19.0 09:00/16.0 16:00/25.0 23:30/16.0".
+Value can be found in the published state on the `schedule_saturday` property.
+It's not possible to read (`/get`) this value.
+To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"schedule_saturday": "VALUE"}`.
+
+### Schedule sunday (text)
+Schedule for sunday, example: "06:00/19.0 09:00/16.0 16:00/25.0 23:30/16.0".
+Value can be found in the published state on the `schedule_sunday` property.
+It's not possible to read (`/get`) this value.
+To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"schedule_sunday": "VALUE"}`.
 

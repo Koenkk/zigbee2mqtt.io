@@ -18,7 +18,7 @@ pageClass: device-page
 | Model | TRVZB  |
 | Vendor  | [SONOFF](/supported-devices/#v=SONOFF)  |
 | Description | Zigbee thermostatic radiator valve |
-| Exposes | climate (occupied_heating_setpoint, local_temperature, local_temperature_calibration, system_mode, running_state), battery, timer_mode_target_temp, temporary_mode_duration, temporary_mode_select, child_lock, open_window, frost_protection_temperature, temperature_sensor_select, external_temperature_input, idle_steps, closing_steps, valve_opening_limit_voltage, valve_closing_limit_voltage, valve_motor_running_voltage, valve_opening_degree, valve_closing_degree, temperature_accuracy, weekly_schedule_sunday, weekly_schedule_monday, weekly_schedule_tuesday, weekly_schedule_wednesday, weekly_schedule_thursday, weekly_schedule_friday, weekly_schedule_saturday, smart_temperature_control |
+| Exposes | climate (occupied_heating_setpoint, local_temperature, local_temperature_calibration, system_mode, running_state), battery, timer_mode_target_temp, temporary_mode_duration, temporary_mode_select, child_lock, open_window, frost_protection_temperature, temperature_sensor_select, external_temperature_input, idle_steps, closing_steps, valve_opening_limit_voltage, valve_closing_limit_voltage, valve_motor_running_voltage, valve_opening_degree, valve_closing_degree, temperature_accuracy, weekly_schedule_sunday, weekly_schedule_monday, weekly_schedule_tuesday, weekly_schedule_wednesday, weekly_schedule_thursday, weekly_schedule_friday, weekly_schedule_saturday, smart_temperature_control, screen_orientation |
 | Picture | ![SONOFF TRVZB](https://www.zigbee2mqtt.io/images/devices/TRVZB.png) |
 
 
@@ -29,11 +29,11 @@ pageClass: device-page
 ### Pairing
 To pair the device you first need to have it powered, attached to the valve and displaying the temperature.
 
-If the device is showing `FS` or `RD` press the button on the top of the unit and it should now show `,,7`
+If the device is showing `FS` or `RD` press the button of the dial (rotatable knob to adjust temperature) on the top of the unit and it should now show `,,7`. Newer devices might show `iN` and `Ad` (when the calibration is performed) and will then show the temperature immediately.
 
 Once this stops flashing hold the top button for about 5 seconds at which point the unit should now show the temperature. (If the temperature does not show, the valve calibration might have failed. this can happen if you did not mount it properly. Then you need to remount the thermostat and start with the previous step.)
 
-Keep turning the dial counter-clockwise unil the display shows `OF` and finally hold down the top button for 3 seconds.
+Keep turning the dial counter-clockwise until the display shows `OF` and finally hold down the dial (top button) for 3 seconds.
 
 You should now see a flashing signal icon and it will try and pair.
 <!-- Notes END: Do not edit below this line -->
@@ -231,4 +231,11 @@ Value can be found in the published state on the `smart_temperature_control` pro
 To read (`/get`) the value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/get` with payload `{"smart_temperature_control": ""}`.
 To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"smart_temperature_control": VALUE}`.
 If value equals `true` smart temperature control is ON, if `false` OFF.
+
+### Screen orientation (enum)
+Select the display orientation..
+Value can be found in the published state on the `screen_orientation` property.
+To read (`/get`) the value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/get` with payload `{"screen_orientation": ""}`.
+To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"screen_orientation": "VALUE"}`.
+The possible values are: `standard`, `flipped`.
 

@@ -1,6 +1,6 @@
 ---
-title: "Tongou TOQCB2-80-2P control via MQTT"
-description: "Integrate your Tongou TOQCB2-80-2P via Zigbee2MQTT with whatever smart home infrastructure you are using without the vendor's bridge or gateway."
+title: "Chayo TOQCB2-80-2P control via MQTT"
+description: "Integrate your Chayo TOQCB2-80-2P via Zigbee2MQTT with whatever smart home infrastructure you are using without the vendor's bridge or gateway."
 addedAt: 2026-07-30T18:55:56
 pageClass: device-page
 ---
@@ -11,15 +11,15 @@ pageClass: device-page
 <!-- Do not use h1 or h2 heading within "## Notes"-Section. -->
 <!-- !!!! -->
 
-# Tongou TOQCB2-80-2P
+# Chayo TOQCB2-80-2P
 
 |     |     |
 |-----|-----|
 | Model | TOQCB2-80-2P  |
-| Vendor  | [Tongou](/supported-devices/#v=Tongou)  |
+| Vendor  | [Chayo](/supported-devices/#v=Chayo)  |
 | Description | Smart circuit breaker (2P) |
 | Exposes | switch (state), energy, power, voltage, current, temperature, voltage_a, voltage_b, voltage_c, power_a, power_b, power_c, current_a, current_b, current_c, last_event, over_current_setting, current_threshold, under_voltage_setting, under_voltage_threshold, over_voltage_setting, over_voltage_threshold, over_power_setting, over_power_threshold, temperature_setting, temperature_threshold, clear_fault, factory_reset, auto_reclosing |
-| Picture | ![Tongou TOQCB2-80-2P](https://www.zigbee2mqtt.io/images/devices/TOQCB2-80-2P.png) |
+| Picture | ![Chayo TOQCB2-80-2P](https://www.zigbee2mqtt.io/images/devices/TOQCB2-80-2P.png) |
 
 
 
@@ -34,6 +34,8 @@ pageClass: device-page
 *[How to use device type specific configuration](../guide/configuration/devices-groups.md#specific-device-options)*
 
 * `time_start`: Reply to Tuya-specific time synchronization requests: "1970" - Reply with seconds since 1970/01/01 (recommended, should stop the device from asking), "2000" - Reply with seconds since 2000/01/01 (use if the weekday is wrong with 1970), "off" - Don't reply (use if replying causes too much traffic). Default for this device: "off". The value must be one of `1970`, `2000`, `off`
+
+* `data_query_interval`: Interval between Tuya datapoint queries (useful if your device does not automatically report data). Set to 0 or a negative value to disable polling. Default for this device: 180. The value must be a number with a maximum value of `1728000`
 
 * `energy_calibration`: Calibrates the energy value (percentual offset), takes into effect on next report of device. The value must be a number.
 

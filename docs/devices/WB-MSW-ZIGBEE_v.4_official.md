@@ -50,6 +50,8 @@ This device supports OTA updates, for more information see [OTA updates](../guid
 
 * `voc_calibration`: Calibrates the voc value (absolute offset), takes into effect on next report of device. The value must be a number.
 
+* `voc_precision`: Number of digits after decimal point for voc, takes into effect on next report of device. This option can only decrease the precision, not increase it. The value must be a number with a minimum value of `0` and with a maximum value of `3`
+
 * `state_action`: State actions will also be published as 'action' when true (default false). The value must be `true` or `false`
 
 * `illuminance_raw`: Expose the raw illuminance value. The value must be `true` or `false`
@@ -225,7 +227,7 @@ To read (`/get`) the value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME
 It's not possible to write (`/set`) this value.
 
 ### Temperature offset (numeric)
-Offset subtracted from the raw temperature reading.
+Offset added to the raw temperature reading.
 Value can be found in the published state on the `temperature_offset` property.
 To read (`/get`) the value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/get` with payload `{"temperature_offset": ""}`.
 To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"temperature_offset": VALUE}`.

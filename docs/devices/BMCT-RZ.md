@@ -31,17 +31,17 @@ This device needs an zigbee-3.0 capable coordinator (will not work with cc2531-b
 ### Pairing
 To pair this device you have to install the device via its installation code. The installation code can be obtained by scanning the QR-code on the device with your smartphone. Then get the device into pairing mode. In zigbee2mqtt navigate to "Settings" --> "Tools" and click on "Add install code". Paste the code you got from the QR-code and confirm by clicking "OK", then ensure permit joining is active. Wait for your device to be joined.
 
+### Firmware
+With firmware 2.04.00, configuring the device fails, the switch type cannot be changed and the auto-off settings are missing. In this case, perform an OTA update and then reconfigure the device. Firmware 2.13.00 works.
 
-### Misc
-The device can operate in two modes. The operation mode is set after the initial pairing. Currently only Mode 1 works and is set by default. Mode 2 is not supported yet.
 
-Mode 1: On/Off
+### Configuration
+The device can operate either as an on/off relay (`switch`, default) or as an impulse relay (`pulsed`), e.g. for garage door openers. The device mode can be set via the frontend or by publishing `{"device_mode": "switch"}` or `{"device_mode": "pulsed"}` to `zigbee2mqtt/FRIENDLY_NAME/set`. Changing the device mode resets some of the other settings, so set it first.
 
-The device behaves in a similar way to a rocker switch. You can actively switch devices on/off using the connected switch (optional).
+In `pulsed` mode the relay switches on for the time set in `pulse_length` (0.5 to 20 seconds). Sending `ON` again or holding a connected button does not extend the pulse, while pressing the button again ends it early. Only use the switch types `button` or `none` in this mode.
 
-Mode 2: Pulse
-
-In this mode, the device behaves like a button. The circuit is briefly closed and the connected devices react to the short current pulse. A good example of this is stairwell lighting.
+### Factory reset
+To reset the device to factory settings, press and hold the device's system button until the device's LED starts flashing orange. Release the button and press and hold it again until the LED lights up green. Release the button.
 <!-- Notes END: Do not edit below this line -->
 
 

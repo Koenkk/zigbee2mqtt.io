@@ -18,7 +18,7 @@ pageClass: device-page
 | Model | TP-WGZBA  |
 | Vendor  | [SONOFF](/supported-devices/#v=SONOFF)  |
 | Description | Zigbee thermostat panel |
-| Exposes | climate (occupied_heating_setpoint, local_temperature, local_temperature_calibration, system_mode, running_state), child_lock, open_window, open_window_detected, frost_protection_temperature, schedule_active_group, schedule_group_to_edit, weekly_schedule_sunday, weekly_schedule_monday, weekly_schedule_tuesday, weekly_schedule_wednesday, weekly_schedule_thursday, weekly_schedule_friday, weekly_schedule_saturday, temporary_mode_mode, temporary_mode_duration, temporary_mode_target_temperature, temperature_sensor_select, external_temperature_input, hysteresis_low, hysteresis_high, hydronic_underfloor_heating_relay_output, boiler_dry_contact_output, ntc_temperature, ntc_overheat_protection, ntc_overheat_protection_temperature, radar_detection, radar_sensitivity, radar_do_not_disturb, radar_do_not_disturb_period, standby_brightness, active_brightness, night_mode, night_mode_period, night_brightness, bluetooth_pairing, read_temperature_control_history, temperature_control_history, factory_reset |
+| Exposes | climate (occupied_heating_setpoint, local_temperature, local_temperature_calibration, system_mode, running_state), child_lock, open_window, open_window_detected, frost_protection_temperature, schedule_active_group, schedule_group_to_edit, weekly_schedule_sunday, weekly_schedule_monday, weekly_schedule_tuesday, weekly_schedule_wednesday, weekly_schedule_thursday, weekly_schedule_friday, weekly_schedule_saturday, temporary_mode_mode, temporary_mode_duration, temporary_mode_target_temperature, temperature_sensor_select, external_temperature_input, hysteresis_low, hysteresis_high, hydronic_underfloor_heating_relay_output, boiler_dry_contact_output, ntc_temperature, ntc_sensor_status, ntc_overheat_protection, ntc_overheat_protection_temperature, radar_detection, radar_sensitivity, radar_do_not_disturb, radar_do_not_disturb_period, standby_brightness, active_brightness, night_mode, night_mode_period, night_brightness, bluetooth_pairing, read_temperature_control_history, temperature_control_history, factory_reset |
 | Picture | ![SONOFF TP-WGZBA](https://www.zigbee2mqtt.io/images/devices/TP-WGZBA.png) |
 
 
@@ -201,10 +201,17 @@ To read (`/get`) the value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME
 To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"boiler_dry_contact_output": "VALUE"}`.
 The possible values are: `normally_open_no`, `normally_closed_nc`.
 
-### NTC temperature (text)
-Current external NTC temperature or sensor status..
+### NTC temperature (numeric)
+Current external NTC temperature, null when the sensor reports a fault (see ntc_sensor_status)..
 Value can be found in the published state on the `ntc_temperature` property.
 It's not possible to read (`/get`) or write (`/set`) this value.
+The unit of this value is `°C`.
+
+### NTC sensor status (enum)
+Status of the external NTC sensor..
+Value can be found in the published state on the `ntc_sensor_status` property.
+It's not possible to read (`/get`) or write (`/set`) this value.
+The possible values are: `ok`, `invalid_unknown`, `not_connected`, `short_circuit`, `adc_invalid`.
 
 ### NTC overheat protection (binary)
 Enable or disable NTC overheat protection..

@@ -18,7 +18,7 @@ pageClass: device-page
 | Model | MINI-ZB2GS  |
 | Vendor  | [SONOFF](/supported-devices/#v=SONOFF)  |
 | Description | Zigbee dual-channel smart switch |
-| Exposes | switch (state), power_on_behavior, external_trigger_mode, detach_relay_mode, inching_control_set, network_indicator, turbo_mode, delayed_power_on_state_channel_1, delayed_power_on_state_channel_2, delayed_power_on_time, programmable_stepper_seq1, programmable_stepper_seq2, programmable_stepper_seq3, programmable_stepper_seq4, action |
+| Exposes | action, switch (state), power_on_behavior, external_trigger_mode, detach_relay_mode, inching_control_set, network_indicator, turbo_mode, delayed_power_on_state_channel_1, delayed_power_on_state_channel_2, delayed_power_on_time, programmable_stepper_seq1, programmable_stepper_seq2, programmable_stepper_seq3, programmable_stepper_seq4 |
 | Picture | ![SONOFF MINI-ZB2GS](https://www.zigbee2mqtt.io/images/devices/MINI-ZB2GS.png) |
 
 
@@ -49,6 +49,12 @@ This device supports OTA updates, for more information see [OTA updates](../guid
 
 
 ## Exposes
+
+### Action (enum)
+Triggered action (e.g. a button click).
+Value can be found in the published state on the `action` property.
+It's not possible to read (`/get`) or write (`/set`) this value.
+The possible values are: `toggle_l1`, `toggle_l2`, `double_click_l1`, `double_click_l2`, `long_press_l1`, `long_press_l2`, `switch_on_l1`, `switch_on_l2`, `switch_off_l1`, `switch_off_l2`.
 
 ### Switch (l1 endpoint)
 The current state of this switch is in the published state under the `state_l1` property (value is `ON` or `OFF`).
@@ -216,10 +222,4 @@ To read (`/get`) the value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME
 - `step_2` (composite) 
 - `step_3` (composite) 
 - `step_4` (composite) 
-
-### Action (enum)
-Triggered action (e.g. a button click).
-Value can be found in the published state on the `action` property.
-It's not possible to read (`/get`) or write (`/set`) this value.
-The possible values are: `toggle_l1`, `toggle_l2`.
 

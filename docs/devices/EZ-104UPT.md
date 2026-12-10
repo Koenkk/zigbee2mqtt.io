@@ -17,7 +17,7 @@ pageClass: device-page
 |-----|-----|
 | Model | EZ-104UPT  |
 | Vendor  | [Excellux](/supported-devices/#v=Excellux)  |
-| Description | Contact sensor and vibration sensor |
+| Description | 4-in-1 Environmental sensor |
 | Exposes | uv_warning, pressure_warn, pressure_tend, temperature_warning, illuminance_warning, battery, temperature, illuminance, uv, uv_level, pressure, pressure_calibration, pressure_v0_set, pressure_v1_set, uv_calibration, sampling_interval, temperature_calibration, temperature_v0_set, temperature_v1_set, illuminance_v0, illuminance_v1, illuminance_calibration |
 | Picture | ![Excellux EZ-104UPT](https://www.zigbee2mqtt.io/images/devices/EZ-104UPT.png) |
 

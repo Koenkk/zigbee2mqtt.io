@@ -1,6 +1,6 @@
 ---
-title: "teelicht teelicht control via MQTT"
-description: "Integrate your teelicht teelicht via Zigbee2MQTT with whatever smart home infrastructure you are using without the vendor's bridge or gateway."
+title: "teelicht pro teelicht control via MQTT"
+description: "Integrate your teelicht pro teelicht via Zigbee2MQTT with whatever smart home infrastructure you are using without the vendor's bridge or gateway."
 addedAt: 2026-10-31T19:32:47.738Z
 pageClass: device-page
 ---
@@ -11,15 +11,15 @@ pageClass: device-page
 <!-- Do not use h1 or h2 heading within "## Notes"-Section. -->
 <!-- !!!! -->
 
-# teelicht teelicht
+# teelicht pro teelicht
 
 |     |     |
 |-----|-----|
 | Model | teelicht  |
-| Vendor  | [teelicht](/supported-devices/#v=teelicht)  |
-| Description | Rechargeable tealight that flickers like a real candle |
-| Exposes | light (state, brightness, color_temp), identify, power_state, battery, voltage, flicker_depth, flicker_speed, flicker_effect |
-| Picture | ![teelicht teelicht](https://www.zigbee2mqtt.io/images/devices/teelicht.png) |
+| Vendor  | [teelicht pro](/supported-devices/#v=teelicht%20pro)  |
+| Description | Rechargeable smart tealight |
+| Exposes | light (state, brightness, color_temp), identify, power_state, battery, voltage, flicker_depth, flicker_speed, flicker_effect, radio_power |
+| Picture | ![teelicht pro teelicht](https://www.zigbee2mqtt.io/images/devices/teelicht.png) |
 
 
 
@@ -28,6 +28,9 @@ pageClass: device-page
 
 <!-- Notes END: Do not edit below this line -->
 
+
+## OTA updates
+This device supports OTA updates, for more information see [OTA updates](../guide/usage/ota_updates.md).
 
 
 ## Options
@@ -141,4 +144,11 @@ Value can be found in the published state on the `flicker_effect` property.
 To read (`/get`) the value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/get` with payload `{"flicker_effect": ""}`.
 To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"flicker_effect": "VALUE"}`.
 The possible values are: `candle`, `steady`.
+
+### Radio power (enum)
+Transmit power: eco (0 dBm) for the longest standby, normal (+4 dBm), boost (+8 dBm) for a candle far from its router..
+Value can be found in the published state on the `radio_power` property.
+To read (`/get`) the value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/get` with payload `{"radio_power": ""}`.
+To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"radio_power": "VALUE"}`.
+The possible values are: `eco`, `normal`, `boost`.
 
