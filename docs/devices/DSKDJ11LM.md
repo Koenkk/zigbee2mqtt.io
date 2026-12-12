@@ -7,6 +7,7 @@ pageClass: device-page
 
 # Aqara DSKDJ11LM
 
+<!-- Notes BEGIN: You can edit here. Add "## Notes" headline if not already present. -->
 ## Notes
 
 ### Pairing
@@ -30,3 +31,4 @@ In Home Assistant, Reset keeps Open and Close enabled until both ends are saved.
 Turn on Reverse right when Open on the right panel moves it toward closed. The setting stays on that motor if Swap sides later renames it.
 
 With Reverse right on, Set fully open and Set fully closed write the opposite values. The motor's own open direction is backwards, so the window has to be stored as its closed end. Reset that side before setting the ends again. Otherwise the motor treats the window as fully open, refuses Open, and runs Close past the window.
+<!-- Notes END: Do not edit below this line -->
