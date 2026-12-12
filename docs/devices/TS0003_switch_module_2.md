@@ -31,9 +31,9 @@ pageClass: device-page
 
 To enter pairing mode, press and hold the dedicated pairing button on the device for 5 seconds.
 
-Alternatively, depending on the device variant, either press the switch connected to L1 five times or press and hold it for 5 seconds.
+Alternatively, depending on the device variant, either press the switch connected to S1 five times or press and hold it for 5 seconds.
 
-**Note:** L1 must not be permanently shorted to any other switch input. For example, activating L1 and L2 simultaneously will not trigger pairing mode.
+**Note:** S1 must not be permanently shorted to any other switch input. For example, activating S1 and S2 simultaneously will not trigger pairing mode.
 
 <!-- Notes END: Do not edit below this line -->
 
