@@ -1,7 +1,7 @@
 import {navbar} from './navbar';
 import {sidebar} from './sidebar';
 import * as path from 'path';
-import {defaultTheme} from '@vuepress/theme-default';
+import {classicTheme} from '@vuepress/theme-classic';
 import viteBundler from '@vuepress/bundler-vite';
 import {googleAnalyticsPlugin} from '@vuepress/plugin-google-analytics';
 import {sitemapPlugin} from '@vuepress/plugin-sitemap';
@@ -104,7 +104,7 @@ const conf = defineUserConfig({
         ],
     ],
 
-    theme: defaultTheme({
+    theme: classicTheme({
         repo: 'Koenkk/zigbee2mqtt.io',
         repoLabel: 'GitHub (docs)',
         docsBranch: isDevelop ? 'develop' : 'master',
@@ -158,7 +158,7 @@ const conf = defineUserConfig({
         sitemapPlugin({hostname: domain}),
         docsearchPlugin({
             apiKey: '662e98933c5c5513d7488c30a98770f1',
-            indexName: 'zigbee2mqtt.io',
+            indices: ['zigbee2mqtt.io'],
             appId: 'K1BM3QYQ34',
             locales: {
                 '/': {
