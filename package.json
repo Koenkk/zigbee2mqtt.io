@@ -36,7 +36,7 @@
         "@vuepress/plugin-redirect": "2.0.0-rc.143",
         "@vuepress/plugin-register-components": "2.0.0-rc.143",
         "@vuepress/plugin-sitemap": "2.0.0-rc.142",
-        "@vuepress/theme-default": "2.0.0-rc.142",
+        "@vuepress/theme-classic": "2.0.0-rc.142",
         "async-g-i-s": "1.5.5",
         "cross-env": "10.1.0",
         "easyimage": "3.1.1",
