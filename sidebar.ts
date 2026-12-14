@@ -1,4 +1,4 @@
-import type {SidebarOptions} from '@vuepress/theme-default';
+import type {SidebarOptions} from '@vuepress/theme-classic';
 import {getFiles} from './navbar';
 
 export const sidebar: SidebarOptions = {

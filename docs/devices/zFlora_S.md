@@ -18,7 +18,7 @@ pageClass: device-page
 | Model | zFlora_S  |
 | Vendor  | [EFEKTA](/supported-devices/#v=EFEKTA)  |
 | Description | Plant watering sensor zFlora S |
-| Exposes | identify, soil_moisture, battery, voltage, battery_low, temperature, humidity, reading_interval, smart_sleep, tx_radio_power, uptime, lower_level, upper_level, temperature_compensation |
+| Exposes | identify, soil_moisture, battery, voltage, battery_low, temperature, humidity, vpd, reading_interval, smart_sleep, tx_radio_power, uptime, lower_level, upper_level, temperature_compensation |
 | Picture | ![EFEKTA zFlora_S](https://www.zigbee2mqtt.io/images/devices/zFlora_S.png) |
 
 
@@ -95,6 +95,12 @@ Measured relative humidity.
 Value can be found in the published state on the `humidity` property.
 It's not possible to read (`/get`) or write (`/set`) this value.
 The unit of this value is `%`.
+
+### Vpd (numeric)
+Vapor Pressure Deficit (VPD) from built-in sensor.
+Value can be found in the published state on the `vpd` property.
+It's not possible to read (`/get`) or write (`/set`) this value.
+The unit of this value is `kPa`.
 
 ### Reading interval (numeric)
 Setting the time in minutes, by default 3 minutes.

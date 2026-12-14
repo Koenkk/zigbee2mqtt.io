@@ -18,7 +18,7 @@ pageClass: device-page
 | Model | TS0601_6gang_switch_2  |
 | Vendor  | [Tuya](/supported-devices/#v=Tuya)  |
 | Description | 6 gang touch panel switch with power monitoring and configurable indicator colors |
-| Exposes | switch (state), energy, power, current, voltage, child_lock, backlight, indicator, power_on_behavior, power_on_behavior_1, power_on_behavior_2, power_on_behavior_3, power_on_behavior_4, power_on_behavior_5, power_on_behavior_6, color_hs, brightness_on, brightness_off |
+| Exposes | switch (state), energy, power, current, voltage, child_lock, backlight, indicator, indicator_color_mode, power_on_behavior, power_on_behavior_1, power_on_behavior_2, power_on_behavior_3, power_on_behavior_4, power_on_behavior_5, power_on_behavior_6, color_hs, brightness_on, brightness_off |
 | Picture | ![Tuya TS0601_6gang_switch_2](https://www.zigbee2mqtt.io/images/devices/TS0601_6gang_switch_2.png) |
 
 
@@ -134,6 +134,13 @@ It's not possible to read (`/get`) this value.
 To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"indicator": "VALUE"}`.
 If value equals `ON` indicator is ON, if `OFF` OFF.
 
+### Indicator color mode (enum)
+Use separate ON and OFF colours per button (multi).
+Value can be found in the published state on the `indicator_color_mode` property.
+It's not possible to read (`/get`) this value.
+To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"indicator_color_mode": "VALUE"}`.
+The possible values are: `single`, `multi`.
+
 ### Power on behavior (enum)
 Power on behavior state.
 Value can be found in the published state on the `power_on_behavior` property.
@@ -183,8 +190,13 @@ It's not possible to read (`/get`) this value.
 To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"power_on_behavior_6": "VALUE"}`.
 The possible values are: `off`, `on`, `previous`.
 
-### Color (composite, button_1 endpoint)
+### On color (composite, button_1 endpoint)
 Can be set by publishing to `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"color_button_1": {"hue_button_1": VALUE, "saturation_button_1": VALUE}}`
+- `hue` (numeric) max value is 360
+- `saturation` (numeric) max value is 100
+
+### Off color (composite, button_1 endpoint)
+Can be set by publishing to `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"color_off_button_1": {"hue_button_1": VALUE, "saturation_button_1": VALUE}}`
 - `hue` (numeric) max value is 360
 - `saturation` (numeric) max value is 100
 
@@ -202,8 +214,13 @@ To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/
 The minimal value is `0` and the maximum value is `100`.
 The unit of this value is `%`.
 
-### Color (composite, button_2 endpoint)
+### On color (composite, button_2 endpoint)
 Can be set by publishing to `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"color_button_2": {"hue_button_2": VALUE, "saturation_button_2": VALUE}}`
+- `hue` (numeric) max value is 360
+- `saturation` (numeric) max value is 100
+
+### Off color (composite, button_2 endpoint)
+Can be set by publishing to `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"color_off_button_2": {"hue_button_2": VALUE, "saturation_button_2": VALUE}}`
 - `hue` (numeric) max value is 360
 - `saturation` (numeric) max value is 100
 
@@ -221,8 +238,13 @@ To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/
 The minimal value is `0` and the maximum value is `100`.
 The unit of this value is `%`.
 
-### Color (composite, button_3 endpoint)
+### On color (composite, button_3 endpoint)
 Can be set by publishing to `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"color_button_3": {"hue_button_3": VALUE, "saturation_button_3": VALUE}}`
+- `hue` (numeric) max value is 360
+- `saturation` (numeric) max value is 100
+
+### Off color (composite, button_3 endpoint)
+Can be set by publishing to `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"color_off_button_3": {"hue_button_3": VALUE, "saturation_button_3": VALUE}}`
 - `hue` (numeric) max value is 360
 - `saturation` (numeric) max value is 100
 
@@ -240,8 +262,13 @@ To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/
 The minimal value is `0` and the maximum value is `100`.
 The unit of this value is `%`.
 
-### Color (composite, button_4 endpoint)
+### On color (composite, button_4 endpoint)
 Can be set by publishing to `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"color_button_4": {"hue_button_4": VALUE, "saturation_button_4": VALUE}}`
+- `hue` (numeric) max value is 360
+- `saturation` (numeric) max value is 100
+
+### Off color (composite, button_4 endpoint)
+Can be set by publishing to `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"color_off_button_4": {"hue_button_4": VALUE, "saturation_button_4": VALUE}}`
 - `hue` (numeric) max value is 360
 - `saturation` (numeric) max value is 100
 
@@ -259,8 +286,13 @@ To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/
 The minimal value is `0` and the maximum value is `100`.
 The unit of this value is `%`.
 
-### Color (composite, button_5 endpoint)
+### On color (composite, button_5 endpoint)
 Can be set by publishing to `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"color_button_5": {"hue_button_5": VALUE, "saturation_button_5": VALUE}}`
+- `hue` (numeric) max value is 360
+- `saturation` (numeric) max value is 100
+
+### Off color (composite, button_5 endpoint)
+Can be set by publishing to `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"color_off_button_5": {"hue_button_5": VALUE, "saturation_button_5": VALUE}}`
 - `hue` (numeric) max value is 360
 - `saturation` (numeric) max value is 100
 
@@ -278,8 +310,13 @@ To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/
 The minimal value is `0` and the maximum value is `100`.
 The unit of this value is `%`.
 
-### Color (composite, button_6 endpoint)
+### On color (composite, button_6 endpoint)
 Can be set by publishing to `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"color_button_6": {"hue_button_6": VALUE, "saturation_button_6": VALUE}}`
+- `hue` (numeric) max value is 360
+- `saturation` (numeric) max value is 100
+
+### Off color (composite, button_6 endpoint)
+Can be set by publishing to `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"color_off_button_6": {"hue_button_6": VALUE, "saturation_button_6": VALUE}}`
 - `hue` (numeric) max value is 360
 - `saturation` (numeric) max value is 100
 

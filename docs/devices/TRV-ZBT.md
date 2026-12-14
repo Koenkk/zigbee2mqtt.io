@@ -24,7 +24,31 @@ pageClass: device-page
 
 
 <!-- Notes BEGIN: You can edit here. Add "## Notes" headline if not already present. -->
+## Notes
 
+### Changing the target temperature during Boost or Timer mode
+
+The following behaviour has been observed when the thermostat
+is in Auto mode (`system_mode: auto`).
+
+#### Boost mode
+
+- Changing `occupied_heating_setpoint` via Zigbee2MQTT cancels
+  Boost mode (`temporary_mode_mode` changes to `disabled`)
+  and applies the new target temperature.
+- Turning the physical dial does not cancel Boost mode.
+- Pressing the physical button cancels Boost mode and restores
+  the target temperature of the currently active schedule.
+
+#### Timer mode
+
+- Changing `occupied_heating_setpoint` via Zigbee2MQTT cancels
+  Timer mode and applies the new target temperature.
+- Unlike Boost mode, changing the target temperature using
+  the physical dial also cancels Timer mode and applies
+  the new target temperature.
+
+In all of the above cases, `system_mode` remains `auto`.
 
 <!-- Notes END: Do not edit below this line -->
 

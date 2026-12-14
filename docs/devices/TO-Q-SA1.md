@@ -1,6 +1,6 @@
 ---
-title: "Tongou TO-Q-SA1 control via MQTT"
-description: "Integrate your Tongou TO-Q-SA1 via Zigbee2MQTT with whatever smart home infrastructure you are using without the vendor's bridge or gateway."
+title: "Chayo TO-Q-SA1 control via MQTT"
+description: "Integrate your Chayo TO-Q-SA1 via Zigbee2MQTT with whatever smart home infrastructure you are using without the vendor's bridge or gateway."
 addedAt: 2025-09-01T18:20:17
 pageClass: device-page
 ---
@@ -11,15 +11,15 @@ pageClass: device-page
 <!-- Do not use h1 or h2 heading within "## Notes"-Section. -->
 <!-- !!!! -->
 
-# Tongou TO-Q-SA1
+# Chayo TO-Q-SA1
 
 |     |     |
 |-----|-----|
 | Model | TO-Q-SA1  |
-| Vendor  | [Tongou](/supported-devices/#v=Tongou)  |
+| Vendor  | [Chayo](/supported-devices/#v=Chayo)  |
 | Description | Zigbee energy meter (transformer clamp) |
 | Exposes | energy, voltage, current, power, ac_frequency, power_factor, temperature, event, over_current_setting, over_current_threshold, over_voltage_setting, over_voltage_threshold, under_voltage_setting, under_voltage_threshold, temperature_setting, temperature_threshold, over_power_setting, over_power_threshold |
-| Picture | ![Tongou TO-Q-SA1](https://www.zigbee2mqtt.io/images/devices/TO-Q-SA1.png) |
+| Picture | ![Chayo TO-Q-SA1](https://www.zigbee2mqtt.io/images/devices/TO-Q-SA1.png) |
 
 
 
@@ -34,6 +34,8 @@ pageClass: device-page
 *[How to use device type specific configuration](../guide/configuration/devices-groups.md#specific-device-options)*
 
 * `time_start`: Reply to Tuya-specific time synchronization requests: "1970" - Reply with seconds since 1970/01/01 (recommended, should stop the device from asking), "2000" - Reply with seconds since 2000/01/01 (use if the weekday is wrong with 1970), "off" - Don't reply (use if replying causes too much traffic). Default for this device: "off". The value must be one of `1970`, `2000`, `off`
+
+* `data_query_interval`: Interval between Tuya datapoint queries (useful if your device does not automatically report data). Set to 0 or a negative value to disable polling. Default for this device: 60. The value must be a number with a maximum value of `1728000`
 
 * `energy_calibration`: Calibrates the energy value (percentual offset), takes into effect on next report of device. The value must be a number.
 

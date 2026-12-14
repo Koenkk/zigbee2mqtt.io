@@ -1,6 +1,6 @@
 ---
-title: "Tongou TO-Q-SY1-JZT control via MQTT"
-description: "Integrate your Tongou TO-Q-SY1-JZT via Zigbee2MQTT with whatever smart home infrastructure you are using without the vendor's bridge or gateway."
+title: "Chayo TO-Q-SY1-JZT control via MQTT"
+description: "Integrate your Chayo TO-Q-SY1-JZT via Zigbee2MQTT with whatever smart home infrastructure you are using without the vendor's bridge or gateway."
 addedAt: 2023-09-28T10:54:36
 pageClass: device-page
 ---
@@ -11,15 +11,15 @@ pageClass: device-page
 <!-- Do not use h1 or h2 heading within "## Notes"-Section. -->
 <!-- !!!! -->
 
-# Tongou TO-Q-SY1-JZT
+# Chayo TO-Q-SY1-JZT
 
 |     |     |
 |-----|-----|
 | Model | TO-Q-SY1-JZT  |
-| Vendor  | [Tongou](/supported-devices/#v=Tongou)  |
+| Vendor  | [Chayo](/supported-devices/#v=Chayo)  |
 | Description | Din smart relay (with power monitoring via polling) |
 | Exposes | switch (state), power, current, voltage, energy, power_outage_memory, indicator_mode |
-| Picture | ![Tongou TO-Q-SY1-JZT](https://www.zigbee2mqtt.io/images/devices/TO-Q-SY1-JZT.png) |
+| Picture | ![Chayo TO-Q-SY1-JZT](https://www.zigbee2mqtt.io/images/devices/TO-Q-SY1-JZT.png) |
 
 
 

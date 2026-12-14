@@ -18,7 +18,7 @@ pageClass: device-page
 | Model | FZB-6  |
 | Vendor  | [Nova Digital](/supported-devices/#v=Nova%20Digital)  |
 | Description | 6 gang switch 4x4 |
-| Exposes | switch (state), power_on_behavior, indicator_mode |
+| Exposes | switch (state), power_on_behavior, indicator_mode, countdown_l1, countdown_l2, countdown_l3, countdown_l4, countdown_l5, countdown_l6 |
 | Picture | ![Nova Digital FZB-6](https://www.zigbee2mqtt.io/images/devices/FZB-6.png) |
 
 
@@ -81,4 +81,52 @@ Value can be found in the published state on the `indicator_mode` property.
 To read (`/get`) the value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/get` with payload `{"indicator_mode": ""}`.
 To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"indicator_mode": "VALUE"}`.
 The possible values are: `none`, `relay`, `pos`.
+
+### Countdown l1 (numeric)
+Toggle l1 after a set duration (one time action).
+Value can be found in the published state on the `countdown_l1` property.
+It's not possible to read (`/get`) this value.
+To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"countdown_l1": VALUE}`.
+The minimal value is `0` and the maximum value is `43200`.
+The unit of this value is `s`.
+
+### Countdown l2 (numeric)
+Toggle l2 after a set duration (one time action).
+Value can be found in the published state on the `countdown_l2` property.
+It's not possible to read (`/get`) this value.
+To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"countdown_l2": VALUE}`.
+The minimal value is `0` and the maximum value is `43200`.
+The unit of this value is `s`.
+
+### Countdown l3 (numeric)
+Toggle l3 after a set duration (one time action).
+Value can be found in the published state on the `countdown_l3` property.
+It's not possible to read (`/get`) this value.
+To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"countdown_l3": VALUE}`.
+The minimal value is `0` and the maximum value is `43200`.
+The unit of this value is `s`.
+
+### Countdown l4 (numeric)
+Toggle l4 after a set duration (one time action).
+Value can be found in the published state on the `countdown_l4` property.
+It's not possible to read (`/get`) this value.
+To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"countdown_l4": VALUE}`.
+The minimal value is `0` and the maximum value is `43200`.
+The unit of this value is `s`.
+
+### Countdown l5 (numeric)
+Toggle l5 after a set duration (one time action).
+Value can be found in the published state on the `countdown_l5` property.
+It's not possible to read (`/get`) this value.
+To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"countdown_l5": VALUE}`.
+The minimal value is `0` and the maximum value is `43200`.
+The unit of this value is `s`.
+
+### Countdown l6 (numeric)
+Toggle l6 after a set duration (one time action).
+Value can be found in the published state on the `countdown_l6` property.
+It's not possible to read (`/get`) this value.
+To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"countdown_l6": VALUE}`.
+The minimal value is `0` and the maximum value is `43200`.
+The unit of this value is `s`.
 

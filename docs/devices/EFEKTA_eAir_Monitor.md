@@ -69,7 +69,7 @@ Set power mode.
 Value can be found in the published state on the `power_mode` property.
 It's not possible to read (`/get`) this value.
 To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"power_mode": "VALUE"}`.
-The possible values are: `Fast`, `Medium`, `Slow`.
+The possible values are: `Normal`, `Slow`.
 
 ### Invert color (enum)
 Set color mode.

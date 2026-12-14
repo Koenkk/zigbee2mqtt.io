@@ -18,7 +18,7 @@ pageClass: device-page
 | Model | S4DM-0A101WWL  |
 | Vendor  | [Shelly](/supported-devices/#v=Shelly)  |
 | Description | Dimmer Gen4 |
-| Exposes | light (state, brightness), effect, power_on_behavior, power, voltage, current, energy, wifi_status, ip_address, dhcp_enabled, wifi_config, identify |
+| Exposes | light (state, brightness), effect, power_on_behavior, power, voltage, current, energy, wifi_status, ip_address, dhcp_enabled, wifi_config, identify, action |
 | Picture | ![Shelly S4DM-0A101WWL](https://www.zigbee2mqtt.io/images/devices/S4DM-0A101WWL.png) |
 
 
@@ -179,4 +179,10 @@ Value will **not** be published in the state.
 It's not possible to read (`/get`) this value.
 To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"identify": "VALUE"}`.
 The possible values are: `identify`.
+
+### Action (enum)
+Triggered action (e.g. a button click).
+Value can be found in the published state on the `action` property.
+It's not possible to read (`/get`) or write (`/set`) this value.
+The possible values are: `input_1_single`, `input_1_double`, `input_1_triple`, `input_1_hold`, `input_2_single`, `input_2_double`, `input_2_triple`, `input_2_hold`.
 

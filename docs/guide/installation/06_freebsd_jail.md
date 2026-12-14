@@ -34,7 +34,7 @@ pkg install git gmake gcc
 corepack enable
 
 # Verify that the correct Node.js version has been installed
-node --version  # Should output V20.x, V22.X
+node --version  # Should output V22.x or V24.x
 
 # Create installation folder (/usr/local prefix is used for software not part of the base system)
 mkdir -p /usr/local/opt/zigbee2mqtt

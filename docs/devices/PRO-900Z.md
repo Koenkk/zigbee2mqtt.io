@@ -183,5 +183,5 @@ Reset all settings to factory ones.
 Value can be found in the published state on the `factory_reset` property.
 It's not possible to read (`/get`) this value.
 To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"factory_reset": "VALUE"}`.
-The possible values are: `factory reset`.
+The possible values are: `factory_reset`.
 

@@ -1,4 +1,4 @@
-import type {NavbarOptions} from '@vuepress/theme-default';
+import type {NavbarOptions} from '@vuepress/theme-classic';
 import {resolve} from 'path';
 import {readdirSync} from 'fs';
 

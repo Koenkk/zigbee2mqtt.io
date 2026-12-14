@@ -18,7 +18,7 @@ pageClass: device-page
 | Model | M1P-E  |
 | Vendor  | [Heiman](/supported-devices/#v=Heiman)  |
 | Description | Smart occupancy sensor |
-| Exposes | battery, occupancy, illuminance, temperature, humidity, target_distance, fault_state, identify, unoccupied_delay, radar_detection_min_range, radar_detection_max_range, illuminance_threshold, sensitivity_level, work_mode, temperature_offset, humidity_offset, learning_control, learning_state, work_indicator, reported_packages, rejoin_count, reboot_count |
+| Exposes | battery, occupancy, illuminance, temperature, humidity, target_distance, fault_state, identify, unoccupied_delay, radar_detection_max_range, illuminance_threshold, sensitivity_level, work_mode, temperature_offset, humidity_offset, radar_learning, radar_learning_reset, radar_learning_state, work_indicator, reported_packages, rejoin_count, reboot_count |
 | Picture | ![Heiman M1P-E](https://www.zigbee2mqtt.io/images/devices/M1P-E.png) |
 
 
@@ -120,14 +120,6 @@ To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/
 The minimal value is `5` and the maximum value is `3600`.
 The unit of this value is `s`.
 
-### Radar detection min range (numeric)
-The minimum detection range of the radar.
-Value can be found in the published state on the `radar_detection_min_range` property.
-To read (`/get`) the value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/get` with payload `{"radar_detection_min_range": ""}`.
-To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"radar_detection_min_range": VALUE}`.
-The minimal value is `0` and the maximum value is `6`.
-The unit of this value is `m`.
-
 ### Radar detection max range (numeric)
 The maximum detection range of the radar.
 Value can be found in the published state on the `radar_detection_max_range` property.
@@ -172,17 +164,24 @@ To read (`/get`) the value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME
 To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"humidity_offset": VALUE}`.
 The minimal value is `-15` and the maximum value is `15`.
 
-### Learning control (binary)
-Radar learning mode, please wake up the device first..
-Value can be found in the published state on the `learning_control` property.
-To read (`/get`) the value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/get` with payload `{"learning_control": ""}`.
-To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"learning_control": "VALUE"}`.
-If value equals `start` learning control is ON, if `reset` OFF.
+### Radar learning (binary)
+Radar learning. Please keep it unoccupied..
+Value can be found in the published state on the `radar_learning` property.
+To read (`/get`) the value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/get` with payload `{"radar_learning": ""}`.
+To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"radar_learning": "VALUE"}`.
+If value equals `start` radar learning is ON, if `idle` OFF.
 
-### Learning state (enum)
+### Radar learning reset (binary)
+Reset radar learning and restore default parameters..
+Value can be found in the published state on the `radar_learning_reset` property.
+To read (`/get`) the value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/get` with payload `{"radar_learning_reset": ""}`.
+To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"radar_learning_reset": "VALUE"}`.
+If value equals `reset` radar learning reset is ON, if `idle` OFF.
+
+### Radar learning state (enum)
 radar learning state.
-Value can be found in the published state on the `learning_state` property.
-To read (`/get`) the value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/get` with payload `{"learning_state": ""}`.
+Value can be found in the published state on the `radar_learning_state` property.
+To read (`/get`) the value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/get` with payload `{"radar_learning_state": ""}`.
 It's not possible to write (`/set`) this value.
 The possible values are: `normal`, `learning`, `completed`, `failed`.
 

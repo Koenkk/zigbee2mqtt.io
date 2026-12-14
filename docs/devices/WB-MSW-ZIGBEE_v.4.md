@@ -1,6 +1,6 @@
 ---
-title: "Wirenboard WB-MSW-ZIGBEE v.4 control via MQTT"
-description: "Integrate your Wirenboard WB-MSW-ZIGBEE v.4 via Zigbee2MQTT with whatever smart home infrastructure you are using without the vendor's bridge or gateway."
+title: "Wiren Board WB-MSW-ZIGBEE v.4 control via MQTT"
+description: "Integrate your Wiren Board WB-MSW-ZIGBEE v.4 via Zigbee2MQTT with whatever smart home infrastructure you are using without the vendor's bridge or gateway."
 addedAt: 2023-08-01T15:09:09
 pageClass: device-page
 ---
@@ -11,15 +11,15 @@ pageClass: device-page
 <!-- Do not use h1 or h2 heading within "## Notes"-Section. -->
 <!-- !!!! -->
 
-# Wirenboard WB-MSW-ZIGBEE v.4
+# Wiren Board WB-MSW-ZIGBEE v.4
 
 |     |     |
 |-----|-----|
 | Model | WB-MSW-ZIGBEE v.4  |
-| Vendor  | [Wirenboard](/supported-devices/#v=Wirenboard)  |
+| Vendor  | [Wiren Board](/supported-devices/#v=Wiren%20Board)  |
 | Description | Wall-mounted multi sensor |
 | Exposes | switch (state), activity_led, uart_connection, temperature, temperature_offset, humidity, th_heater, co2, illuminance, occupancy, occupancy_sensitivity, occupancy_level, occupancy_timeout, noise, noise_detect_level, noise_detected, noise_timeout, voc, uart_baud_rate |
-| Picture | ![Wirenboard WB-MSW-ZIGBEE v.4](https://www.zigbee2mqtt.io/images/devices/WB-MSW-ZIGBEE-v.4.png) |
+| Picture | ![Wiren Board WB-MSW-ZIGBEE v.4](https://www.zigbee2mqtt.io/images/devices/WB-MSW-ZIGBEE-v.4.png) |
 
 
 
@@ -134,6 +134,8 @@ This device supports OTA updates, for more information see [OTA updates](../guid
 * `illuminance_calibration`: Calibrates the illuminance value (percentual offset), takes into effect on next report of device. The value must be a number.
 
 * `voc_calibration`: Calibrates the voc value (absolute offset), takes into effect on next report of device. The value must be a number.
+
+* `voc_precision`: Number of digits after decimal point for voc, takes into effect on next report of device. This option can only decrease the precision, not increase it. The value must be a number with a minimum value of `0` and with a maximum value of `3`
 
 * `state_action`: State actions will also be published as 'action' when true (default false). The value must be `true` or `false`
 

@@ -18,7 +18,7 @@ pageClass: device-page
 | Model | MINI-ZBRBS  |
 | Vendor  | [SONOFF](/supported-devices/#v=SONOFF)  |
 | Description | Zigbee smart roller shutter switch |
-| Exposes | cover (state, position), motor_travel_calibration_action, motor_travel_calibration_status, moving, external_trigger_mode |
+| Exposes | cover (state, position), motor_travel_calibration_action, motor_travel_calibration_status, moving, external_trigger_mode, single_switch_mode |
 | Picture | ![SONOFF MINI-ZBRBS](https://www.zigbee2mqtt.io/images/devices/MINI-ZBRBS.png) |
 
 
@@ -26,7 +26,7 @@ pageClass: device-page
 <!-- Notes BEGIN: You can edit here. Add "## Notes" headline if not already present. -->
 ## Notes
 
-- Pairing the device is done by pressing the back button of the device for around 5 seconds.
+- Pairing the device is done by pressing the back button of the device for around 5 seconds. Or in build-in state pressing 5 times rapidly one of the two switches.
 - **Automatic calibration** can be triggered via Zigbee2MQTT by setting `motor_travel_calibration_action` to `start_automatic`. Alternatively, it can be initiated physically by holding the device button for around 10 seconds until the LED enters breathing mode; the device will then drive the motor through the full stroke automatically.
 - **Manual calibration** via Zigbee2MQTT:
   1. Set `motor_travel_calibration_action` to `start_manual` to begin.
@@ -85,4 +85,11 @@ Value can be found in the published state on the `external_trigger_mode` propert
 To read (`/get`) the value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/get` with payload `{"external_trigger_mode": ""}`.
 To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"external_trigger_mode": "VALUE"}`.
 The possible values are: `edge`, `pulse`, `following(off)`, `following(on)`.
+
+### Single switch mode (binary)
+Single-button pulse mode: both external switch inputs toggle open/close on a short press, and move the curtain until the switch is released on a long press. Only effective while the external trigger mode is pulse..
+Value can be found in the published state on the `single_switch_mode` property.
+To read (`/get`) the value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/get` with payload `{"single_switch_mode": ""}`.
+To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"single_switch_mode": VALUE}`.
+If value equals `true` single switch mode is ON, if `false` OFF.
 

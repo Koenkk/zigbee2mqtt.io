@@ -141,7 +141,7 @@ Presets.
 Value can be found in the published state on the `scene_preset` property.
 It's not possible to read (`/get`) this value.
 To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"scene_preset": "VALUE"}`.
-The possible values are: `Custom`, `Toilet`, `Kitchen`, `Hallway`, `Bedroom`, `Livingroom`, `Meetingroom`, `Factory default`.
+The possible values are: `Custom`, `Toilet`, `Kitchen`, `Hallway`, `Bedroom`, `Livingroom`, `Meetingroom`, `factory_default`.
 
 ### Distance report mode (enum)
 Indicator light will turn on when human presence is detected.
