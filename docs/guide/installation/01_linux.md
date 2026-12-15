@@ -32,6 +32,8 @@ Therefore the user `pi` is used the following examples, but the user may differ 
 sudo apt-get install -y curl
 sudo curl -fsSL https://deb.nodesource.com/setup_lts.x | sudo -E bash -
 sudo apt-get install -y nodejs git make g++ gcc libsystemd-dev
+# Node.js 25 and higher no longer include corepack, so install it separately.
+sudo npm install -g corepack
 sudo corepack enable
 
 # Verify that the correct Node.js version has been installed
