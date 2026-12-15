@@ -45,6 +45,13 @@ Long press the pairing button for five seconds. The signal indicator on the disp
 
 ### Temperature display
 Double click the pairing button to toggle the display between Celsius and Fahrenheit. This does not change the unit of the measured temperature value.
+
+### Reporting granularity
+Firmware 2.3.0 only updates the temperature value when it changes by **0.2 °C or more**, and readings are truncated to 0.1 °C. A smaller `reportable_change` is accepted by the device but has no effect. Minimum/maximum report intervals do work.
+
+After an OTA update Zigbee2MQTT re-configures the device with its default reporting (temperature: min 10 s, max 3600 s, change 1.00 °C). If you use custom reporting, set it again after the update (wake the device with a short button press first).
+
+A community patch script that lowers the 0.2 °C step and removes the 0.1 °C truncation in your own copy of the original firmware is available at [whcrg/SNZB-02D-reporting-patch](https://github.com/whcrg/SNZB-02D-reporting-patch). Use at your own risk; it is not supported by SONOFF or Zigbee2MQTT.
 <!-- Notes END: Do not edit below this line -->
 
 
