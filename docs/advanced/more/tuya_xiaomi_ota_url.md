@@ -48,9 +48,9 @@ This method involves reading the logs from a rooted gateway.
    (Previous logs are archived in `/tuya/log_dir/`)
 6. Run this command to search for OTA links in the latest log:  
    `grep fw_url /tmp/tuya.log`  
-   (Alternatively, copy the file on your PC via scp or tftp)
+   (Alternatively, copy the file on your PC via `tftp`)
 7. Try to access the obtained link. It should download the OTA file directly
-8. Replace the regional domain with the global address, and make sure it still works. Follow this example:
+8. Clean-up the link, and make sure it still works. Follow this example:
     - before: `https://ota1-eu.lifeaiot.com:443/smart/firmware/upgrade/20240508/1715138033-tk_common_link_lp_OTA_1.0.13.bin`
     - after: `https://images.tuyaeu.com/smart/firmware/upgrade/20240508/1715138033-tk_common_link_lp_OTA_1.0.13.bin`
 9. Submit to zigbee-OTA ([more info below](#submit-the-update-to-zigbee-ota))
