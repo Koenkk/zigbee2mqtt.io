@@ -94,7 +94,7 @@ An iterative version of the ZBDongle-E, more refined. With external antenna(+2 d
 - [Product Page](https://dongle.sonoff.tech/guide/dongle-lmg21/dongle-lmg21-introduction/)
 - [Flashing](https://dongle.sonoff.tech/sonoff-dongle-flasher/)
 - [Hardware-specification](https://dongle.sonoff.tech/guide/dongle-lmg21/dongle-lmg21-hardware-specification/)
-- [Buy](https://sonoff.tech/en-us/products/sonoff-dongle-lite-mg21-zigbee-thread-usb-dongle-dongle-lmg21?_pos=6&_sid=6feadffbe&_ss=r)
+- [Buy](https://sonoff.tech/en-us/products/sonoff-dongle-lite-mg21-zigbee-thread-usb-dongle-dongle-lmg21)
 
 <img src="../../images/Dongle-LMG21_600_600.png" width="200" />
 
