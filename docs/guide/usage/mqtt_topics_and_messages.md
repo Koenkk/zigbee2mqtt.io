@@ -487,7 +487,7 @@ In case the device did remove itself from the network, you will get a `device_le
 In case all of the above fails, you can force remove a device. Note that a force remove will **only** remove the device from the database. Until this device is factory reset, it will still hold the network encryption key and thus is still able to communicate over the network!
 To force remove a device add the optional `force` property (default `false`) to the payload, example: `{"id":"my_bulb","force":true}`.
 
-If you want to keep the device configuration when removing a device add the optional `keep_config` property (default `false`) to the payload, example: `{"id":"my_bulb","keep_config":true}`; the device is removed from the network, but its saved configuration is preserved. Usefull when you know you'll be re-pairing the device later.
+If you want to keep the device configuration when removing a device add the optional `keep_config` property (default `false`) to the payload, example: `{"id":"my_bulb","keep_config":true}`; the device is removed from the network, but its saved configuration is preserved. Useful when you know you'll be re-pairing the device later.
 
 To also clear the cache when removing a device add the optional `clear_cache` property (default `false`) to the payload, example: `{"id":"my_bulb","clear_cache":true}`; next join from that device will be from a clean slate (full interview from scratch).
 
