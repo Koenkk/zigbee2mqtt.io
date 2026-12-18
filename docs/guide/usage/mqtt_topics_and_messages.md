@@ -126,6 +126,32 @@ Writing one or multiple attributes can be done in multiple ways:
 
 This is the counterpart of the `set` command. It allows you to read a value from a device. To read e.g. the state of a device send the payload `{"state": ""}`. What you can `/get` is specified on the device page under the _Exposes_ section.
 
+## zigbee2mqtt/FRIENDLY_NAME/request/(set|get)
+
+Same as [`/set`](#zigbee2mqtt-friendly-name-set) and [`/get`](#zigbee2mqtt-friendly-name-get), but publishes a response to `zigbee2mqtt/FRIENDLY_NAME/response/(set|get)` indicating whether the request succeeded.
+
+Optionally, a `transaction` can be included in the request, which will be included in the response. This allows you to match responses with requests.
+
+For example, when publishing `{"state": "ON", "transaction": "my-id"}` to `zigbee2mqtt/my_bulb/request/set`, the response on `zigbee2mqtt/my_bulb/response/set` will be:
+
+```json
+{"data": {}, "status": "ok", "transaction": "my-id"}
+```
+
+In case of an error, `error_details` contains the error per failed attribute:
+
+```json
+{
+    "data": {},
+    "status": "error",
+    "error": "Failed to set 'state': Request superseded",
+    "error_details": {"state": "Request superseded"},
+    "transaction": "my-id"
+}
+```
+
+`data` is always empty, values are published to `zigbee2mqtt/FRIENDLY_NAME`.
+
 ## zigbee2mqtt/bridge/info
 
 Contains information of the bridge.
