@@ -21,14 +21,14 @@ The motor drives the left and right panels on their own. There is no combined co
 ### Calibration
 Use this when the window is not in the middle of the wall and the panels should meet at the middle of the window.
 
-1. On that side's calibration control, choose Reset.
-2. Move the panel to its outer end of the track. That is fully open. Choose Set fully open.
-3. Move the panel until its edge is at the middle of the window. That is fully closed. Choose Set fully closed.
+1. On that side's limits calibration, choose reset.
+2. Move the panel to its outer end of the track. That is fully open. Choose start.
+3. Move the panel until its edge is at the middle of the window. That is fully closed. Choose end.
 
-In Home Assistant, Reset keeps Open and Close enabled until both ends are saved. Home Assistant otherwise disables Open at 100% and Close at 0%, which blocks calibration while the position is still unknown. Zigbee2MQTT does not disable those buttons.
+In Home Assistant, reset keeps Open and Close enabled until both ends are saved. Home Assistant otherwise disables Open at 100% and Close at 0%, which blocks calibration while the position is still unknown. Zigbee2MQTT does not disable those buttons.
 
-### Reverse right
-Turn on Reverse right when Open on the right panel moves it toward closed. The setting stays on that motor if Swap sides later renames it.
+### Swap sides
+Choose swap to exchange which curtain the left and right endpoints drive. Choose swap again to put them back.
 
-With Reverse right on, Set fully open and Set fully closed write the opposite values. The motor's own open direction is backwards, so the window has to be stored as its closed end. Reset that side before setting the ends again. Otherwise the motor treats the window as fully open, refuses Open, and runs Close past the window.
+The travel limits stay with the endpoint. After one swap, a panel runs the other side's travel and stops in the wrong place. Calibrate both sides again if the swap is kept. Swapping once more puts each panel back on the limits it already had. The action does not keep an on or off state, so Home Assistant will not swap the curtains again on restart.
 <!-- Notes END: Do not edit below this line -->
