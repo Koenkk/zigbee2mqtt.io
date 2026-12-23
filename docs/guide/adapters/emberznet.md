@@ -85,6 +85,21 @@ With external antenna(+3 dBi). Only supports software flow control (make sure no
 
 :::
 
+::: details SONOFF Dongle-LMG21
+
+Chip: [EFR32MG21A020F768IM32](https://www.silabs.com/wireless/zigbee/efr32mg21-series-2-socs/device.efr32mg21a020f768im32)
+
+An iterative version of the ZBDongle-E, more refined. With external antenna(+2 dBi). Only supports software flow control (make sure not to set `rtscts: true`).
+
+- [Product Page](https://dongle.sonoff.tech/guide/dongle-lmg21/dongle-lmg21-introduction/)
+- [Flashing](https://dongle.sonoff.tech/sonoff-dongle-flasher/)
+- [Hardware-specification](https://dongle.sonoff.tech/guide/dongle-lmg21/dongle-lmg21-hardware-specification/)
+- [Buy](https://sonoff.tech/en-us/products/sonoff-dongle-lite-mg21-zigbee-thread-usb-dongle-dongle-lmg21)
+
+<img src="../../images/Dongle-LMG21_600_600.png" width="200" />
+
+:::
+
 ::: details SMLIGHT SLZB-07mg24
 
 Chip: [efr32mg24a020f1024im40](https://www.silabs.com/wireless/zigbee/efr32mg24-series-2-socs/device.efr32mg24a020f1024im40?tab=specs)
