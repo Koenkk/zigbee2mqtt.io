@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en-US" data-color-mode="auto" data-color-mode-switch="true">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="generator" content="VuePress 2.0.0-rc.33" />
+    <style>
+      :root {
+        --vp-c-bg: #fff;
+      }
+
+      [data-theme='dark'] {
+        --vp-c-bg: #1b1b1f;
+      }
+
+      html,
+      body {
+        background-color: var(--vp-c-bg);
+      }
+    </style>
+    <script>
+      ;(() => {
+        const root = document.documentElement
+        // `colorMode` and `colorModeSwitch` are injected into this template at
+        // build time, so the very first paint can follow the theme options
+        const colorMode = root.dataset.colorMode || 'auto'
+        const colorModeSwitch = root.dataset.colorModeSwitch !== 'false'
+        const prefersDark = window.matchMedia(
+          '(prefers-color-scheme: dark)',
+        ).matches
+        let isDark = false
+
+        if (!colorModeSwitch) {
+          // switching is disabled, the mode is not a preference
+          isDark = colorMode === 'dark'
+        } else {
+          // the stored preference falls back to the configured mode, and
+          // `auto` follows the system
+          const preference =
+            localStorage.getItem('vuepress-color-scheme') || colorMode
+
+          isDark = preference === 'auto' ? prefersDark : preference === 'dark'
+        }
+
+        root.dataset.theme = isDark ? 'dark' : 'light'
+      })()
+    </script>
+    <script>if(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) { window.document.querySelector('html').classList.add('dark');} </script><link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png"><link rel="apple-touch-icon" type="image/png" sizes="180x180" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><link rel="mask-icon" color="#ffc135" href="/safari-pinned-tab.svg"><meta name="msapplication-TileColor" content="#ffc135"><meta name="theme-color" content="#ffc135"><title>Zigbee2MQTT</title><meta name="description" content="Zigbee to MQTT bridge, get rid of your proprietary Zigbee bridges">
+    <link rel="preload" href="/assets/style-tDO0ZmCg.css" as="style"><link rel="stylesheet" href="/assets/style-tDO0ZmCg.css">
+    <link rel="modulepreload" href="/assets/app-DWr2H9Jm.js"><link rel="modulepreload" href="/assets/404.html-DcCtqtXN.js">
+    
+  </head>
+  <body>
+    <div id="app"><!--[--><div class="vp-theme-container" vp-container data-v-c75c75d9><main class="page" data-v-c75c75d9><div vp-content data-v-c75c75d9><h1 data-v-c75c75d9>404</h1><blockquote data-v-c75c75d9>There&#39;s nothing here.</blockquote><a class="route-link" href="/" data-v-c75c75d9>Take me home</a></div></main></div><!--[--><!----><!--]--><!--]--></div>
+    <script type="module" src="/assets/app-DWr2H9Jm.js" defer></script>
+  </body>
+</html>
