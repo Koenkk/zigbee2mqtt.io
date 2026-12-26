@@ -26,10 +26,18 @@ pageClass: device-page
 <!-- Notes BEGIN: You can edit here. Add "## Notes" headline if not already present. -->
 ## Notes
 
+### Firmware differences (`TKA105` / `XHK1-TC` vs. `XHK1-UE`)
+Unlike the Universal Electronics `XHK1-UE` (which starts an internal beep timer on `exit_delay` / `entry_delay` even when `secondsremain: 0` and `audiblenotif: 0`), the Technicolor `XHK1-TC` (raw Zigbee model `TKA105`) strictly requires non-zero values for both delay seconds and audible notifications to beep:
+
+* **`entry_delay` (`0x05`) & `arming_away` (`0x0a`):** Require `seconds` (e.g. `30`) and `audible_notif: 1` to start beeping (slow → fast countdown pattern).
+* **`exit_delay` (`0x04`):** Ignored by the `TKA105` firmware for audible countdown beeps; use `arming_away` (`0x0a`) instead (or map `exit_delay` to `0x0a` via a custom converter).
+* **`not_ready` (`0x06`) & `in_alarm` (`0x07`):** Visual indication only on the `TKA105` (orange LED for `not_ready`, red LED for `in_alarm`). The internal buzzer does **not** sound for these modes, even with `seconds` and `audible_notif: 1`.
+* **Sleeping device:** Because this keypad is battery-powered and sleeps when idle, it may only pick up a newly published `arm_mode` when woken up (e.g. motion detected or key press).
+
 ### Arming/Disarming from the server
 To set arming mode publish the following payload to `zigbee2mqtt/FRIENDLY_NAME/set` topic:
 
-```js
+```json
 {
     "arm_mode": {
         "mode": "arm_all_zones"
@@ -37,15 +45,66 @@ To set arming mode publish the following payload to `zigbee2mqtt/FRIENDLY_NAME/s
 }
 ```
 Valid `mode` values as per ZCL specifications are `disarm`, `arm_day_zones`, `arm_night_zones`, `arm_all_zones`, `exit_delay`, `entry_delay`, `not_ready`, `in_alarm`, `arming_stay`, `arming_night`, `arming_away`.
+
+#### Payloads with `seconds` and `audible_notif` (required for `TKA105` beeps)
+To trigger the countdown beep on the `TKA105` (with a custom converter or Z2M support exposing these fields), include `seconds` and `audible_notif`:
+
+* **Entry delay (e.g. 30 seconds with beep):**
+```json
+{
+    "arm_mode": {
+        "mode": "entry_delay",
+        "seconds": 30,
+        "audible_notif": 1
+    }
+}
+```
+
+* **Exit delay (e.g. 60 seconds with slow → fast beep):** Use `arming_away` directly on stock `TKA105`, or `exit_delay` if your custom converter remaps `0x04` → `0x0a`:
+```json
+{
+    "arm_mode": {
+        "mode": "arming_away",
+        "seconds": 60,
+        "audible_notif": 1
+    }
+}
+```
+
+* **Stop beeping / Disarm:**
+```json
+{
+    "arm_mode": {
+        "mode": "disarm"
+    }
+}
+```
+
+* **Visual-only status (`not_ready` = orange LED, `in_alarm` = red LED):**
+```json
+{
+    "arm_mode": {
+        "mode": "not_ready"
+    }
+}
+```
+```json
+{
+    "arm_mode": {
+        "mode": "in_alarm"
+    }
+}
+```
+
 ### Arming/Disarming from the keypad
 When an attempt to set arm mode is done on the keypad, Zigbee2MQTT will publish the following payload to topic `zigbee2mqtt/FRIENDLY_NAME`:
 
-```js
+```json
 {
-    "action": "arm_all_zones", // This is the example
-    "action_code": "123", // The code being entered
-    "action_zone": 0, // The zone being armed (always 0)
-    "action_transaction": 99 // The transaction number
+    "action": "arm_all_zones",
+    "action_code": "123",
+    "action_zone": 0,
+    "action_transaction": 99
 }
 ```
 
@@ -53,19 +112,18 @@ The automation server must validate the request and send a notification to the k
 
 Do so by sending the following payload to `zigbee2mqtt/FRIENDLY_NAME/set`:
 
-```js
+```json
 {
     "arm_mode": {
-        "transaction": 99, // Transaction number (this must be the same as the keypad request `action_transaction`)
-        "mode": "arm_all_zones" // Mode (this must be the same as the keypad request `action`)
+        "transaction": 99,
+        "mode": "arm_all_zones"
     }
 }
 ```
-Valid `mode` values are `disarm`, `arm_day_zones`, `arm_night_zones`, `arm_all_zones`, `invalid_code`, `not_ready`, `already_disarmed`
+Valid `mode` values are `disarm`, `arm_day_zones`, `arm_night_zones`, `arm_all_zones`, `invalid_code`, `not_ready`, `already_disarmed`.
 
-The automation server must follow the notification with an actual change to the correct arm mode. For the example above, the server should respond with `exit_delay`, count the elapsed time (e.g 30 secs), then change mode again to `arm_all_zones` (see "Arming/Disarming from the server" section above)
+The automation server must follow the notification with an actual change to the correct arm mode. For the example above, the server should respond with `arming_away` (or `exit_delay` when using a custom converter) including `seconds` and `audible_notif`, count the elapsed time (e.g. 30 secs), then change mode again to `arm_all_zones` (see "Arming/Disarming from the server" section above).
 <!-- Notes END: Do not edit below this line -->
-
 
 
 ## Options
