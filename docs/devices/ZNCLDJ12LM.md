@@ -45,7 +45,7 @@ By publishing to `zigbee2mqtt/FRIENDLY_NAME/set` various device attributes can b
 - **hand_open**: (`true`/`false`, default: `true`). By default motor starts rotating when you pull the curtain by hand. You can disable this behaviour.
 - **reset_limits**: (`true`/`false`, default: `false`). Reset the motor. When a path was cleared from obstacles.
 
-You can send a subset of options, all options that won't be specified will be revered to default.
+You can send a subset of options, all options that won't be specified will be reverted to default.
 
 After changing `reverse_direction` you will need to fully open and fully close the curtain so the motor will re-detect edges. `reverse_direction` will get new state only after this recalibration.
 

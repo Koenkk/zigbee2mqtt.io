@@ -31,7 +31,7 @@ pageClass: device-page
 Push the included pin in the small hole on the case of the device and hold for ~5 seconds until the LED starts flashing.
 
 ### Triggering the alarm
-The alarm can be trigged by publishing to `zigbee2mqtt/FRIENDLY_NAME/set` message
+The alarm can be triggered by publishing to `zigbee2mqtt/FRIENDLY_NAME/set` message
 `{"warning": {"duration": 10, "mode": "emergency", "strobe": false}}`.
 
 Where:
