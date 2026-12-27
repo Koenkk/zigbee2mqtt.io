@@ -48,7 +48,7 @@ When pairing, the LED will blink slowly in orange while searching for a network.
 
 When pairing is in progress, the LED will stay on in green. The official documentation is very unclear on what this actually means.
 
-After successfuly pairing, the LED will turn off.
+After successfully pairing, the LED will turn off.
 
 If pairing failed, the LED will stay solidly orange for three seconds.
 
