@@ -50,7 +50,7 @@ Open the shutter completely
 
 These roller shutters could be paired only for 40 minutes until the programming window has been activated, here are steps to start a new programming window :
 - Cut shutters power during at lest 7 seconds and then restore it
-- Press `↓` remote button during at least 4 seconds, the shutter should down for 3 seconds to aknowledge action
+- Press `↓` remote button during at least 4 seconds, the shutter should down for 3 seconds to acknowledge action
 
 #### Step 3
 
@@ -65,7 +65,7 @@ Enter shutter in programming mode with the following procedure :
 #### Step 5
 
 The shutter should appear in Z2M devices, so now you can exit the programming mode using the following procedure :
-- Press `↓` remote button during less than 0.5 seconds, the shutter should move to aknowledge action
+- Press `↓` remote button during less than 0.5 seconds, the shutter should move to acknowledge action
 <!-- Notes END: Do not edit below this line -->
 
 

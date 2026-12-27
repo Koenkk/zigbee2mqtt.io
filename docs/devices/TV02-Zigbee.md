@@ -32,7 +32,7 @@ pageClass: device-page
 1. Pull the cover in the direction out from the radiator
 2. Insert 2x AA batteries. Manual says alkaline ones should last for 1,5years. When replacing old batteries, it is recommended to wait approx 1 minute before inserting new ones.
 3. Ins will appear on the display - motor is travelling back - to allow easy installation (Ins + rotating n is shown). After few seconds Ada is shown.
-4. Install the thermostat on radiator valve - display whould be on top side.
+4. Install the thermostat on radiator valve - display would be on top side.
 5. Insert the cover back to thermostat - Push and Pull symbols should match.
 6. Shortly press the big round button - adaptation to the valve will start (Ada + rotating n is shown).
 7. To pair - long-press the main big rotating button. Make sure the thermostat has a good signal from Zigbee coordinator.
