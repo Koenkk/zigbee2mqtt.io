@@ -18,8 +18,9 @@ pageClass: device-page
 | Model | ZTS-EU_4gang  |
 | Vendor  | [Moes](/supported-devices/#v=Moes)  |
 | Description | Wall touch light switch (4 gang) |
-| Exposes | switch (state), indicate_light, power_on_behavior, linkquality |
+| Exposes | switch (state), indicate_light, power_on_behavior |
 | Picture | ![Moes ZTS-EU_4gang](https://www.zigbee2mqtt.io/images/devices/ZTS-EU_4gang.png) |
+
 
 
 <!-- Notes BEGIN: You can edit here. Add "## Notes" headline if not already present. -->
@@ -28,6 +29,11 @@ pageClass: device-page
 <!-- Notes END: Do not edit below this line -->
 
 
+
+## Options
+*[How to use device type specific configuration](../guide/configuration/devices-groups.md#specific-device-options)*
+
+* `time_start`: Reply to Tuya-specific time synchronization requests: "1970" - Reply with seconds since 1970/01/01 (recommended, should stop the device from asking), "2000" - Reply with seconds since 2000/01/01 (use if the weekday is wrong with 1970), "off" - Don't reply (use if replying causes too much traffic). Default for this device: "off". The value must be one of `1970`, `2000`, `off`
 
 
 ## Exposes
@@ -56,20 +62,13 @@ It's not possible to read (`/get`) this value.
 Indicator light status.
 Value can be found in the published state on the `indicate_light` property.
 It's not possible to read (`/get`) this value.
-To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"indicate_light": NEW_VALUE}`.
+To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"indicate_light": "VALUE"}`.
 The possible values are: `off`, `switch`, `position`, `freeze`.
 
 ### Power on behavior (enum)
 Controls the behavior when the device is powered on.
 Value can be found in the published state on the `power_on_behavior` property.
 It's not possible to read (`/get`) this value.
-To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"power_on_behavior": NEW_VALUE}`.
+To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"power_on_behavior": "VALUE"}`.
 The possible values are: `off`, `on`, `previous`.
-
-### Linkquality (numeric)
-Link quality (signal strength).
-Value can be found in the published state on the `linkquality` property.
-It's not possible to read (`/get`) or write (`/set`) this value.
-The minimal value is `0` and the maximum value is `255`.
-The unit of this value is `lqi`.
 

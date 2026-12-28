@@ -18,8 +18,9 @@ pageClass: device-page
 | Model | SJCGQ11LM  |
 | Vendor  | [Aqara](/supported-devices/#v=Aqara)  |
 | Description | Water leak sensor |
-| Exposes | battery, water_leak, battery_low, voltage, device_temperature, power_outage_count, trigger_count, linkquality |
+| Exposes | battery, voltage, device_temperature, power_outage_count, trigger_count, water_leak, battery_low |
 | Picture | ![Aqara SJCGQ11LM](https://www.zigbee2mqtt.io/images/devices/SJCGQ11LM.png) |
+
 
 
 <!-- Notes BEGIN: You can edit here. Add "## Notes" headline if not already present. -->
@@ -30,6 +31,20 @@ Uses CR2032 battery.
 
 ### Pairing
 Press and hold the reset button by pressing hard on the top of the device (water drop logo) for +- 5 seconds (until the blue light inside the device, under the water drop starts blinking). After this the device will automatically join.
+In some cases, the sensor may not want to pair. Remove the battery and while you put it back in, keep the reset button pressed until the pairing is complete.
+
+> [!NOTE]
+> In case you experience pairing issues:
+> - Try to press the reset button +-5 seconds until it flashes, wait 1 second, push the button short 2x times to enforce communication.
+> - If migrating the device from another network, turn off the old network before pairing with the new one.
+
+### Pairing through a router
+
+Pairing difficulties have been reported on networks with a large number of devices, although network size has not been established as the cause. If the reset procedures above do not help:
+
+- Disable joining for all devices, then use the frontend's permit-join dropdown to enable joining through a specific nearby router instead of **All**. This does not guarantee the sensor will choose that router as its parent.
+- Successful joins have been reported through Philips Hue lights and a Sengled plug, while attempts through an older SONOFF ZBMINI have failed. Compatibility may vary by router model and firmware; if one router does not work, try another.
+- Place the sensor right beside the selected router while pairing. After joining, it may work farther away, but successful pairing does not guarantee reliable operation at the final location. Check that water-leak and clear reports arrive after moving it.
 <!-- Notes END: Do not edit below this line -->
 
 
@@ -48,18 +63,6 @@ Value can be found in the published state on the `battery` property.
 It's not possible to read (`/get`) or write (`/set`) this value.
 The minimal value is `0` and the maximum value is `100`.
 The unit of this value is `%`.
-
-### Water leak (binary)
-Indicates whether the device detected a water leak.
-Value can be found in the published state on the `water_leak` property.
-It's not possible to read (`/get`) or write (`/set`) this value.
-If value equals `true` water leak is ON, if `false` OFF.
-
-### Battery low (binary)
-Indicates if the battery of this device is almost empty.
-Value can be found in the published state on the `battery_low` property.
-It's not possible to read (`/get`) or write (`/set`) this value.
-If value equals `true` battery low is ON, if `false` OFF.
 
 ### Voltage (numeric)
 Voltage of the battery in millivolts.
@@ -83,10 +86,15 @@ Indicates how many times the sensor was triggered (since last scheduled report).
 Value can be found in the published state on the `trigger_count` property.
 It's not possible to read (`/get`) or write (`/set`) this value.
 
-### Linkquality (numeric)
-Link quality (signal strength).
-Value can be found in the published state on the `linkquality` property.
+### Water leak (binary)
+Indicates whether the device detected a water leak.
+Value can be found in the published state on the `water_leak` property.
 It's not possible to read (`/get`) or write (`/set`) this value.
-The minimal value is `0` and the maximum value is `255`.
-The unit of this value is `lqi`.
+If value equals `true` water leak is ON, if `false` OFF.
+
+### Battery low (binary)
+Indicates whether the battery of the device is almost empty.
+Value can be found in the published state on the `battery_low` property.
+It's not possible to read (`/get`) or write (`/set`) this value.
+If value equals `true` battery low is ON, if `false` OFF.
 

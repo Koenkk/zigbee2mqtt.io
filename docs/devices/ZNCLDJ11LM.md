@@ -18,8 +18,9 @@ pageClass: device-page
 | Model | ZNCLDJ11LM  |
 | Vendor  | [Aqara](/supported-devices/#v=Aqara)  |
 | Description | Curtain controller |
-| Exposes | cover (state, position), running, motor_state, linkquality |
+| Exposes | cover (state, position), running, motor_state |
 | Picture | ![Aqara ZNCLDJ11LM](https://www.zigbee2mqtt.io/images/devices/ZNCLDJ11LM.png) |
+
 
 
 <!-- Notes BEGIN: You can edit here. Add "## Notes" headline if not already present. -->
@@ -47,7 +48,7 @@ By publishing to `zigbee2mqtt/FRIENDLY_NAME/set` various device attributes can b
 - **hand_open**: (`true`/`false`, default: `true`). By default motor starts rotating when you pull the curtain by hand. You can disable this behaviour.
 - **reset_limits**: (`true`/`false`, default: `false`). Reset the motor. When a path was cleared from obstacles.
 
-You can send a subset of options, all options that won't be specified will be revered to default.
+You can send a subset of options, all options that won't be specified will be reverted to default.
 
 After changing `reverse_direction` you will need to fully open and fully close the curtain so the motor will re-detect edges. `reverse_direction` will get new state only after this recalibration.
 
@@ -60,22 +61,35 @@ If motor is used without battery it may lose configuration after long power outa
 
 Home Assistant automation example:
 ```yaml
-- alias: Calibrate curtain
-  trigger:
-  - platform: homeassistant
-    event: start
-  action:
-  - service: mqtt.publish
-    data:
-      topic: zigbee2mqtt/<FRIENDLY_NAME>/set
-      payload: "{ \"options\": { \"reset_limits\": true } }"
-      # note "" are escaped with \ else will not work if you want to send payload as json
-  - service: cover.close_cover
-    entity_id: cover.<COVER_ID>
-  - delay:
-      seconds: 13 #wait for closure complete
-  - service: cover.open_cover
-    entity_id: cover.<COVER_ID>
+- id: "<Automation_ID>"
+  alias: Calibrate curtain
+  description: "Calibrate curtain"
+  triggers:
+    - trigger: homeassistant
+      event: start
+  conditions: []
+  actions:
+    - action: mqtt.publish
+      metadata: {}
+      data:
+        topic: zigbee2mqtt/<FRIENDLY_NAME>/set
+        payload: >-
+          {{ {'options': {'reset_limits': true}} | tojson }}
+    - action: cover.close_cover
+      metadata: {}
+      data: {}
+      target:
+        device_id: <COVER_ID>
+    - delay:
+        hours: 0
+        minutes: 0
+        seconds: 13
+        milliseconds: 0
+    - action: cover.open_cover
+      metadata: {}
+      data: {}
+      target:
+        device_id: <COVER_ID>
 ```
 
 Motor leaves calibration mode automatically after it reaches the both open and close curtain position limits. Calibration is mandatory for proper position reporting and ability to set intermediate positions.
@@ -89,7 +103,7 @@ This device supports OTA updates, for more information see [OTA updates](../guid
 ## Options
 *[How to use device type specific configuration](../guide/configuration/devices-groups.md#specific-device-options)*
 
-* `invert_cover`: Inverts the cover position, false: open=100,close=0, true: open=0,close=100 (default false). The value must be `true` or `false`
+* `invert_cover`: Inverts the reported cover position and the state derived from it, false: open=100,close=0, true: open=0,close=100 (default false). The value must be `true` or `false`
 
 
 ## Exposes
@@ -111,11 +125,4 @@ Motor state.
 Value can be found in the published state on the `motor_state` property.
 It's not possible to read (`/get`) or write (`/set`) this value.
 The possible values are: `stopped`, `opening`, `closing`.
-
-### Linkquality (numeric)
-Link quality (signal strength).
-Value can be found in the published state on the `linkquality` property.
-It's not possible to read (`/get`) or write (`/set`) this value.
-The minimal value is `0` and the maximum value is `255`.
-The unit of this value is `lqi`.
 

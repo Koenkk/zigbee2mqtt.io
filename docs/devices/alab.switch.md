@@ -18,8 +18,9 @@ pageClass: device-page
 | Model | alab.switch  |
 | Vendor  | [Alab](/supported-devices/#v=Alab)  |
 | Description | Four channel relay board with four inputs |
-| Exposes | switch (state), input_state, action, linkquality |
+| Exposes | switch (state), input_state, action |
 | Picture | ![Alab alab.switch](https://www.zigbee2mqtt.io/images/devices/alab.switch.png) |
+
 
 
 <!-- Notes BEGIN: You can edit here. Add "## Notes" headline if not already present. -->
@@ -85,28 +86,28 @@ Examples : `{"state" : "ON", "on_time": 300}`, `{"state" : "ON", "on_time": 300,
 Input state.
 Value can be found in the published state on the `input_state_in1` property.
 To read (`/get`) the value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/get` with payload `{"input_state_in1": ""}`.
-To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"input_state_in1": NEW_VALUE}`.
+To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"input_state_in1": VALUE}`.
 The minimal value is `0` and the maximum value is `1`.
 
 ### Input state (numeric, in2 endpoint)
 Input state.
 Value can be found in the published state on the `input_state_in2` property.
 To read (`/get`) the value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/get` with payload `{"input_state_in2": ""}`.
-To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"input_state_in2": NEW_VALUE}`.
+To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"input_state_in2": VALUE}`.
 The minimal value is `0` and the maximum value is `1`.
 
 ### Input state (numeric, in3 endpoint)
 Input state.
 Value can be found in the published state on the `input_state_in3` property.
 To read (`/get`) the value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/get` with payload `{"input_state_in3": ""}`.
-To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"input_state_in3": NEW_VALUE}`.
+To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"input_state_in3": VALUE}`.
 The minimal value is `0` and the maximum value is `1`.
 
 ### Input state (numeric, in4 endpoint)
 Input state.
 Value can be found in the published state on the `input_state_in4` property.
 To read (`/get`) the value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/get` with payload `{"input_state_in4": ""}`.
-To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"input_state_in4": NEW_VALUE}`.
+To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"input_state_in4": VALUE}`.
 The minimal value is `0` and the maximum value is `1`.
 
 ### Action (enum)
@@ -114,11 +115,4 @@ Triggered action (e.g. a button click).
 Value can be found in the published state on the `action` property.
 It's not possible to read (`/get`) or write (`/set`) this value.
 The possible values are: `on_l1`, `on_l2`, `on_l3`, `on_l4`, `off_l1`, `off_l2`, `off_l3`, `off_l4`, `toggle_l1`, `toggle_l2`, `toggle_l3`, `toggle_l4`.
-
-### Linkquality (numeric)
-Link quality (signal strength).
-Value can be found in the published state on the `linkquality` property.
-It's not possible to read (`/get`) or write (`/set`) this value.
-The minimal value is `0` and the maximum value is `255`.
-The unit of this value is `lqi`.
 

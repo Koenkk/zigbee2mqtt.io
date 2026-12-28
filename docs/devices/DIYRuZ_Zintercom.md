@@ -18,8 +18,9 @@ pageClass: device-page
 | Model | DIYRuZ_Zintercom  |
 | Vendor  | [DIYRuZ](/supported-devices/#v=DIYRuZ)  |
 | Description | Matrix intercom auto opener |
-| Exposes | state, mode, sound, time_ring, time_talk, time_open, time_bell, time_report, battery, linkquality |
+| Exposes | state, mode, sound, time_ring, time_talk, time_open, time_bell, time_report, battery |
 | Picture | ![DIYRuZ DIYRuZ_Zintercom](https://www.zigbee2mqtt.io/images/devices/DIYRuZ_Zintercom.png) |
+
 
 
 <!-- Notes BEGIN: You can edit here. Add "## Notes" headline if not already present. -->
@@ -42,21 +43,21 @@ The possible values are: `idle`, `ring`, `talk`, `open`, `drop`.
 Select open mode.
 Value can be found in the published state on the `mode` property.
 To read (`/get`) the value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/get` with payload `{"mode": ""}`.
-To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"mode": NEW_VALUE}`.
+To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"mode": "VALUE"}`.
 The possible values are: `never`, `once`, `always`, `drop`.
 
 ### Sound (binary)
 Enable or disable sound.
 Value can be found in the published state on the `sound` property.
 To read (`/get`) the value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/get` with payload `{"sound": ""}`.
-To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"sound": NEW_VALUE}`.
+To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"sound": "VALUE"}`.
 If value equals `ON` sound is ON, if `OFF` OFF.
 
 ### Time ring (numeric)
 Time to ring before answer.
 Value can be found in the published state on the `time_ring` property.
 To read (`/get`) the value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/get` with payload `{"time_ring": ""}`.
-To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"time_ring": NEW_VALUE}`.
+To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"time_ring": VALUE}`.
 The minimal value is `0` and the maximum value is `600`.
 The unit of this value is `sec`.
 
@@ -64,7 +65,7 @@ The unit of this value is `sec`.
 Time to hold before open.
 Value can be found in the published state on the `time_talk` property.
 To read (`/get`) the value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/get` with payload `{"time_talk": ""}`.
-To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"time_talk": NEW_VALUE}`.
+To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"time_talk": VALUE}`.
 The minimal value is `0` and the maximum value is `600`.
 The unit of this value is `sec`.
 
@@ -72,7 +73,7 @@ The unit of this value is `sec`.
 Time to open before end.
 Value can be found in the published state on the `time_open` property.
 To read (`/get`) the value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/get` with payload `{"time_open": ""}`.
-To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"time_open": NEW_VALUE}`.
+To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"time_open": VALUE}`.
 The minimal value is `0` and the maximum value is `600`.
 The unit of this value is `sec`.
 
@@ -80,7 +81,7 @@ The unit of this value is `sec`.
 Time after last bell to finish ring.
 Value can be found in the published state on the `time_bell` property.
 To read (`/get`) the value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/get` with payload `{"time_bell": ""}`.
-To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"time_bell": NEW_VALUE}`.
+To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"time_bell": VALUE}`.
 The minimal value is `0` and the maximum value is `600`.
 The unit of this value is `sec`.
 
@@ -88,7 +89,7 @@ The unit of this value is `sec`.
 Reporting interval.
 Value can be found in the published state on the `time_report` property.
 To read (`/get`) the value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/get` with payload `{"time_report": ""}`.
-To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"time_report": NEW_VALUE}`.
+To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"time_report": VALUE}`.
 The minimal value is `0` and the maximum value is `1440`.
 The unit of this value is `min`.
 
@@ -98,11 +99,4 @@ Value can be found in the published state on the `battery` property.
 It's not possible to read (`/get`) or write (`/set`) this value.
 The minimal value is `0` and the maximum value is `100`.
 The unit of this value is `%`.
-
-### Linkquality (numeric)
-Link quality (signal strength).
-Value can be found in the published state on the `linkquality` property.
-It's not possible to read (`/get`) or write (`/set`) this value.
-The minimal value is `0` and the maximum value is `255`.
-The unit of this value is `lqi`.
 

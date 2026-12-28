@@ -1,6 +1,6 @@
 ---
-title: "Neo NAS-PS09B2 control via MQTT"
-description: "Integrate your Neo NAS-PS09B2 via Zigbee2MQTT with whatever smart home infrastructure you are using without the vendor's bridge or gateway."
+title: "NEO NAS-PS09B2 control via MQTT"
+description: "Integrate your NEO NAS-PS09B2 via Zigbee2MQTT with whatever smart home infrastructure you are using without the vendor's bridge or gateway."
 addedAt: 2024-03-31T19:12:51
 pageClass: device-page
 ---
@@ -11,15 +11,16 @@ pageClass: device-page
 <!-- Do not use h1 or h2 heading within "## Notes"-Section. -->
 <!-- !!!! -->
 
-# Neo NAS-PS09B2
+# NEO NAS-PS09B2
 
 |     |     |
 |-----|-----|
 | Model | NAS-PS09B2  |
-| Vendor  | [Neo](/supported-devices/#v=Neo)  |
+| Vendor  | [NEO](/supported-devices/#v=NEO)  |
 | Description | Human presence sensor |
-| Exposes | occupancy, human_motion_state, departure_delay, radar_range, radar_sensitivity, presence_sensitivity, dis_current, linkquality |
-| Picture | ![Neo NAS-PS09B2](https://www.zigbee2mqtt.io/images/devices/NAS-PS09B2.png) |
+| Exposes | occupancy, human_motion_state, departure_delay, radar_range, radar_sensitivity, presence_sensitivity, dis_current |
+| Picture | ![NEO NAS-PS09B2](https://www.zigbee2mqtt.io/images/devices/NAS-PS09B2.png) |
+
 
 
 <!-- Notes BEGIN: You can edit here. Add "## Notes" headline if not already present. -->
@@ -28,6 +29,11 @@ pageClass: device-page
 <!-- Notes END: Do not edit below this line -->
 
 
+
+## Options
+*[How to use device type specific configuration](../guide/configuration/devices-groups.md#specific-device-options)*
+
+* `time_start`: Reply to Tuya-specific time synchronization requests: "1970" - Reply with seconds since 1970/01/01 (recommended, should stop the device from asking), "2000" - Reply with seconds since 2000/01/01 (use if the weekday is wrong with 1970), "off" - Don't reply (use if replying causes too much traffic). Default for this device: "off". The value must be one of `1970`, `2000`, `off`
 
 
 ## Exposes
@@ -48,7 +54,7 @@ The possible values are: `none`, `small`, `large`.
 Presence Time.
 Value can be found in the published state on the `departure_delay` property.
 It's not possible to read (`/get`) this value.
-To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"departure_delay": NEW_VALUE}`.
+To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"departure_delay": VALUE}`.
 The minimal value is `3` and the maximum value is `600`.
 The unit of this value is `s`.
 
@@ -56,7 +62,7 @@ The unit of this value is `s`.
 Motion Range Detection.
 Value can be found in the published state on the `radar_range` property.
 It's not possible to read (`/get`) this value.
-To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"radar_range": NEW_VALUE}`.
+To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"radar_range": VALUE}`.
 The minimal value is `150` and the maximum value is `600`.
 The unit of this value is `cm`.
 
@@ -64,14 +70,14 @@ The unit of this value is `cm`.
 Motion Detection Sensitivity.
 Value can be found in the published state on the `radar_sensitivity` property.
 It's not possible to read (`/get`) this value.
-To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"radar_sensitivity": NEW_VALUE}`.
+To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"radar_sensitivity": VALUE}`.
 The minimal value is `0` and the maximum value is `7`.
 
 ### Presence sensitivity (numeric)
 Motionless Detection Sensitivity.
 Value can be found in the published state on the `presence_sensitivity` property.
 It's not possible to read (`/get`) this value.
-To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"presence_sensitivity": NEW_VALUE}`.
+To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"presence_sensitivity": VALUE}`.
 The minimal value is `0` and the maximum value is `7`.
 
 ### Current distance (numeric)
@@ -80,11 +86,4 @@ Value can be found in the published state on the `dis_current` property.
 It's not possible to read (`/get`) or write (`/set`) this value.
 The minimal value is `0` and the maximum value is `1000`.
 The unit of this value is `cm`.
-
-### Linkquality (numeric)
-Link quality (signal strength).
-Value can be found in the published state on the `linkquality` property.
-It's not possible to read (`/get`) or write (`/set`) this value.
-The minimal value is `0` and the maximum value is `255`.
-The unit of this value is `lqi`.
 

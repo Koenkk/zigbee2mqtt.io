@@ -18,9 +18,10 @@ pageClass: device-page
 | Model | CTP-R01  |
 | Vendor  | [Aqara](/supported-devices/#v=Aqara)  |
 | Description | Cube T1 Pro |
-| Exposes | battery, voltage, power_outage_count, operation_mode, side, action_from_side, action_angle, action, linkquality |
+| Exposes | battery, voltage, power_outage_count, operation_mode, side, action_from_side, action_angle, action |
 | Picture | ![Aqara CTP-R01](https://www.zigbee2mqtt.io/images/devices/CTP-R01.png) |
 | White-label | Aqara MFCZQ12LM |
+
 
 
 <!-- Notes BEGIN: You can edit here. Add "## Notes" headline if not already present. -->
@@ -83,11 +84,6 @@ There are two ways to toggle between scene mode and action mode:
 This device supports OTA updates, for more information see [OTA updates](../guide/usage/ota_updates.md).
 
 
-## Options
-*[How to use device type specific configuration](../guide/configuration/devices-groups.md#specific-device-options)*
-
-* `legacy`: Set to false to disable the legacy integration (highly recommended), will change structure of the published payload (default true). The value must be `true` or `false`
-
 
 ## Exposes
 
@@ -113,7 +109,7 @@ It's not possible to read (`/get`) or write (`/set`) this value.
 [Soft Switch]: There is a configuration window, opens once an hour on itself, only during which the cube will respond to mode switch. Mode switch will be scheduled to take effect when the window becomes available. You can also give it a throw action (no backward motion) to force a respond! Otherwise, you may open lid and click LINK once to make the cube respond immediately. [Hard Switch]: Open lid and click LINK button 5 times..
 Value will **not** be published in the state.
 It's not possible to read (`/get`) this value.
-To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"operation_mode": NEW_VALUE}`.
+To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"operation_mode": "VALUE"}`.
 The possible values are: `action_mode`, `scene_mode`.
 
 ### Side (numeric)
@@ -139,11 +135,4 @@ Triggered action (e.g. a button click).
 Value can be found in the published state on the `action` property.
 It's not possible to read (`/get`) or write (`/set`) this value.
 The possible values are: `shake`, `throw`, `tap`, `slide`, `flip180`, `flip90`, `hold`, `side_up`, `rotate_left`, `rotate_right`, `1_min_inactivity`, `flip_to_side`.
-
-### Linkquality (numeric)
-Link quality (signal strength).
-Value can be found in the published state on the `linkquality` property.
-It's not possible to read (`/get`) or write (`/set`) this value.
-The minimal value is `0` and the maximum value is `255`.
-The unit of this value is `lqi`.
 

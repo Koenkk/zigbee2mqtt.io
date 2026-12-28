@@ -1,7 +1,8 @@
-import type {SidebarConfig} from '@vuepress/theme-default';
+import type {SidebarOptions} from '@vuepress/theme-classic';
 import {getFiles} from './navbar';
 
-export const sidebar: SidebarConfig = {
+export const sidebar: SidebarOptions = {
+    '/devices/': false,
     '/guide/': [
         '/guide/getting-started/',
         {
@@ -32,6 +33,8 @@ export const sidebar: SidebarConfig = {
                 '/guide/configuration/device-availability.md',
                 '/guide/configuration/homeassistant.md',
                 '/guide/configuration/more-config-options.md',
+                '/guide/configuration/configuration-update.md',
+                '/guide/configuration/all-settings.md',
             ],
         },
         {
@@ -47,6 +50,8 @@ export const sidebar: SidebarConfig = {
                 '/guide/usage/ota_updates.md',
                 '/guide/usage/mqtt_topics_and_messages.md',
                 '/guide/usage/exposes.md',
+                '/guide/usage/health.md',
+                '/guide/usage/troubleshooting.md',
             ],
         },
         {

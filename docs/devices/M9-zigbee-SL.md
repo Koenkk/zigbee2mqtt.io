@@ -18,8 +18,9 @@ pageClass: device-page
 | Model | M9-zigbee-SL  |
 | Vendor  | [Tuya](/supported-devices/#v=Tuya)  |
 | Description | Smart Switch (4 gang + 4 scene) with neutral wire and motion sensing |
-| Exposes | switch (state), power_on_behavior, switch_mode, light_mode, backlight_mode, action, presence, delay, linkquality |
+| Exposes | switch (state), power_on_behavior, switch_mode, light_mode, backlight_mode, presence, delay, action |
 | Picture | ![Tuya M9-zigbee-SL](https://www.zigbee2mqtt.io/images/devices/M9-zigbee-SL.png) |
+
 
 
 <!-- Notes BEGIN: You can edit here. Add "## Notes" headline if not already present. -->
@@ -28,6 +29,11 @@ pageClass: device-page
 <!-- Notes END: Do not edit below this line -->
 
 
+
+## Options
+*[How to use device type specific configuration](../guide/configuration/devices-groups.md#specific-device-options)*
+
+* `time_start`: Reply to Tuya-specific time synchronization requests: "1970" - Reply with seconds since 1970/01/01 (recommended, should stop the device from asking), "2000" - Reply with seconds since 2000/01/01 (use if the weekday is wrong with 1970), "off" - Don't reply (use if replying causes too much traffic). Default for this device: "off". The value must be one of `1970`, `2000`, `off`
 
 
 ## Exposes
@@ -73,115 +79,115 @@ To control this switch publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set
 It's not possible to read (`/get`) this value.
 
 ### Power-on behavior (enum, l1 endpoint)
-Controls the behavior when the device is powered on after power loss. If you get an `UNSUPPORTED_ATTRIBUTE` error, the device does not support it..
+Controls the behavior when the device is powered on after power loss.
 Value can be found in the published state on the `power_on_behavior_l1` property.
 It's not possible to read (`/get`) this value.
-To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"power_on_behavior_l1": NEW_VALUE}`.
+To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"power_on_behavior_l1": "VALUE"}`.
 The possible values are: `off`, `previous`, `on`.
 
 ### Power-on behavior (enum, l2 endpoint)
-Controls the behavior when the device is powered on after power loss. If you get an `UNSUPPORTED_ATTRIBUTE` error, the device does not support it..
+Controls the behavior when the device is powered on after power loss.
 Value can be found in the published state on the `power_on_behavior_l2` property.
 It's not possible to read (`/get`) this value.
-To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"power_on_behavior_l2": NEW_VALUE}`.
+To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"power_on_behavior_l2": "VALUE"}`.
 The possible values are: `off`, `previous`, `on`.
 
 ### Power-on behavior (enum, l3 endpoint)
-Controls the behavior when the device is powered on after power loss. If you get an `UNSUPPORTED_ATTRIBUTE` error, the device does not support it..
+Controls the behavior when the device is powered on after power loss.
 Value can be found in the published state on the `power_on_behavior_l3` property.
 It's not possible to read (`/get`) this value.
-To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"power_on_behavior_l3": NEW_VALUE}`.
+To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"power_on_behavior_l3": "VALUE"}`.
 The possible values are: `off`, `previous`, `on`.
 
 ### Power-on behavior (enum, l4 endpoint)
-Controls the behavior when the device is powered on after power loss. If you get an `UNSUPPORTED_ATTRIBUTE` error, the device does not support it..
+Controls the behavior when the device is powered on after power loss.
 Value can be found in the published state on the `power_on_behavior_l4` property.
 It's not possible to read (`/get`) this value.
-To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"power_on_behavior_l4": NEW_VALUE}`.
+To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"power_on_behavior_l4": "VALUE"}`.
 The possible values are: `off`, `previous`, `on`.
 
 ### Power-on behavior (enum, l5 endpoint)
-Controls the behavior when the device is powered on after power loss. If you get an `UNSUPPORTED_ATTRIBUTE` error, the device does not support it..
+Controls the behavior when the device is powered on after power loss.
 Value can be found in the published state on the `power_on_behavior_l5` property.
 It's not possible to read (`/get`) this value.
-To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"power_on_behavior_l5": NEW_VALUE}`.
+To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"power_on_behavior_l5": "VALUE"}`.
 The possible values are: `off`, `previous`, `on`.
 
 ### Power-on behavior (enum, l6 endpoint)
-Controls the behavior when the device is powered on after power loss. If you get an `UNSUPPORTED_ATTRIBUTE` error, the device does not support it..
+Controls the behavior when the device is powered on after power loss.
 Value can be found in the published state on the `power_on_behavior_l6` property.
 It's not possible to read (`/get`) this value.
-To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"power_on_behavior_l6": NEW_VALUE}`.
+To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"power_on_behavior_l6": "VALUE"}`.
 The possible values are: `off`, `previous`, `on`.
 
 ### Power-on behavior (enum, l7 endpoint)
-Controls the behavior when the device is powered on after power loss. If you get an `UNSUPPORTED_ATTRIBUTE` error, the device does not support it..
+Controls the behavior when the device is powered on after power loss.
 Value can be found in the published state on the `power_on_behavior_l7` property.
 It's not possible to read (`/get`) this value.
-To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"power_on_behavior_l7": NEW_VALUE}`.
+To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"power_on_behavior_l7": "VALUE"}`.
 The possible values are: `off`, `previous`, `on`.
 
 ### Power-on behavior (enum, l8 endpoint)
-Controls the behavior when the device is powered on after power loss. If you get an `UNSUPPORTED_ATTRIBUTE` error, the device does not support it..
+Controls the behavior when the device is powered on after power loss.
 Value can be found in the published state on the `power_on_behavior_l8` property.
 It's not possible to read (`/get`) this value.
-To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"power_on_behavior_l8": NEW_VALUE}`.
+To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"power_on_behavior_l8": "VALUE"}`.
 The possible values are: `off`, `previous`, `on`.
 
 ### Switch mode (enum, l1 endpoint)
 Sets the mode of the switch to act as a switch or as a scene.
 Value can be found in the published state on the `switch_mode_l1` property.
 It's not possible to read (`/get`) this value.
-To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"switch_mode_l1": NEW_VALUE}`.
+To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"switch_mode_l1": "VALUE"}`.
 The possible values are: `switch`, `scene`.
 
 ### Switch mode (enum, l2 endpoint)
 Sets the mode of the switch to act as a switch or as a scene.
 Value can be found in the published state on the `switch_mode_l2` property.
 It's not possible to read (`/get`) this value.
-To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"switch_mode_l2": NEW_VALUE}`.
+To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"switch_mode_l2": "VALUE"}`.
 The possible values are: `switch`, `scene`.
 
 ### Switch mode (enum, l3 endpoint)
 Sets the mode of the switch to act as a switch or as a scene.
 Value can be found in the published state on the `switch_mode_l3` property.
 It's not possible to read (`/get`) this value.
-To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"switch_mode_l3": NEW_VALUE}`.
+To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"switch_mode_l3": "VALUE"}`.
 The possible values are: `switch`, `scene`.
 
 ### Switch mode (enum, l4 endpoint)
 Sets the mode of the switch to act as a switch or as a scene.
 Value can be found in the published state on the `switch_mode_l4` property.
 It's not possible to read (`/get`) this value.
-To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"switch_mode_l4": NEW_VALUE}`.
+To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"switch_mode_l4": "VALUE"}`.
 The possible values are: `switch`, `scene`.
 
 ### Switch mode (enum, l5 endpoint)
 Sets the mode of the switch to act as a switch or as a scene.
 Value can be found in the published state on the `switch_mode_l5` property.
 It's not possible to read (`/get`) this value.
-To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"switch_mode_l5": NEW_VALUE}`.
+To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"switch_mode_l5": "VALUE"}`.
 The possible values are: `switch`, `scene`.
 
 ### Switch mode (enum, l6 endpoint)
 Sets the mode of the switch to act as a switch or as a scene.
 Value can be found in the published state on the `switch_mode_l6` property.
 It's not possible to read (`/get`) this value.
-To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"switch_mode_l6": NEW_VALUE}`.
+To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"switch_mode_l6": "VALUE"}`.
 The possible values are: `switch`, `scene`.
 
 ### Switch mode (enum, l7 endpoint)
 Sets the mode of the switch to act as a switch or as a scene.
 Value can be found in the published state on the `switch_mode_l7` property.
 It's not possible to read (`/get`) this value.
-To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"switch_mode_l7": NEW_VALUE}`.
+To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"switch_mode_l7": "VALUE"}`.
 The possible values are: `switch`, `scene`.
 
 ### Switch mode (enum, l8 endpoint)
 Sets the mode of the switch to act as a switch or as a scene.
 Value can be found in the published state on the `switch_mode_l8` property.
 It's not possible to read (`/get`) this value.
-To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"switch_mode_l8": NEW_VALUE}`.
+To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"switch_mode_l8": "VALUE"}`.
 The possible values are: `switch`, `scene`.
 
 ### Light mode (enum, l1 endpoint)
@@ -192,7 +198,7 @@ The possible values are: `switch`, `scene`.
         Note: Orange light will turn off after light off delay, white light always stays on. Light mode updates on next state change.'.
 Value can be found in the published state on the `light_mode_l1` property.
 It's not possible to read (`/get`) this value.
-To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"light_mode_l1": NEW_VALUE}`.
+To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"light_mode_l1": "VALUE"}`.
 The possible values are: `normal`, `on`, `off`, `flash`.
 
 ### Light mode (enum, l2 endpoint)
@@ -203,7 +209,7 @@ The possible values are: `normal`, `on`, `off`, `flash`.
         Note: Orange light will turn off after light off delay, white light always stays on. Light mode updates on next state change.'.
 Value can be found in the published state on the `light_mode_l2` property.
 It's not possible to read (`/get`) this value.
-To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"light_mode_l2": NEW_VALUE}`.
+To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"light_mode_l2": "VALUE"}`.
 The possible values are: `normal`, `on`, `off`, `flash`.
 
 ### Light mode (enum, l3 endpoint)
@@ -214,7 +220,7 @@ The possible values are: `normal`, `on`, `off`, `flash`.
         Note: Orange light will turn off after light off delay, white light always stays on. Light mode updates on next state change.'.
 Value can be found in the published state on the `light_mode_l3` property.
 It's not possible to read (`/get`) this value.
-To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"light_mode_l3": NEW_VALUE}`.
+To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"light_mode_l3": "VALUE"}`.
 The possible values are: `normal`, `on`, `off`, `flash`.
 
 ### Light mode (enum, l4 endpoint)
@@ -225,7 +231,7 @@ The possible values are: `normal`, `on`, `off`, `flash`.
         Note: Orange light will turn off after light off delay, white light always stays on. Light mode updates on next state change.'.
 Value can be found in the published state on the `light_mode_l4` property.
 It's not possible to read (`/get`) this value.
-To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"light_mode_l4": NEW_VALUE}`.
+To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"light_mode_l4": "VALUE"}`.
 The possible values are: `normal`, `on`, `off`, `flash`.
 
 ### Light mode (enum, l5 endpoint)
@@ -236,7 +242,7 @@ The possible values are: `normal`, `on`, `off`, `flash`.
         Note: Orange light will turn off after light off delay, white light always stays on. Light mode updates on next state change.'.
 Value can be found in the published state on the `light_mode_l5` property.
 It's not possible to read (`/get`) this value.
-To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"light_mode_l5": NEW_VALUE}`.
+To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"light_mode_l5": "VALUE"}`.
 The possible values are: `normal`, `on`, `off`, `flash`.
 
 ### Light mode (enum, l6 endpoint)
@@ -247,7 +253,7 @@ The possible values are: `normal`, `on`, `off`, `flash`.
         Note: Orange light will turn off after light off delay, white light always stays on. Light mode updates on next state change.'.
 Value can be found in the published state on the `light_mode_l6` property.
 It's not possible to read (`/get`) this value.
-To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"light_mode_l6": NEW_VALUE}`.
+To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"light_mode_l6": "VALUE"}`.
 The possible values are: `normal`, `on`, `off`, `flash`.
 
 ### Light mode (enum, l7 endpoint)
@@ -258,7 +264,7 @@ The possible values are: `normal`, `on`, `off`, `flash`.
         Note: Orange light will turn off after light off delay, white light always stays on. Light mode updates on next state change.'.
 Value can be found in the published state on the `light_mode_l7` property.
 It's not possible to read (`/get`) this value.
-To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"light_mode_l7": NEW_VALUE}`.
+To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"light_mode_l7": "VALUE"}`.
 The possible values are: `normal`, `on`, `off`, `flash`.
 
 ### Light mode (enum, l8 endpoint)
@@ -269,21 +275,15 @@ The possible values are: `normal`, `on`, `off`, `flash`.
         Note: Orange light will turn off after light off delay, white light always stays on. Light mode updates on next state change.'.
 Value can be found in the published state on the `light_mode_l8` property.
 It's not possible to read (`/get`) this value.
-To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"light_mode_l8": NEW_VALUE}`.
+To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"light_mode_l8": "VALUE"}`.
 The possible values are: `normal`, `on`, `off`, `flash`.
 
 ### Backlight mode (binary)
 Mode of the backlight.
 Value can be found in the published state on the `backlight_mode` property.
 It's not possible to read (`/get`) this value.
-To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"backlight_mode": NEW_VALUE}`.
+To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"backlight_mode": "VALUE"}`.
 If value equals `ON` backlight mode is ON, if `OFF` OFF.
-
-### Action (enum)
-Triggered action (e.g. a button click).
-Value can be found in the published state on the `action` property.
-It's not possible to read (`/get`) or write (`/set`) this value.
-The possible values are: `scene_1`, `scene_2`, `scene_3`, `scene_4`, `scene_5`, `scene_6`, `scene_7`, `scene_8`.
 
 ### Presence (binary)
 Indicates whether the device detected presence.
@@ -295,14 +295,13 @@ If value equals `true` presence is ON, if `false` OFF.
 light off delay.
 Value can be found in the published state on the `delay` property.
 It's not possible to read (`/get`) this value.
-To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"delay": NEW_VALUE}`.
+To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"delay": VALUE}`.
 The minimal value is `0` and the maximum value is `1000`.
 The unit of this value is `sec`.
 
-### Linkquality (numeric)
-Link quality (signal strength).
-Value can be found in the published state on the `linkquality` property.
+### Action (enum)
+Triggered action (e.g. a button click).
+Value can be found in the published state on the `action` property.
 It's not possible to read (`/get`) or write (`/set`) this value.
-The minimal value is `0` and the maximum value is `255`.
-The unit of this value is `lqi`.
+The possible values are: `scene_1`, `scene_2`, `scene_3`, `scene_4`, `scene_5`, `scene_6`, `scene_7`, `scene_8`.
 

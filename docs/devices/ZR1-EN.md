@@ -18,8 +18,9 @@ pageClass: device-page
 | Model | ZR1-EN  |
 | Vendor  | [IMOU](/supported-devices/#v=IMOU)  |
 | Description | Zigbee ZR1 siren |
-| Exposes | battery, warning, alarm, tamper, battery_low, linkquality |
+| Exposes | battery, warning, alarm, tamper, battery_low |
 | Picture | ![IMOU ZR1-EN](https://www.zigbee2mqtt.io/images/devices/ZR1-EN.png) |
+
 
 
 <!-- Notes BEGIN: You can edit here. Add "## Notes" headline if not already present. -->
@@ -41,7 +42,7 @@ The minimal value is `0` and the maximum value is `100`.
 The unit of this value is `%`.
 
 ### Warning (composite)
-Can be set by publishing to `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"warning": {"mode": VALUE, "level": VALUE, "strobe_level": VALUE, "strobe": VALUE, "strobe_duty_cycle": VALUE, "duration": VALUE}}`
+Can be set by publishing to `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"warning": {"mode": "VALUE", "level": "VALUE", "strobe_level": "VALUE", "strobe": VALUE, "strobe_duty_cycle": VALUE, "duration": VALUE}}`
 - `mode` (enum): Mode of the warning (sound effect) allowed values: `stop`, `burglar`, `fire`, `emergency`, `police_panic`, `fire_panic`, `emergency_panic`
 - `level` (enum): Sound level allowed values: `low`, `medium`, `high`, `very_high`
 - `strobe_level` (enum): Intensity of the strobe allowed values: `low`, `medium`, `high`, `very_high`
@@ -66,11 +67,4 @@ Indicates whether the battery of the device is almost empty.
 Value can be found in the published state on the `battery_low` property.
 It's not possible to read (`/get`) or write (`/set`) this value.
 If value equals `true` battery low is ON, if `false` OFF.
-
-### Linkquality (numeric)
-Link quality (signal strength).
-Value can be found in the published state on the `linkquality` property.
-It's not possible to read (`/get`) or write (`/set`) this value.
-The minimal value is `0` and the maximum value is `255`.
-The unit of this value is `lqi`.
 

@@ -1,5 +1,5 @@
 ---
-next: ../configuration/
+next: 14_securing.md
 ---
 
 # FreeBSD jail
@@ -20,19 +20,21 @@ sudo iocage console <jail-name>
 
 ## Installing
 
+> [!WARNING]
+> **32-bit platforms are deprecated, support ends April 2027.** When Node.js 22 reaches end-of-life (April 2027), the minimum supported Node.js version becomes v24, which no longer ships official builds for any 32-bit platform. Plan to move to a 64-bit (`amd64`) system before then. See [#33552](https://github.com/Koenkk/zigbee2mqtt/issues/33552).
+
 Enter the following commands inside the jail's shell:
 
 ```bash
 # Install Node.js and required dependencies:
-# - It is recommended to install Node 16 from the official Node repository. Check https://github.com/nodesource/distributions/blob/master/README.md on how to do this.
-# - Older i386 hardware can work with [unofficial-builds.nodejs.org](https://unofficial-builds.nodejs.org/download/release/v16.15.0/ e.g. Version 16.15.0 should work.
+# - It is recommended to install Node 22 from the official Node repository. Check https://github.com/nodesource/distributions/blob/master/README.md on how to do this.
+# - Older i386 hardware can work with [unofficial-builds.nodejs.org](https://unofficial-builds.nodejs.org/download/release/v20.9.0/ e.g. Version 20.9.0 should work.
 # - Selecting `npm` also installs `node`.
-pkg install npm git gmake gcc
+pkg install git gmake gcc
+corepack enable
 
-# Verify that the correct nodejs and npm (automatically installed with nodejs)
-# version has been installed
-node --version  # Should output V18.x, V20.x, V21.X
-npm --version  # Should output 9.X or 10.X
+# Verify that the correct Node.js version has been installed
+node --version  # Should output V22.x or V24.x
 
 # Create installation folder (/usr/local prefix is used for software not part of the base system)
 mkdir -p /usr/local/opt/zigbee2mqtt
@@ -42,32 +44,10 @@ cd /usr/local/opt/zigbee2mqtt
 git clone --depth 1 https://github.com/Koenkk/zigbee2mqtt.git .
 
 # Install dependencies
-npm ci
-```
+pnpm install --frozen-lockfile
 
-If everything went correctly the output of `npm ci` is similar to (the number of packages and seconds is probably different on your device):
-
-```bash
-node-pre-gyp info ok
-added 383 packages in 111.613s
-```
-
-Note that the `npm ci` produces some `warning` which can be ignored.
-
-## Configuring
-
-Configuration is the same as on [Linux](01_linux.md#configuring).
-
-Note that the `configuration.yaml` is at a different location:
-
-```
-/usr/local/opt/zigbee2mqtt/data/configuration.yaml
-```
-
-Also note that if you need `nano` for editing the configuration, you'll have to install it first:
-
-```sh
-pkg install nano
+# Build Zigbee2MQTT
+pnpm run build
 ```
 
 ## Starting Zigbee2MQTT
@@ -76,10 +56,14 @@ Now that we have setup everything correctly we can start Zigbee2MQTT.
 
 ```bash
 cd /usr/local/opt/zigbee2mqtt
-npm start
+pnpm start
 ```
 
-When started successfully, you will see something like:
+On first start, Zigbee2MQTT will start the onboarding on port 8080.
+Navigate to this board and configure accordingly.
+More information about [onboarding](../getting-started/README.md#onboarding).
+
+Once the onboarding is completed, you will see something like:
 
 ```bash
 Zigbee2MQTT:info  2019-11-09T13:04:01: Logging to directory: '/opt/zigbee2mqtt/data/log/2019-11-09.14-04-01'
@@ -88,10 +72,6 @@ Zigbee2MQTT:info  2019-11-09T13:04:01: Starting zigbee-herdsman...
 Zigbee2MQTT:info  2019-11-09T13:04:03: zigbee-herdsman started
 Zigbee2MQTT:info  2019-11-09T13:04:03: Coordinator firmware version: '{"type":"zStack30x","meta":{"transportrev":2,"product":2,"majorrel":2,"minorrel":7,"maintrel":2,"revision":20190425}}'
 Zigbee2MQTT:info  2019-11-09T13:04:03: Currently 0 devices are joined:
-Zigbee2MQTT:warn  2019-11-09T13:04:03: `permit_join` set to  `true` in configuration.yaml.
-Zigbee2MQTT:warn  2019-11-09T13:04:03: Allowing new devices to join.
-Zigbee2MQTT:warn  2019-11-09T13:04:03: Set `permit_join` to `false` once you joined all devices.
-Zigbee2MQTT:info  2019-11-09T13:04:03: Zigbee: allowing new devices to join.
 Zigbee2MQTT:info  2019-11-09T13:04:03: Connecting to MQTT server at mqtt://localhost
 Zigbee2MQTT:info  2019-11-09T13:04:03: Connected to MQTT server
 ```
@@ -123,6 +103,9 @@ name="zigbee2mqtt"
 rcvar=zigbee2mqtt_enable
 
 : ${zigbee2mqtt_enable:="NO"}
+
+# enable watchdog
+zigbee2mqtt_env="Z2M_WATCHDOG=default"
 
 # daemon
 pidfile="/var/run/${name}.pid"
@@ -185,6 +168,6 @@ To update Zigbee2MQTT to the latest version, execute:
 
 ```sh
 # Run the update script from the Zigbee2MQTT directory
-cd /opt/zigbee2mqtt
+cd /usr/local/opt/zigbee2mqtt
 ./update.sh
 ```

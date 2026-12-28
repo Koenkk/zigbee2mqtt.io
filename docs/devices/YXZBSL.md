@@ -18,8 +18,9 @@ pageClass: device-page
 | Model | YXZBSL  |
 | Vendor  | [Tuya](/supported-devices/#v=Tuya)  |
 | Description | Smart siren |
-| Exposes | alarm, type, volume, ringtone, power_type, duration, battery_level, battery, linkquality |
+| Exposes | alarm, type, volume, ringtone, power_type, duration, battery_level, battery |
 | Picture | ![Tuya YXZBSL](https://www.zigbee2mqtt.io/images/devices/YXZBSL.png) |
+
 
 
 <!-- Notes BEGIN: You can edit here. Add "## Notes" headline if not already present. -->
@@ -29,6 +30,11 @@ pageClass: device-page
 
 
 
+## Options
+*[How to use device type specific configuration](../guide/configuration/devices-groups.md#specific-device-options)*
+
+* `time_start`: Reply to Tuya-specific time synchronization requests: "1970" - Reply with seconds since 1970/01/01 (recommended, should stop the device from asking), "2000" - Reply with seconds since 2000/01/01 (use if the weekday is wrong with 1970), "off" - Don't reply (use if replying causes too much traffic). Default for this device: "off". The value must be one of `1970`, `2000`, `off`
+
 
 ## Exposes
 
@@ -36,28 +42,28 @@ pageClass: device-page
 Turn the light of the alarm ON/OFF.
 Value can be found in the published state on the `alarm` property.
 It's not possible to read (`/get`) this value.
-To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"alarm": NEW_VALUE}`.
+To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"alarm": "VALUE"}`.
 If value equals `ON` alarm is ON, if `OFF` OFF.
 
 ### Type (enum)
 Alarm type.
 Value can be found in the published state on the `type` property.
 It's not possible to read (`/get`) this value.
-To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"type": NEW_VALUE}`.
+To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"type": "VALUE"}`.
 The possible values are: `sound`, `light`, `sound+light`, `normal`.
 
 ### Volume (enum)
 Volume of the alarm.
 Value can be found in the published state on the `volume` property.
 It's not possible to read (`/get`) this value.
-To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"volume": NEW_VALUE}`.
+To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"volume": "VALUE"}`.
 The possible values are: `mute`, `low`, `middle`, `high`.
 
 ### Ringtone (enum)
 Ringtone of the alarm.
 Value can be found in the published state on the `ringtone` property.
 It's not possible to read (`/get`) this value.
-To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"ringtone": NEW_VALUE}`.
+To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"ringtone": "VALUE"}`.
 The possible values are: `melody1`, `melody2`, `melody3`, `melody4`, `melody5`, `melody6`, `melody7`, `melody8`, `door`, `water`, `temperature`, `entered`, `left`.
 
 ### Power type (enum)
@@ -70,7 +76,7 @@ The possible values are: `battery`, `cable`.
 Duration of the alarm.
 Value can be found in the published state on the `duration` property.
 It's not possible to read (`/get`) this value.
-To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"duration": NEW_VALUE}`.
+To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"duration": VALUE}`.
 The minimal value is `1` and the maximum value is `60`.
 The unit of this value is `min`.
 
@@ -86,11 +92,4 @@ Value can be found in the published state on the `battery` property.
 It's not possible to read (`/get`) or write (`/set`) this value.
 The minimal value is `0` and the maximum value is `100`.
 The unit of this value is `%`.
-
-### Linkquality (numeric)
-Link quality (signal strength).
-Value can be found in the published state on the `linkquality` property.
-It's not possible to read (`/get`) or write (`/set`) this value.
-The minimal value is `0` and the maximum value is `255`.
-The unit of this value is `lqi`.
 

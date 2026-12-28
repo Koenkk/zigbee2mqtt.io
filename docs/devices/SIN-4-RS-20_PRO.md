@@ -18,8 +18,9 @@ pageClass: device-page
 | Model | SIN-4-RS-20_PRO  |
 | Vendor  | [NodOn](/supported-devices/#v=NodOn)  |
 | Description | Roller shutter relay switch |
-| Exposes | cover (state, position, tilt), cover_mode, calibration_vertical_run_time_up, calibration_vertical_run_time_down, calibration_rotation_run_time_up, calibration_rotation_run_time_down, linkquality |
+| Exposes | cover (state, position, tilt), cover_mode, calibration_vertical_run_time_up, calibration_vertical_run_time_down, calibration_rotation_run_time_up, calibration_rotation_run_time_down |
 | Picture | ![NodOn SIN-4-RS-20_PRO](https://www.zigbee2mqtt.io/images/devices/SIN-4-RS-20_PRO.png) |
+
 
 
 <!-- Notes BEGIN: You can edit here. Add "## Notes" headline if not already present. -->
@@ -35,7 +36,7 @@ This device supports OTA updates, for more information see [OTA updates](../guid
 ## Options
 *[How to use device type specific configuration](../guide/configuration/devices-groups.md#specific-device-options)*
 
-* `invert_cover`: Inverts the cover position, false: open=100,close=0, true: open=0,close=100 (default false). The value must be `true` or `false`
+* `invert_cover`: Inverts the reported cover position and the state derived from it, false: open=100,close=0, true: open=0,close=100 (default false). The value must be `true` or `false`
 
 * `cover_position_tilt_disable_report`: Do not publish set cover target position as a normal 'position' value (default false). The value must be `true` or `false`
 
@@ -61,7 +62,7 @@ To read (`/get`) the value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME
 Manuel calibration: Set vertical run time up of the roller shutter. Do not change it if your roller shutter is already calibrated..
 Value can be found in the published state on the `calibration_vertical_run_time_up` property.
 To read (`/get`) the value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/get` with payload `{"calibration_vertical_run_time_up": ""}`.
-To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"calibration_vertical_run_time_up": NEW_VALUE}`.
+To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"calibration_vertical_run_time_up": VALUE}`.
 The minimal value is `0` and the maximum value is `65535`.
 The unit of this value is `10 ms`.
 
@@ -69,7 +70,7 @@ The unit of this value is `10 ms`.
 Manuel calibration: Set vertical run time down of the roller shutter. Do not change it if your roller shutter is already calibrated..
 Value can be found in the published state on the `calibration_vertical_run_time_down` property.
 To read (`/get`) the value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/get` with payload `{"calibration_vertical_run_time_down": ""}`.
-To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"calibration_vertical_run_time_down": NEW_VALUE}`.
+To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"calibration_vertical_run_time_down": VALUE}`.
 The minimal value is `0` and the maximum value is `65535`.
 The unit of this value is `10 ms`.
 
@@ -77,7 +78,7 @@ The unit of this value is `10 ms`.
 Manuel calibration: Set rotation run time up of the roller shutter. Do not change it if your roller shutter is already calibrated..
 Value can be found in the published state on the `calibration_rotation_run_time_up` property.
 To read (`/get`) the value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/get` with payload `{"calibration_rotation_run_time_up": ""}`.
-To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"calibration_rotation_run_time_up": NEW_VALUE}`.
+To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"calibration_rotation_run_time_up": VALUE}`.
 The minimal value is `0` and the maximum value is `65535`.
 The unit of this value is `ms`.
 
@@ -85,14 +86,7 @@ The unit of this value is `ms`.
 Manuel calibration: Set rotation run time down of the roller shutter. Do not change it if your roller shutter is already calibrated..
 Value can be found in the published state on the `calibration_rotation_run_time_down` property.
 To read (`/get`) the value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/get` with payload `{"calibration_rotation_run_time_down": ""}`.
-To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"calibration_rotation_run_time_down": NEW_VALUE}`.
+To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"calibration_rotation_run_time_down": VALUE}`.
 The minimal value is `0` and the maximum value is `65535`.
 The unit of this value is `ms`.
-
-### Linkquality (numeric)
-Link quality (signal strength).
-Value can be found in the published state on the `linkquality` property.
-It's not possible to read (`/get`) or write (`/set`) this value.
-The minimal value is `0` and the maximum value is `255`.
-The unit of this value is `lqi`.
 

@@ -18,8 +18,9 @@ pageClass: device-page
 | Model | ZSS-QY-SSD-A-EN  |
 | Vendor  | [Tuya](/supported-devices/#v=Tuya)  |
 | Description | Smart smoke alarm |
-| Exposes | smoke, fault_alarm, battery_state, battery, silence, self_test, smoke_concentration, linkquality |
+| Exposes | smoke, fault_alarm, battery_state, battery, silence, self_test, smoke_concentration |
 | Picture | ![Tuya ZSS-QY-SSD-A-EN](https://www.zigbee2mqtt.io/images/devices/ZSS-QY-SSD-A-EN.png) |
+
 
 
 <!-- Notes BEGIN: You can edit here. Add "## Notes" headline if not already present. -->
@@ -28,6 +29,11 @@ pageClass: device-page
 <!-- Notes END: Do not edit below this line -->
 
 
+
+## Options
+*[How to use device type specific configuration](../guide/configuration/devices-groups.md#specific-device-options)*
+
+* `time_start`: Reply to Tuya-specific time synchronization requests: "1970" - Reply with seconds since 1970/01/01 (recommended, should stop the device from asking), "2000" - Reply with seconds since 2000/01/01 (use if the weekday is wrong with 1970), "off" - Don't reply (use if replying causes too much traffic). Default for this device: "off". The value must be one of `1970`, `2000`, `off`
 
 
 ## Exposes
@@ -61,14 +67,14 @@ The unit of this value is `%`.
 Silence the alarm.
 Value can be found in the published state on the `silence` property.
 It's not possible to read (`/get`) this value.
-To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"silence": NEW_VALUE}`.
+To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"silence": VALUE}`.
 If value equals `true` silence is ON, if `false` OFF.
 
 ### Self test (binary)
 Indicates whether the device is being self-tested.
 Value can be found in the published state on the `self_test` property.
 It's not possible to read (`/get`) this value.
-To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"self_test": NEW_VALUE}`.
+To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"self_test": VALUE}`.
 If value equals `true` self test is ON, if `false` OFF.
 
 ### Smoke concentration (numeric)
@@ -76,11 +82,4 @@ Parts per million of smoke detected.
 Value can be found in the published state on the `smoke_concentration` property.
 It's not possible to read (`/get`) or write (`/set`) this value.
 The unit of this value is `ppm`.
-
-### Linkquality (numeric)
-Link quality (signal strength).
-Value can be found in the published state on the `linkquality` property.
-It's not possible to read (`/get`) or write (`/set`) this value.
-The minimal value is `0` and the maximum value is `255`.
-The unit of this value is `lqi`.
 

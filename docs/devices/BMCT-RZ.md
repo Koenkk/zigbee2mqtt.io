@@ -17,9 +17,10 @@ pageClass: device-page
 |-----|-----|
 | Model | BMCT-RZ  |
 | Vendor  | [Bosch](/supported-devices/#v=Bosch)  |
-| Description | Relay, potential free |
-| Exposes | switch (state), linkquality |
+| Description | Relay (potential free) |
+| Exposes | switch (state), actuator_type |
 | Picture | ![Bosch BMCT-RZ](https://www.zigbee2mqtt.io/images/devices/BMCT-RZ.png) |
+
 
 
 <!-- Notes BEGIN: You can edit here. Add "## Notes" headline if not already present. -->
@@ -28,21 +29,24 @@ pageClass: device-page
 This device needs an zigbee-3.0 capable coordinator (will not work with cc2531-based coordinators)! 
 
 ### Pairing
-To pair this device you have to install the device via its installation code. The installation code can be obtained by scanning the QR-code on the device with your smartphone. Then get the device into pairing mode. In zigbee2mqtt navigate to "Settings" --> "Tools" and click on "Add install code". Paste the code you got from the QR-code and confirm by clicking "OK" which will get zigbee2mqtt into pairing mode automatically. Wait for your device to be joined.
+To pair this device you have to install the device via its installation code. The installation code can be obtained by scanning the QR-code on the device with your smartphone. Then get the device into pairing mode. In zigbee2mqtt navigate to "Settings" --> "Tools" and click on "Add install code". Paste the code you got from the QR-code and confirm by clicking "OK", then ensure permit joining is active. Wait for your device to be joined.
+
+### Firmware
+With firmware 2.04.00, configuring the device fails, the switch type cannot be changed and the auto-off settings are missing. In this case, perform an OTA update and then reconfigure the device. Firmware 2.13.00 works.
 
 
-### Misc
-The device can operate in two modes. The operation mode is set after the initial pairing. Currently only Mode 1 works and is set by default. Mode 2 is not supported yet.
+### Configuration
+The device can operate either as an on/off relay (`switch`, default) or as an impulse relay (`pulsed`), e.g. for garage door openers. The device mode can be set via the frontend or by publishing `{"device_mode": "switch"}` or `{"device_mode": "pulsed"}` to `zigbee2mqtt/FRIENDLY_NAME/set`. Changing the device mode resets some of the other settings, so set it first.
 
-Mode 1: On/Off
+In `pulsed` mode the relay switches on for the time set in `pulse_length` (0.5 to 20 seconds). Sending `ON` again or holding a connected button does not extend the pulse, while pressing the button again ends it early. Only use the switch types `button` or `none` in this mode.
 
-The device behaves in a similar way to a rocker switch. You can actively switch devices on/off using the connected switch (optional).
-
-Mode 2: Pulse
-
-In this mode, the device behaves like a button. The circuit is briefly closed and the connected devices react to the short current pulse. A good example of this is stairwell lighting.
+### Factory reset
+To reset the device to factory settings, press and hold the device's system button until the device's LED starts flashing orange. Release the button and press and hold it again until the LED lights up green. Release the button.
 <!-- Notes END: Do not edit below this line -->
 
+
+## OTA updates
+This device supports OTA updates, for more information see [OTA updates](../guide/usage/ota_updates.md).
 
 
 ## Options
@@ -64,10 +68,10 @@ Additionally an `off_wait_time` property can be added to the payload to specify 
 Support depends on the switch firmware. Some devices might require both `on_time` and `off_wait_time` to work
 Examples : `{"state" : "ON", "on_time": 300}`, `{"state" : "ON", "on_time": 300, "off_wait_time": 120}`.
 
-### Linkquality (numeric)
-Link quality (signal strength).
-Value can be found in the published state on the `linkquality` property.
-It's not possible to read (`/get`) or write (`/set`) this value.
-The minimal value is `0` and the maximum value is `255`.
-The unit of this value is `lqi`.
+### Actuator type (enum)
+Select the appropriate actuator type so that the connected device can be controlled correctly..
+Value can be found in the published state on the `actuator_type` property.
+To read (`/get`) the value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/get` with payload `{"actuator_type": ""}`.
+To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"actuator_type": "VALUE"}`.
+The possible values are: `normally_closed`, `normally_open`.
 

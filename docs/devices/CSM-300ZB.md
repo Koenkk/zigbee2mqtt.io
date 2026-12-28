@@ -18,8 +18,9 @@ pageClass: device-page
 | Model | CSM-300ZB  |
 | Vendor  | [ShinaSystem](/supported-devices/#v=ShinaSystem)  |
 | Description | SiHAS multipurpose sensor |
-| Exposes | battery, voltage, status, people, linkquality |
+| Exposes | battery, voltage, status, people |
 | Picture | ![ShinaSystem CSM-300ZB](https://www.zigbee2mqtt.io/images/devices/CSM-300ZB.png) |
+
 
 
 <!-- Notes BEGIN: You can edit here. Add "## Notes" headline if not already present. -->
@@ -55,13 +56,6 @@ The possible values are: `idle`, `in`, `out`.
 People count.
 Value can be found in the published state on the `people` property.
 To read (`/get`) the value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/get` with payload `{"people": ""}`.
-To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"people": NEW_VALUE}`.
+To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"people": VALUE}`.
 The minimal value is `0` and the maximum value is `50`.
-
-### Linkquality (numeric)
-Link quality (signal strength).
-Value can be found in the published state on the `linkquality` property.
-It's not possible to read (`/get`) or write (`/set`) this value.
-The minimal value is `0` and the maximum value is `255`.
-The unit of this value is `lqi`.
 

@@ -1,5 +1,6 @@
 ---
 sidebarDepth: 1
+redirectFrom: /information/scenes.md
 ---
 
 # Scenes
@@ -78,7 +79,7 @@ That will create an empty scene. You can then set the values of your devices and
 }
 ```
 
-The `scene_store` command overrites all values _except_ the `transition` value.
+The `scene_store` command overwrites all values _except_ the `transition` value.
 
 ## Rename scene
 

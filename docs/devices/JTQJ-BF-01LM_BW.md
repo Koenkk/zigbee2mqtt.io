@@ -18,9 +18,10 @@ pageClass: device-page
 | Model | JTQJ-BF-01LM/BW  |
 | Vendor  | [Xiaomi](/supported-devices/#v=Xiaomi)  |
 | Description | Mijia Honeywell gas leak detector |
-| Exposes | gas, tamper, sensitivity, gas_density, selftest, linkquality |
+| Exposes | gas, tamper, sensitivity, gas_density, selftest |
 | Picture | ![Xiaomi JTQJ-BF-01LM/BW](https://www.zigbee2mqtt.io/images/devices/JTQJ-BF-01LM-BW.png) |
 | White-label | Xiaomi YTC4019RT |
+
 
 
 <!-- Notes BEGIN: You can edit here. Add "## Notes" headline if not already present. -->
@@ -39,7 +40,7 @@ The sensitivity can be changed by publishing to `zigbee2mqtt/FRIENDLY_NAME/set`
 values: `low`, `medium`,  `high`.
 
 ### Self-test
-A self-test can be trigged by publishing to `zigbee2mqtt/FRIENDLY_NAME/set`
+A self-test can be triggered by publishing to `zigbee2mqtt/FRIENDLY_NAME/set`
 `{"selftest": ""}`.
 If the selftest is executed successfully you will hear the device beep in 30 seconds.
 <!-- Notes END: Do not edit below this line -->
@@ -64,7 +65,7 @@ If value equals `true` tamper is ON, if `false` OFF.
 ### Sensitivity (enum)
 Value can be found in the published state on the `sensitivity` property.
 It's not possible to read (`/get`) this value.
-To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"sensitivity": NEW_VALUE}`.
+To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"sensitivity": "VALUE"}`.
 The possible values are: `low`, `medium`, `high`.
 
 ### Gas density (numeric)
@@ -74,13 +75,6 @@ It's not possible to read (`/get`) or write (`/set`) this value.
 ### Selftest (enum)
 Value will **not** be published in the state.
 It's not possible to read (`/get`) this value.
-To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"selftest": NEW_VALUE}`.
+To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"selftest": "VALUE"}`.
 The possible values are: ``.
-
-### Linkquality (numeric)
-Link quality (signal strength).
-Value can be found in the published state on the `linkquality` property.
-It's not possible to read (`/get`) or write (`/set`) this value.
-The minimal value is `0` and the maximum value is `255`.
-The unit of this value is `lqi`.
 

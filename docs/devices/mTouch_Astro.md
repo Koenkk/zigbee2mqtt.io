@@ -18,8 +18,9 @@ pageClass: device-page
 | Model | mTouch_Astro  |
 | Vendor  | [CTM Lyng](/supported-devices/#v=CTM%20Lyng)  |
 | Description | mTouch Astro OP, astro clock |
-| Exposes | switch (state), action, device_mode, device_enabled, child_lock, group_id, linkquality |
+| Exposes | switch (state), device_mode, device_enabled, child_lock, group_id, action |
 | Picture | ![CTM Lyng mTouch_Astro](https://www.zigbee2mqtt.io/images/devices/mTouch_Astro.png) |
+
 
 
 <!-- Notes BEGIN: You can edit here. Add "## Notes" headline if not already present. -->
@@ -48,12 +49,6 @@ Additionally an `off_wait_time` property can be added to the payload to specify 
 Support depends on the switch firmware. Some devices might require both `on_time` and `off_wait_time` to work
 Examples : `{"state" : "ON", "on_time": 300}`, `{"state" : "ON", "on_time": 300, "off_wait_time": 120}`.
 
-### Action (enum)
-Triggered action (e.g. a button click).
-Value can be found in the published state on the `action` property.
-It's not possible to read (`/get`) or write (`/set`) this value.
-The possible values are: `on`, `off`.
-
 ### Device mode (enum)
 Device mode..
 Value can be found in the published state on the `device_mode` property.
@@ -64,7 +59,7 @@ The possible values are: `astro_clock`, `timer`, `daily_timer`, `weekly_timer`.
 Turn the device on or off.
 Value can be found in the published state on the `device_enabled` property.
 To read (`/get`) the value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/get` with payload `{"device_enabled": ""}`.
-To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"device_enabled": NEW_VALUE}`.
+To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"device_enabled": "VALUE"}`.
 If value equals `ON` device enabled is ON, if `OFF` OFF.
 
 ### Child lock (binary)
@@ -78,10 +73,9 @@ The device sends commands with this group ID. Put devices in this group to contr
 Value can be found in the published state on the `group_id` property.
 It's not possible to read (`/get`) or write (`/set`) this value.
 
-### Linkquality (numeric)
-Link quality (signal strength).
-Value can be found in the published state on the `linkquality` property.
+### Action (enum)
+Triggered action (e.g. a button click).
+Value can be found in the published state on the `action` property.
 It's not possible to read (`/get`) or write (`/set`) this value.
-The minimal value is `0` and the maximum value is `255`.
-The unit of this value is `lqi`.
+The possible values are: `on`, `off`.
 

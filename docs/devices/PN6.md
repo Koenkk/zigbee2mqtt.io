@@ -18,8 +18,9 @@ pageClass: device-page
 | Model | PN6  |
 | Vendor  | [ZSVIOT](/supported-devices/#v=ZSVIOT)  |
 | Description | 6-way controller |
-| Exposes | switch (state), switch_mode, switch_type, power_on_behavior, linkquality |
+| Exposes | switch (state), switch_mode, switch_type, power_on_behavior |
 | Picture | ![ZSVIOT PN6](https://www.zigbee2mqtt.io/images/devices/PN6.png) |
+
 
 
 <!-- Notes BEGIN: You can edit here. Add "## Notes" headline if not already present. -->
@@ -28,6 +29,11 @@ pageClass: device-page
 <!-- Notes END: Do not edit below this line -->
 
 
+
+## Options
+*[How to use device type specific configuration](../guide/configuration/devices-groups.md#specific-device-options)*
+
+* `time_start`: Reply to Tuya-specific time synchronization requests: "1970" - Reply with seconds since 1970/01/01 (recommended, should stop the device from asking), "2000" - Reply with seconds since 2000/01/01 (use if the weekday is wrong with 1970), "off" - Don't reply (use if replying causes too much traffic). Default for this device: "off". The value must be one of `1970`, `2000`, `off`
 
 
 ## Exposes
@@ -41,7 +47,7 @@ It's not possible to read (`/get`) this value.
 Sets the mode of the switch to act as a switch or as a curtain controller.
 Value can be found in the published state on the `switch_mode_l1_l2` property.
 It's not possible to read (`/get`) this value.
-To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"switch_mode_l1_l2": NEW_VALUE}`.
+To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"switch_mode_l1_l2": "VALUE"}`.
 The possible values are: `switch`, `curtain`.
 
 ### Switch (l1 endpoint)
@@ -58,7 +64,7 @@ It's not possible to read (`/get`) this value.
 Sets the mode of the switch to act as a switch or as a curtain controller.
 Value can be found in the published state on the `switch_mode_l3_l4` property.
 It's not possible to read (`/get`) this value.
-To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"switch_mode_l3_l4": NEW_VALUE}`.
+To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"switch_mode_l3_l4": "VALUE"}`.
 The possible values are: `switch`, `curtain`.
 
 ### Switch (l3 endpoint)
@@ -75,7 +81,7 @@ It's not possible to read (`/get`) this value.
 Sets the mode of the switch to act as a switch or as a curtain controller.
 Value can be found in the published state on the `switch_mode_l5_l6` property.
 It's not possible to read (`/get`) this value.
-To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"switch_mode_l5_l6": NEW_VALUE}`.
+To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"switch_mode_l5_l6": "VALUE"}`.
 The possible values are: `switch`, `curtain`.
 
 ### Switch (l5 endpoint)
@@ -92,20 +98,13 @@ It's not possible to read (`/get`) this value.
 Type of the switch.
 Value can be found in the published state on the `switch_type` property.
 To read (`/get`) the value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/get` with payload `{"switch_type": ""}`.
-To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"switch_type": NEW_VALUE}`.
+To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"switch_type": "VALUE"}`.
 The possible values are: `toggle`, `state`, `momentary`.
 
 ### Power-on behavior (enum)
-Controls the behavior when the device is powered on after power loss. If you get an `UNSUPPORTED_ATTRIBUTE` error, the device does not support it..
+Controls the behavior when the device is powered on after power loss.
 Value can be found in the published state on the `power_on_behavior` property.
 It's not possible to read (`/get`) this value.
-To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"power_on_behavior": NEW_VALUE}`.
-The possible values are: `off`, `on`.
-
-### Linkquality (numeric)
-Link quality (signal strength).
-Value can be found in the published state on the `linkquality` property.
-It's not possible to read (`/get`) or write (`/set`) this value.
-The minimal value is `0` and the maximum value is `255`.
-The unit of this value is `lqi`.
+To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"power_on_behavior": "VALUE"}`.
+The possible values are: `off`, `on`, `previous`.
 
