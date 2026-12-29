@@ -39,18 +39,7 @@ The reset button can be found by removing the back cover.
 
 ### Binding
 
-This button can **not** directly control individual devices or groups (v2.2.0).
-
-- Pairing inside the network is successful by [binding](../guide/usage/binding.md) the `OnOff` cluster, but **clicks perform no action.**
-- Pairing outside the network through [Touchlink](../guide/usage/touchlink.md) is **not** supported.
-
-### Action mapping
-
-|  Real Action | Z2M Action | Bind Action |
-| -----------: | ---------- | ----------- |
-| Single press | single     | nothing     |
-| Double press | double     | nothing     |
-|   Long press | long       | nothing     |
+This button supports binding since firmware version 2.2.2. Actions are configurable. More info in [this thread](https://github.com/Koenkk/zigbee-OTA/pull/1456)
 <!-- Notes END: Do not edit below this line -->
 
 
