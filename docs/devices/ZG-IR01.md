@@ -26,6 +26,13 @@ pageClass: device-page
 <!-- Notes BEGIN: You can edit here. Add "## Notes" headline if not already present. -->
 # Notes
 * If you have additional technical problems, please email Technical support at [szalarm@qq.com]
+
+### Learning IR codes stops working
+If the device reacts to your remote but `learned_ir_code` doesn't update, check the Zigbee2MQTT log for an error like `Unexpected sequence value (expected: 4041 current: 201)`.
+
+This appears to be a firmware bug. The device keeps a running count that goes up each time it sends or learns an IR code. Once the count goes above 255, the device starts a learning transfer with the full number but continues it with only the low byte (4041 becomes 201). Zigbee2MQTT sees that the numbers don't match and discards the learned code.
+
+To fix it, take the batteries out for about 10 seconds and put them back in, which resets the count. You don't need to pair it again. Learning will stop working again after about 255 more sent or learned codes, so if you send codes often, do this right before learning. Sending IR codes isn't affected.
 <!-- Notes END: Do not edit below this line -->
 
 
