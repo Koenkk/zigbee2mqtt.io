@@ -19,6 +19,7 @@ pageClass: device-page
 | Vendor  | [eWeLink](/supported-devices/#v=eWeLink)  |
 | Description | Zigbee smart plug |
 | Exposes | switch (state) |
+| Power consumption | [View power profile on Powercalc](https://library.powercalc.nl/profiles/ewelink/sa-003-zigbee) |
 | Picture | ![eWeLink SA-003-Zigbee](https://www.zigbee2mqtt.io/images/devices/SA-003-Zigbee.png) |
 
 

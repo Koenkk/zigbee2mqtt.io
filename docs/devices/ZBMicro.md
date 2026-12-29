@@ -19,6 +19,7 @@ pageClass: device-page
 | Vendor  | [SONOFF](/supported-devices/#v=SONOFF)  |
 | Description | Zigbee USB repeater plug |
 | Exposes | switch (state), power_on_behavior, rf_turbo_mode, inching_control_set |
+| Power consumption | [View power profile on Powercalc](https://library.powercalc.nl/profiles/sonoff/zbmicro) |
 | Picture | ![SONOFF ZBMicro](https://www.zigbee2mqtt.io/images/devices/ZBMicro.png) |
 
 

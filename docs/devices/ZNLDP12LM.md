@@ -19,6 +19,7 @@ pageClass: device-page
 | Vendor  | [Aqara](/supported-devices/#v=Aqara)  |
 | Description | Light bulb |
 | Exposes | light (state, brightness, color_temp), power_outage_count, device_temperature, power_outage_memory |
+| Power consumption | [View power profile on Powercalc](https://library.powercalc.nl/profiles/aqara/znldp12lm) |
 | Picture | ![Aqara ZNLDP12LM](https://www.zigbee2mqtt.io/images/devices/ZNLDP12LM.png) |
 
 

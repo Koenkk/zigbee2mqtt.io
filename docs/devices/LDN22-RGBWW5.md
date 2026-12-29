@@ -19,6 +19,7 @@ pageClass: device-page
 | Vendor  | [Ledisons](/supported-devices/#v=Ledisons)  |
 | Description | RGB+CCT LED Downlight |
 | Exposes | light (state, brightness, color_temp, color_xy), effect, do_not_disturb, color_power_on_behavior |
+| Power consumption | [View power profile on Powercalc](https://library.powercalc.nl/profiles/ledisons/ldn22-rgbww5) |
 | Picture | ![Ledisons LDN22-RGBWW5](https://www.zigbee2mqtt.io/images/devices/LDN22-RGBWW5.png) |
 
 

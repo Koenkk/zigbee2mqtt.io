@@ -19,6 +19,7 @@ pageClass: device-page
 | Vendor  | [Shelly](/supported-devices/#v=Shelly)  |
 | Description | 1PM Mini Gen 4 |
 | Exposes | action, switch_type, switch (state), power, voltage, ac_frequency, current, energy, produced_energy, wifi_status, ip_address, dhcp_enabled, wifi_config, identify |
+| Power consumption | [View power profile on Powercalc](https://library.powercalc.nl/profiles/shelly/s4sw-001p8eu) |
 | Picture | ![Shelly S4SW-001P8EU](https://www.zigbee2mqtt.io/images/devices/S4SW-001P8EU.png) |
 
 

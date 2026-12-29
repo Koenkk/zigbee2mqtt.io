@@ -19,6 +19,7 @@ pageClass: device-page
 | Vendor  | [Shelly](/supported-devices/#v=Shelly)  |
 | Description | EM Mini Gen4 |
 | Exposes | power, voltage, ac_frequency, current, energy, produced_energy, wifi_status, ip_address, dhcp_enabled, wifi_config, identify |
+| Power consumption | [View power profile on Powercalc](https://library.powercalc.nl/profiles/shelly/s4em-001pxceu16) |
 | Picture | ![Shelly S4EM-001PXCEU16](https://www.zigbee2mqtt.io/images/devices/S4EM-001PXCEU16.png) |
 
 

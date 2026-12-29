@@ -19,6 +19,7 @@ pageClass: device-page
 | Vendor  | [Aqara](/supported-devices/#v=Aqara)  |
 | Description | Smart plug EU |
 | Exposes | switch (state), power, energy, power_outage_memory, voltage, current, device_temperature, consumer_connected, led_disabled_night, overload_protection, auto_off, button_lock |
+| Power consumption | [View power profile on Powercalc](https://library.powercalc.nl/profiles/aqara/sp-euc01) |
 | Picture | ![Aqara SP-EUC01](https://www.zigbee2mqtt.io/images/devices/SP-EUC01.png) |
 
 

@@ -19,6 +19,7 @@ pageClass: device-page
 | Vendor  | [Ynoa](/supported-devices/#v=Ynoa)  |
 | Description | Smart LED GU10 RGB CCT |
 | Exposes | light (state, brightness, color_temp, color_temp_startup, color_xy, color_hs), effect, power_on_behavior |
+| Power consumption | [View power profile on Powercalc](https://library.powercalc.nl/profiles/ynoa/la-gu10-rgbw) |
 | Picture | ![Ynoa LA-GU10-RGBW](https://www.zigbee2mqtt.io/images/devices/LA-GU10-RGBW.png) |
 
 
