@@ -3,6 +3,7 @@ import {checkLinks} from './check-links';
 import {checkDeviceImageSize} from './check-device-image-size';
 import {checkDeviceNotesCommentLines} from './check-notes-comment';
 import {checkDeviceNotesHtmlTags} from './check-notes-html-tags';
+import {checkPowercalc} from './check-powercalc';
 
 (async function () {
     const res = (
@@ -12,6 +13,7 @@ import {checkDeviceNotesHtmlTags} from './check-notes-html-tags';
             checkDeviceImageSize(),
             checkDeviceNotesCommentLines(),
             checkDeviceNotesHtmlTags(),
+            checkPowercalc(),
         ])
     ).filter((r) => r.status === 'rejected');
 

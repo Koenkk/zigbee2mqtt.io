@@ -39,6 +39,11 @@ pnpm i --frozen-lockfile
 pnpm run docgen
 ```
 
+### Powercalc profiles
+
+Each docgen run fetches the [Powercalc model list](https://library.powercalc.nl/integrations/zigbee2mqtt.json) once and adds a power consumption link to matching device tables.
+Docgen refreshes [the local snapshot](docgen/powercalc.json) automatically. If the request fails, takes longer than five seconds or returns invalid data, docgen uses the last valid snapshot.
+
 ### Docgen Tests
 
 Docgen includes some scripts to help testing the page.
