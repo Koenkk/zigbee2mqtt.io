@@ -26,8 +26,6 @@ pageClass: device-page
 <!-- Notes BEGIN: You can edit here. Add "## Notes" headline if not already present. -->
 ## Notes
 
-**All information is taken from the SONOFF website. It needs confirmation!**
-
 ### Battery
 Uses 1 x CR2477 battery
 
@@ -41,44 +39,13 @@ The button is found under the back cover, next to the battery.
 
 ### Binding
 
-**This remote can directly control individual devices and/or groups.**
+This remote supports binding and Touchlink. Behavior may depend on the firmware version.
 
-- Pairing inside the network is possible by [binding](../guide/usage/binding.md): 
-  - `OnOff` cluster for toggling 
-  - `LevelCtrl` cluster for dimming
-  - `Scenes` cluster for changing scenes
-- Pairing outside the network is possible through [Touchlink](../guide/usage/touchlink.md).  
-  - Activate by keeping it very close to the target device and holding **Button 1** 'until the indicator stays solid for about 3 seconds, then release'.
-  - No information about *cloning*
-  
-### Action mapping
+Starting with firmware v1.1.0, each buttons can be bound to a switch / light:
+- Single press: alternates between On and Off
+- Long press: alternates between increasing and decreasing brightness
 
-| Real Action     |        Z2M Action |       Bind Action |
-| --------------- | ----------------: | ----------------: |
-| Button 1 single | `single_button_1` |        'On/Off' ? |
-| Button 1 double | `double_button_1` |                 ? |
-| Button 1 triple | `triple_button_1` |                 ? |
-| Button 1 long   |   `long_button_1` |                 ? |
-| Button 2 single | `single_button_2` |                 ? |
-| Button 2 double | `double_button_2` |                 ? |
-| Button 2 triple | `triple_button_2` |                 ? |
-| Button 2 long   |   `long_button_2` |      'Brighten' ? |
-| Button 3 single | `single_button_3` |                 ? |
-| Button 3 double | `double_button_3` |                 ? |
-| Button 3 triple | `triple_button_3` |                 ? |
-| Button 3 long   |   `long_button_3` |           'Dim' ? |
-| Button 4 single | `single_button_4` | 'Switch Scenes' ? |
-| Button 4 double | `double_button_4` |                 ? |
-| Button 4 triple | `triple_button_4` |                 ? |
-| Button 4 long   |   `long_button_4` |                 ? |
-
-
-**The following information was obtained directly from SONOFF support.**
-
-Starting with firmware 1.1.0, all four buttons can be bound to a switch or dimming device:
-
-- Single click — toggles the switch (On/Off)
-- Long press — alternates between increasing and decreasing brightness
+Since firmware v1.1.1, single press actions are configurable. More info in [this thread](https://github.com/Koenkk/zigbee-OTA/pull/1460)
 <!-- Notes END: Do not edit below this line -->
 
 
