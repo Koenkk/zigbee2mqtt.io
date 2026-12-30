@@ -19,6 +19,7 @@ pageClass: device-page
 | Vendor  | [BSEED](/supported-devices/#v=BSEED)  |
 | Description | 1 gang switch with scene and backlight |
 | Exposes | switch (state), countdown, power_on_behavior, backlight_mode, indicator_mode, switch_mode, action |
+| Power consumption | [View power profile on Powercalc](https://library.powercalc.nl/profiles/bseed/ec-gl86zpcs11) |
 | Picture | ![BSEED EC-GL86ZPCS11](https://www.zigbee2mqtt.io/images/devices/EC-GL86ZPCS11.png) |
 
 

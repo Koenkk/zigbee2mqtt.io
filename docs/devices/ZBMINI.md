@@ -19,6 +19,7 @@ pageClass: device-page
 | Vendor  | [SONOFF](/supported-devices/#v=SONOFF)  |
 | Description | Zigbee two way smart switch |
 | Exposes | switch (state) |
+| Power consumption | [View power profile on Powercalc](https://library.powercalc.nl/profiles/sonoff/zbmini) |
 | Picture | ![SONOFF ZBMINI](https://www.zigbee2mqtt.io/images/devices/ZBMINI.png) |
 
 

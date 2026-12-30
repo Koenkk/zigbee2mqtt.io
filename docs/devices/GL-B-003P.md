@@ -19,6 +19,7 @@ pageClass: device-page
 | Vendor  | [Gledopto](/supported-devices/#v=Gledopto)  |
 | Description | Zigbee 7W E26/E27 Bulb RGB+CCT (pro) |
 | Exposes | light (state, brightness, color_temp, color_temp_startup), effect, power_on_behavior |
+| Power consumption | [View power profile on Powercalc](https://library.powercalc.nl/profiles/gledopto/gl-b-003p) |
 | Picture | ![Gledopto GL-B-003P](https://www.zigbee2mqtt.io/images/devices/GL-B-003P.png) |
 
 

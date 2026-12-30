@@ -19,6 +19,7 @@ pageClass: device-page
 | Vendor  | [Aqara](/supported-devices/#v=Aqara)  |
 | Description | Ceiling light L1-350 |
 | Exposes | light (state, brightness, color_temp, level_config), power_outage_count, device_temperature, power_outage_memory |
+| Power consumption | [View power profile on Powercalc](https://library.powercalc.nl/profiles/aqara/znxdd01lm) |
 | Picture | ![Aqara ZNXDD01LM](https://www.zigbee2mqtt.io/images/devices/ZNXDD01LM.png) |
 
 

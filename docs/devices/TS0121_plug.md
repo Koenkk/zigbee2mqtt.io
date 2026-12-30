@@ -19,6 +19,7 @@ pageClass: device-page
 | Vendor  | [Tuya](/supported-devices/#v=Tuya)  |
 | Description | 10A UK or 16A EU smart plug |
 | Exposes | switch (state), power, current, voltage, energy, power_outage_memory, indicator_mode |
+| Power consumption | [View power profile on Powercalc](https://library.powercalc.nl/profiles/tuya/ts0121-plug) |
 | Picture | ![Tuya TS0121_plug](https://www.zigbee2mqtt.io/images/devices/TS0121_plug.png) |
 | White-label | BlitzWolf BW-SHP13, Connecte 4500990, Connecte 4500991, Connecte 4500992, Connecte 4500993 |
 

@@ -19,6 +19,7 @@ pageClass: device-page
 | Vendor  | [Moes](/supported-devices/#v=Moes)  |
 | Description | RGB+CCT 4.7W GU10 LED bulb |
 | Exposes | light (state, brightness, color_temp, color_xy), effect, do_not_disturb, color_power_on_behavior |
+| Power consumption | [View power profile on Powercalc](https://library.powercalc.nl/profiles/moes/zb-td5-rcw-gu10) |
 | Picture | ![Moes ZB-TD5-RCW-GU10](https://www.zigbee2mqtt.io/images/devices/ZB-TD5-RCW-GU10.png) |
 
 

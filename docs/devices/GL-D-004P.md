@@ -19,6 +19,7 @@ pageClass: device-page
 | Vendor  | [Gledopto](/supported-devices/#v=Gledopto)  |
 | Description | Zigbee 9W Downlight RGB+CCT (pro) |
 | Exposes | light (state, brightness, color_temp, color_temp_startup, color_xy, color_hs), effect |
+| Power consumption | [View power profile on Powercalc](https://library.powercalc.nl/profiles/gledopto/gl-d-004p) |
 | Picture | ![Gledopto GL-D-004P](https://www.zigbee2mqtt.io/images/devices/GL-D-004P.png) |
 
 

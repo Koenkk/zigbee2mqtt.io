@@ -19,6 +19,7 @@ pageClass: device-page
 | Vendor  | [Aqara](/supported-devices/#v=Aqara)  |
 | Description | Ceiling light T1M |
 | Exposes | light (state, brightness, color_temp), power_outage_count, device_temperature, light (state, brightness, color_temp, color_xy), power_on_behavior, identify, dimming_range_minimum, dimming_range_maximum, on_off_duration, off_on_duration, effect, effect_speed, effect_colors, segment_colors |
+| Power consumption | [View power profile on Powercalc](https://library.powercalc.nl/profiles/aqara/cl-l02d) |
 | Picture | ![Aqara CL-L02D](https://www.zigbee2mqtt.io/images/devices/CL-L02D.png) |
 
 
