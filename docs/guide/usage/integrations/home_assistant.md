@@ -163,7 +163,10 @@ devices:
 
 ### Exposing switch as a light
 
-If your device is currently discovered as a switch and you want to discover it as a light, the following config in the Zigbee2MQTT `configuration.yaml` can be used:
+If your device is discovered as a switch and you want to use it as a light, open the settings of the switch entity in Home Assistant and set _Show as_ to _Light_. Home Assistant then creates a light entity and hides the switch, see [Change device type of a switch](https://www.home-assistant.io/integrations/switch_as_x/).
+
+> [!WARNING]
+> Overriding the type from `switch` to `light` in the Zigbee2MQTT `configuration.yaml`, as shown below, is deprecated and will be removed in a future release. Use _Show as_ in Home Assistant instead.
 
 ```yaml
 devices:
@@ -228,16 +231,6 @@ The following Home Assistant configuration allows you to control Zigbee2MQTT fro
 You can add it to the appropriate section of your `configuration.yaml`, or you can add it as a [Home Assistant Package](https://www.home-assistant.io/docs/configuration/packages/) by adding the following to `zigbee2mqtt.yaml` in your packages folder.
 
 ```yaml
-# Input number for joining time remaining (in minutes)
-input_number:
-    zigbee2mqtt_join_minutes:
-        name: 'Zigbee2MQTT join minutes'
-        initial: 2
-        min: 1
-        max: 5
-        step: 1
-        mode: slider
-
 # Input text to input Zigbee2MQTT friendly_name for scripts
 input_text:
     zigbee2mqtt_new_name:
@@ -287,6 +280,11 @@ script:
                         "from": "{{ states('input_select.zigbee2mqtt_old_name_select') }}",
                         "to": "{{ states('input_text.zigbee2mqtt_new_name') }}"
                       }
+            - action: input_text.set_value
+              target:
+                  entity_id: input_text.zigbee2mqtt_new_name
+              data:
+                  value: ''
     zigbee2mqtt_remove:
         alias: Zigbee2MQTT Remove
         icon: 'mdi:trash-can'
@@ -297,8 +295,8 @@ script:
                   payload: >-
                       {
                         "id": "{{ states('input_select.zigbee2mqtt_remove_select') }}",
-                        "force": {{ 'true' if is_state('input_boolean.zigbee2mqtt_force_remove', 'on') else 'false' }}
-                        "keep_config": {{ 'true' if is_state('input_boolean.zigbee2mqtt_remove_keep_config', 'on') else 'false' }}
+                        "force": {{ 'true' if is_state('input_boolean.zigbee2mqtt_force_remove', 'on') else 'false' }},
+                        "keep_config": {{ 'true' if is_state('input_boolean.zigbee2mqtt_remove_keep_config', 'on') else 'false' }},
                         "clear_cache": {{ 'true' if is_state('input_boolean.zigbee2mqtt_remove_clear_cache', 'on') else 'false' }}
                       }
 
@@ -320,52 +318,30 @@ automation:
                     Model: {{trigger.payload_json.data.definition.model}},
                     Description: {{trigger.payload_json.data.definition.description}}'
 
+    # `zigbee2mqtt/bridge/devices` is retained and published again whenever the device list changes
     - id: 'zigbee2mqtt_update_devices_list'
       alias: Update Zigbee Devices List
-      description: ''
-      trigger:
-          - platform: mqtt
-            topic: zigbee2mqtt/bridge/event
-          - platform: mqtt
-            topic: zigbee2mqtt/bridge/response/device/rename
-          - platform: homeassistant
-            event: start
-      condition: []
-      action:
-          - delay:
-                hours: 0
-                minutes: 0
-                seconds: 1
-                milliseconds: 0
-          - service: input_select.set_options
-            metadata: {}
-            data:
-                options: |
-                    {%- set find_integration = 'mqtt' %}
-                     {%- set devices = states | map(attribute='entity_id') | map('device_id') | unique | reject('eq',None) | list %}
-                     {%- set ns = namespace(entities = []) %}
-                     {%- for device in devices if device_attr(device, 'identifiers') %}
-                       {%- set ids = device_attr(device, 'identifiers') | list | first %}
-                       {%- if ids and ids | length == 2 and ids[0] == find_integration and "zigbee2mqtt" in ids[1] %}
-                         {% set names = device_attr(device, 'name').split('\n') | list %}
-                         {%- set ns.entities = ns.entities + names %}
-                       {%- endif %}
-                     {%- endfor %}
-                     {{ ns.entities | unique | sort | list}}
+      triggers:
+          - trigger: mqtt
+            topic: zigbee2mqtt/bridge/devices
+      actions:
+          - action: input_select.set_options
             target:
                 entity_id:
                     - input_select.zigbee2mqtt_old_name_select
                     - input_select.zigbee2mqtt_remove_select
-          - service: input_text.set_value
-            metadata: {}
             data:
-                value: ''
-            target:
-                entity_id: input_text.zigbee2mqtt_new_name
-      mode: single
+                options: >-
+                    {{ trigger.payload_json
+                       | rejectattr('type', 'eq', 'Coordinator')
+                       | map(attribute='friendly_name')
+                       | sort
+                       | list }}
+      mode: queued
 ```
 
 The following is an example lovelace card configuration.
+The _Coordinator version_ sensor is disabled by default, enable it on the _Zigbee2MQTT Bridge_ device page in Home Assistant or remove it from the card.
 
 ```yaml
 title: Zigbee2MQTT
@@ -377,7 +353,6 @@ entities:
     - entity: sensor.zigbee2mqtt_bridge_coordinator_version
     - type: divider
     - entity: switch.zigbee2mqtt_bridge_permit_join
-    - entity: input_number.zigbee2mqtt_join_minutes
     - type: divider
     - entity: input_select.zigbee2mqtt_old_name_select
     - entity: input_text.zigbee2mqtt_new_name
