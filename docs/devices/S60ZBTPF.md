@@ -19,6 +19,7 @@ pageClass: device-page
 | Vendor  | [SONOFF](/supported-devices/#v=SONOFF)  |
 | Description | Zigbee smart plug |
 | Exposes | energy, switch (state), power_on_behavior, network_indicator, current, voltage, power, energy_yesterday, energy_today, energy_month, inching_control_set, outlet_control_protect, overload_protection |
+| Power consumption | [View power profile on Powercalc](https://library.powercalc.nl/profiles/sonoff/s60zbtpf) |
 | Picture | ![SONOFF S60ZBTPF](https://www.zigbee2mqtt.io/images/devices/S60ZBTPF.png) |
 
 

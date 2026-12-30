@@ -19,6 +19,7 @@ pageClass: device-page
 | Vendor  | [Mercator Ikuü](/supported-devices/#v=Mercator%20Iku%C3%BC)  |
 | Description | 92mm Walter downlight RGB + CCT |
 | Exposes | light (state, brightness, color_temp, color_xy), effect, do_not_disturb, color_power_on_behavior |
+| Power consumption | [View power profile on Powercalc](https://library.powercalc.nl/profiles/mercator-ikuu/smd4109w-rgb-zb) |
 | Picture | ![Mercator Ikuü SMD4109W-RGB-ZB](https://www.zigbee2mqtt.io/images/devices/SMD4109W-RGB-ZB.png) |
 
 

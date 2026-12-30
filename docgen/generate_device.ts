@@ -15,8 +15,9 @@ export function resolveDeviceFile(model: string) {
     return path.resolve(devicesBaseDir, `${normalizeModel(model)}.md`);
 }
 
-export default async function generateDevice(device: DefinitionWithWhiteLabelOf) {
+export default async function generateDevice(device: DefinitionWithWhiteLabelOf, powercalcUrl?: string) {
     const deviceFile = resolveDeviceFile(device.model);
+    const powercalcRow = powercalcUrl ? `| Power consumption | [View power profile on Powercalc](${powercalcUrl}) |\n` : '';
     const image = await getImage(device, imageBaseDir, imageBaseUrl);
     const manufacturerName = device.whiteLabelFingerprint?.[0].manufacturerName;
     const exposes = typeof device.exposes === 'function' ? device.exposes({isDummyDevice: true, manufacturerName}, {}) : device.exposes;
@@ -69,7 +70,7 @@ pageClass: device-page
 | Vendor  | [${device.vendor}](/supported-devices/#v=${encodeURIComponent(device.vendor)})  |
 | Description | ${device.description} |
 | Exposes | ${exposesDescription} |
-| Picture | ![${device.vendor} ${device.model}](${image}) |
+${powercalcRow}| Picture | ![${device.vendor} ${device.model}](${image}) |
 ${
     device.whiteLabel
         ? `| White-label | ${device.whiteLabel
