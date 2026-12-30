@@ -18,7 +18,7 @@ pageClass: device-page
 | Model | QS-Zigbee-D02-TRIAC-L_1  |
 | Vendor  | [Lonsonho](/supported-devices/#v=Lonsonho)  |
 | Description | 1 channel dimmer |
-| Exposes | light (state, brightness, min_brightness, max_brightness), light_type, power_on_behavior, switch_type, countdown |
+| Exposes | light (state, brightness, min_brightness, max_brightness), light_type, power_on_behavior, countdown |
 | Picture | ![Lonsonho QS-Zigbee-D02-TRIAC-L_1](https://www.zigbee2mqtt.io/images/devices/QS-Zigbee-D02-TRIAC-L_1.png) |
 
 
@@ -63,13 +63,6 @@ Value can be found in the published state on the `power_on_behavior` property.
 To read (`/get`) the value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/get` with payload `{"power_on_behavior": ""}`.
 To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"power_on_behavior": "VALUE"}`.
 The possible values are: `off`, `previous`, `on`.
-
-### Switch type (enum)
-Type of the switch.
-Value can be found in the published state on the `switch_type` property.
-To read (`/get`) the value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/get` with payload `{"switch_type": ""}`.
-To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"switch_type": "VALUE"}`.
-The possible values are: `toggle`, `state`, `momentary`.
 
 ### Countdown (numeric)
 Toggle the device after a set duration (one time action).

@@ -47,7 +47,7 @@ To respond to button actions you can use one of the following Home Assistant con
 
 ### Via MQTT device trigger (recommended)
 
-The actions get discovered by Home Assistant as [MQTT device triggers](https://www.home-assistant.io/integrations/device_trigger_.mqtt/) after the device generates them at least once. **Press each button on the physical device to have all the actions available in Home Assistant**.
+The actions get discovered by Home Assistant as [MQTT device triggers](https://www.home-assistant.io/integrations/device_trigger.mqtt/) after the device generates them at least once. **Press each button on the physical device to have all the actions available in Home Assistant**.
 
 #### YAML
 

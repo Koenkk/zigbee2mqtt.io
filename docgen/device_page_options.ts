@@ -29,8 +29,12 @@ function getOptionDocs(option: Option) {
     } else if (option.type === 'enum') {
         extra = `The value must be one of ${option.values.map((v) => `\`${v}\``).join(', ')}`;
     } else if (option.type === 'list') {
-        assert(option.item_type.type === 'numeric');
-        extra = `The value must be a list of numbers`;
+        if (option.item_type.type === 'enum') {
+            extra = `The value must be a list of ${option.item_type.values.map((v) => `\`${v}\``).join(', ')}`;
+        } else {
+            assert(option.item_type.type === 'numeric');
+            extra = `The value must be a list of numbers`;
+        }
     } else if (option.type === 'text') {
         extra = `The value must be textual`;
     } else if (option.type === 'composite' && option.property === 'simulated_brightness') {

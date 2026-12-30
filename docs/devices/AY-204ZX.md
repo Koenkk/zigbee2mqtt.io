@@ -17,7 +17,7 @@ pageClass: device-page
 |-----|-----|
 | Model | AY-204ZX  |
 | Vendor  | [AOYAN](/supported-devices/#v=AOYAN)  |
-| Description | 24Ghz millimeter wave and T&H sensor |
+| Description | 24Ghz human presence sensor |
 | Exposes | presence, battery, fading_time, detection_distance, static_detection_sensitivity, motion_detection_sensitivity, indicator, anti_interference |
 | Picture | ![AOYAN AY-204ZX](https://www.zigbee2mqtt.io/images/devices/AY-204ZX.png) |
 

@@ -18,7 +18,7 @@ pageClass: device-page
 | Model | RD-250ZG  |
 | Vendor  | [Repenic Ltd.](/supported-devices/#v=Repenic%20Ltd.)  |
 | Description | Dimmer |
-| Exposes | light (state, brightness), effect, power_on_behavior, power, voltage, current, energy, min_brightness, max_brightness, start_brightness, boost, dimming_mode, default_move_rate |
+| Exposes | light (state, brightness), power_on_behavior, power, voltage, current, energy, min_brightness, max_brightness, start_brightness, boost, dimming_mode, default_move_rate, sleep_pattern, wakeup_pattern, night_pattern, scene_mode, action |
 | Picture | ![Repenic Ltd. RD-250ZG](https://www.zigbee2mqtt.io/images/devices/RD-250ZG.png) |
 
 
@@ -89,13 +89,6 @@ To do this send a payload like below to `zigbee2mqtt/FRIENDLY_NAME/set`
   "brightness_step": 40 // Increases brightness by 40
 }
 ````
-
-### Effect (enum)
-Triggers an effect on the light (e.g. make light blink for a few seconds).
-Value will **not** be published in the state.
-It's not possible to read (`/get`) this value.
-To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"effect": "VALUE"}`.
-The possible values are: `blink`, `breathe`, `okay`, `channel_change`, `finish_effect`, `stop_effect`.
 
 ### Power-on behavior (enum)
 Controls the behavior when the device is powered on after power loss.
@@ -173,4 +166,44 @@ Value can be found in the published state on the `default_move_rate` property.
 To read (`/get`) the value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/get` with payload `{"default_move_rate": ""}`.
 To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"default_move_rate": VALUE}`.
 The minimal value is `1` and the maximum value is `10`.
+
+### Sleep pattern (composite)
+Co-sleeping mode.
+Can be set by publishing to `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"sleep_pattern": {"state": "VALUE", "hour": VALUE, "minute": VALUE, "duration": "VALUE"}}`
+- `state` (binary) allowed values: `ON` or `OFF`
+- `hour` (numeric) max value is 23
+- `minute` (numeric) max value is 59
+- `duration` (enum): Duration in minutes allowed values: `10`, `20`, `30`
+
+### Wakeup pattern (composite)
+Sunrise mode.
+Can be set by publishing to `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"wakeup_pattern": {"state": "VALUE", "hour": VALUE, "minute": VALUE, "brightness": VALUE, "duration": "VALUE"}}`
+- `state` (binary) allowed values: `ON` or `OFF`
+- `hour` (numeric) max value is 23
+- `minute` (numeric) max value is 59
+- `brightness` (numeric) min value is 1, max value is 100, unit is %
+- `duration` (enum): Duration in minutes allowed values: `10`, `20`, `30`
+
+### Night pattern (composite)
+Moonlight mode, ends the next day.
+Can be set by publishing to `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"night_pattern": {"state": "VALUE", "hour": VALUE, "minute": VALUE, "brightness": VALUE, "end_hour": VALUE, "end_minute": VALUE}}`
+- `state` (binary) allowed values: `ON` or `OFF`
+- `hour` (numeric) max value is 23
+- `minute` (numeric) max value is 59
+- `brightness` (numeric) min value is 1, max value is 100, unit is %
+- `end_hour` (numeric) max value is 23
+- `end_minute` (numeric) max value is 59
+
+### Scene mode (binary)
+Scene mode.
+Value can be found in the published state on the `scene_mode` property.
+To read (`/get`) the value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/get` with payload `{"scene_mode": ""}`.
+To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"scene_mode": "VALUE"}`.
+If value equals `ON` scene mode is ON, if `OFF` OFF.
+
+### Action (enum)
+Triggered action (e.g. a button click).
+Value can be found in the published state on the `action` property.
+It's not possible to read (`/get`) or write (`/set`) this value.
+The possible values are: `hold`, `release`, `double`, `triple`.
 

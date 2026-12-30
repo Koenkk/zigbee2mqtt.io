@@ -25,7 +25,66 @@ pageClass: device-page
 
 <!-- Notes BEGIN: You can edit here. Add "## Notes" headline if not already present. -->
 ## Notes
-Alarm melodies sounds/tunes: 1 - fuer elise 2 - big ben 3 - ring ring 4 - lone ranger 5 - turkish march 6 - high pitch siren 7 - red alert 8 - cricket 9 - beep beep 10 - dogs 11 - police 12 - chime 13 - phone ring 14 - firetruck 15 - clock chime 16 - alarm clock 17 - psycho 18 - doorbell
+
+### Melody names
+
+The `melody` values are numbers. They correspond to these sounds:
+
+1. Für Elise
+2. Big Ben
+3. Ring ring
+4. Lone Ranger
+5. Turkish March
+6. High pitch siren
+7. Red alert
+8. Cricket
+9. Beep beep
+10. Dogs barking
+11. Police
+12. Chime
+13. Phone ring
+14. Fire truck
+15. Clock chime
+16. Alarm clock
+17. Psycho
+18. Doorbell
+
+### Showing the melody names in Home Assistant
+
+To show names instead of numbers in the Home Assistant `melody` dropdown, override the [discovery payload](../guide/usage/integrations/home_assistant.md#overriding-discovery-properties) of this device in `configuration.yaml` and restart Zigbee2MQTT. Automations that select a melody in Home Assistant then have to use the name, while the MQTT payloads of Zigbee2MQTT keep using the number.
+
+```yaml
+devices:
+    '0x12345678':
+        friendly_name: my_siren
+        homeassistant:
+            melody:
+                options:
+                    - Für Elise
+                    - Big Ben
+                    - Ring ring
+                    - Lone Ranger
+                    - Turkish March
+                    - High pitch siren
+                    - Red alert
+                    - Cricket
+                    - Beep beep
+                    - Dogs barking
+                    - Police
+                    - Chime
+                    - Phone ring
+                    - Fire truck
+                    - Clock chime
+                    - Alarm clock
+                    - Psycho
+                    - Doorbell
+                value_template: >-
+                    {% set n = ['Für Elise','Big Ben','Ring ring','Lone Ranger','Turkish March','High pitch siren','Red alert','Cricket','Beep beep','Dogs barking','Police','Chime','Phone ring','Fire truck','Clock chime','Alarm clock','Psycho','Doorbell'] -%}
+                    {% if 'melody' in value_json and value_json['melody'] is not none %}{{ n[value_json['melody'] | int - 1] }}{% endif %}
+                command_template: >-
+                    {% set n = ['Für Elise','Big Ben','Ring ring','Lone Ranger','Turkish March','High pitch siren','Red alert','Cricket','Beep beep','Dogs barking','Police','Chime','Phone ring','Fire truck','Clock chime','Alarm clock','Psycho','Doorbell'] -%}
+                    {{ n.index(value) + 1 }}
+```
 <!-- Notes END: Do not edit below this line -->
 
 

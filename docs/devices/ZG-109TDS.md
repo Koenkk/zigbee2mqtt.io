@@ -17,8 +17,8 @@ pageClass: device-page
 |-----|-----|
 | Model | ZG-109TDS  |
 | Vendor  | [Excellux](/supported-devices/#v=Excellux)  |
-| Description | Probe Temperature with EC && TDS && Salinity && SG && ht(humidity and temperature) Sensor |
-| Exposes | probe_temperature_warning, temperature_warning, humidity_warning, tds_warning, ec_warning, mode, battery, probe_temperature, temperature, humidity, tds, salinity, ec, sg, sampling_interval, probe_temperature_calibration, probe_temperature_v0_set, probe_temperature_v1_set, tds_warning_set, ec_v0_set, ec_v1_set, temperature_calibration, temperature_v0_set, temperature_v1_set, humidity_calibration, humidity_v0_set, humidity_v1_set |
+| Description | Water Quality Probe with Temperature, EC, TDS, Salinity, SG, and Air Humidity + Temperature Sensor |
+| Exposes | probe_temperature_warning, temperature_warning, humidity_warning, tds_warning, ec_warning, mode, battery, temperature_probe, temperature, humidity, tds, salinity, ec, sg, sampling_interval, probe_temperature_calibration, probe_temperature_v0_set, probe_temperature_v1_set, tds_warning_set, ec_v0_set, ec_v1_set, temperature_calibration, temperature_v0_set, temperature_v1_set, humidity_calibration, humidity_v0_set, humidity_v1_set |
 | Picture | ![Excellux ZG-109TDS](https://www.zigbee2mqtt.io/images/devices/ZG-109TDS.png) |
 
 
@@ -90,9 +90,9 @@ It's not possible to read (`/get`) or write (`/set`) this value.
 The minimal value is `1` and the maximum value is `100`.
 The unit of this value is `%`.
 
-### Probe temperature (numeric)
+### Temperature probe (numeric)
 Probe temperature sensor.
-Value can be found in the published state on the `probe_temperature` property.
+Value can be found in the published state on the `temperature_probe` property.
 It's not possible to read (`/get`) or write (`/set`) this value.
 The minimal value is `-40` and the maximum value is `120`.
 The unit of this value is `°C`.

@@ -18,8 +18,9 @@ pageClass: device-page
 | Model | WNRR15/WNRR20  |
 | Vendor  | [Legrand](/supported-devices/#v=Legrand)  |
 | Description | Outlet with power consumption monitoring |
-| Exposes | switch (state), power, action |
+| Exposes | switch (state), power, power_apparent, power_on_behavior, identify, led_in_dark, led_if_on, action |
 | Picture | ![Legrand WNRR15/WNRR20](https://www.zigbee2mqtt.io/images/devices/WNRR15-WNRR20.png) |
+| White-label | Legrand 064887 |
 
 
 
@@ -68,6 +69,40 @@ Instantaneous measured power.
 Value can be found in the published state on the `power` property.
 It's not possible to read (`/get`) or write (`/set`) this value.
 The unit of this value is `W`.
+
+### Power apparent (numeric)
+Instantaneous measured apparent power.
+Value can be found in the published state on the `power_apparent` property.
+It's not possible to read (`/get`) or write (`/set`) this value.
+The unit of this value is `VA`.
+
+### Power-on behavior (enum)
+Controls the behavior when the device is powered on after power loss.
+Value can be found in the published state on the `power_on_behavior` property.
+To read (`/get`) the value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/get` with payload `{"power_on_behavior": ""}`.
+To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"power_on_behavior": "VALUE"}`.
+The possible values are: `off`, `previous`, `on`.
+
+### Identify (enum)
+Blinks the built-in LED to make it easier to identify the device.
+Value will **not** be published in the state.
+It's not possible to read (`/get`) this value.
+To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"identify": "VALUE"}`.
+The possible values are: `identify`.
+
+### Led in dark (binary)
+Enables the built-in LED allowing to see the switch in the dark.
+Value can be found in the published state on the `led_in_dark` property.
+To read (`/get`) the value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/get` with payload `{"led_in_dark": ""}`.
+To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"led_in_dark": "VALUE"}`.
+If value equals `ON` led in dark is ON, if `OFF` OFF.
+
+### Led if on (binary)
+Enables the LED on activity.
+Value can be found in the published state on the `led_if_on` property.
+To read (`/get`) the value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/get` with payload `{"led_if_on": ""}`.
+To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"led_if_on": "VALUE"}`.
+If value equals `ON` led if on is ON, if `OFF` OFF.
 
 ### Action (enum)
 Triggered action (e.g. a button click).

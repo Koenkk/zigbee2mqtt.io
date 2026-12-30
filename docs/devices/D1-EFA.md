@@ -17,7 +17,7 @@ pageClass: device-page
 |-----|-----|
 | Model | D1-EFA  |
 | Vendor  | [Heiman](/supported-devices/#v=Heiman)  |
-| Description | Door sensor |
+| Description | Smart door sensor |
 | Exposes | battery, contact, battery_low, tamper |
 | Picture | ![Heiman D1-EFA](https://www.zigbee2mqtt.io/images/devices/D1-EFA.png) |
 

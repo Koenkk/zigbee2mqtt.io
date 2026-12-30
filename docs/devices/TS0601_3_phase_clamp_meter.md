@@ -31,7 +31,7 @@ Device is powered through wire A/L1.
 
 
 The device can be **modified** to work in systems **without a neutral**, like the Norwegian **IT-system** (isolé-terre).
-This modification should only be conducted by someone with knowledge about mains electricity. All three phases have to be connected to ensure propper function and avoid short circuits. Make 100% sure that you have no more than 240 V between any two phases. 
+This modification should only be conducted by someone with knowledge about mains electricity. All three phases have to be connected to ensure proper function and avoid short circuits. Make 100% sure that you have no more than 240 V between any two phases. 
 
 First, the voltage sensing transformers (VT) have to be isolated from the common neutral line (N) by scratching away the copper traces:
 
@@ -42,7 +42,7 @@ Afterwards, the inputs have to be re-connected to the voltage transformers (VT):
 
 ![PC321-Z-TY_input](https://github.com/user-attachments/assets/70425e25-db41-4691-a02d-1990275997ac)
 In this example, phase 3 (L3) has been connected to neutral (N). This will power the device from L1 & L3.
-Use propper mains cables; although the current is very low (2 mA) the insulation has to be able to withstand mains voltage and voltage spikes.
+Use proper mains cables; although the current is very low (2 mA) the insulation has to be able to withstand mains voltage and voltage spikes.
 
 Here is a circuit diagram, created with TinyCAD (https://www.tinycad.net), comparing the original wiring with the modification:
 

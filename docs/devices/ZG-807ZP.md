@@ -1,3 +1,9 @@
+---
+title: "HOBEIAN ZG-807ZP control via MQTT"
+description: "Integrate your HOBEIAN ZG-807ZP via Zigbee2MQTT with whatever smart home infrastructure you are using without the vendor's bridge or gateway."
+addedAt: 2026-12-01T14:10:53.672Z
+pageClass: device-page
+---
 
 <!-- !!!! -->
 <!-- ATTENTION: This file is auto-generated through docgen! -->
@@ -11,7 +17,7 @@
 |-----|-----|
 | Model | ZG-807ZP  |
 | Vendor  | [HOBEIAN](/supported-devices/#v=HOBEIAN)  |
-| Description | Zigbee signal repeater(AC 85~250V ) |
+| Description | USB router(AC85~250V) |
 | Exposes |  |
 | Picture | ![HOBEIAN ZG-807ZP](https://www.zigbee2mqtt.io/images/devices/ZG-807ZP.png) |
 

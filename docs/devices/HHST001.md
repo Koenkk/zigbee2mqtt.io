@@ -18,7 +18,7 @@ pageClass: device-page
 | Model | HHST001  |
 | Vendor  | [HeatHUB](/supported-devices/#v=HeatHUB)  |
 | Description | Fan coil thermostat |
-| Exposes | state, climate (local_temperature, system_mode, current_heating_setpoint, fan_mode, local_temperature_calibration), deadzone_temperature, min_temperature, max_temperature, child_lock, humidity, manual_mode |
+| Exposes | state, climate (local_temperature, system_mode, current_heating_setpoint, fan_mode, local_temperature_calibration), deadzone_temperature, min_temperature, max_temperature, child_lock, humidity, manual_mode, temperature_scale, schedule_monday, schedule_tuesday, schedule_wednesday, schedule_thursday, schedule_friday, schedule_saturday, schedule_sunday, water_drop_switch, day_standby_brightness, night_standby_brightness, humidity_calibration, lock_mode |
 | Picture | ![HeatHUB HHST001](https://www.zigbee2mqtt.io/images/devices/HHST001.png) |
 
 
@@ -33,7 +33,7 @@ pageClass: device-page
 ## Options
 *[How to use device type specific configuration](../guide/configuration/devices-groups.md#specific-device-options)*
 
-* `time_start`: Reply to Tuya-specific time synchronization requests: "1970" - Reply with seconds since 1970/01/01 (recommended, should stop the device from asking), "2000" - Reply with seconds since 2000/01/01 (use if the weekday is wrong with 1970), "off" - Don't reply (use if replying causes too much traffic). Default for this device: "off". The value must be one of `1970`, `2000`, `off`
+* `time_start`: Reply to Tuya-specific time synchronization requests: "1970" - Reply with seconds since 1970/01/01 (recommended, should stop the device from asking), "2000" - Reply with seconds since 2000/01/01 (use if the weekday is wrong with 1970), "off" - Don't reply (use if replying causes too much traffic). Default for this device: "1970". The value must be one of `1970`, `2000`, `off`
 
 * `humidity_calibration`: Calibrates the humidity value (absolute offset), takes into effect on next report of device. The value must be a number.
 
@@ -93,10 +93,94 @@ Value can be found in the published state on the `humidity` property.
 It's not possible to read (`/get`) or write (`/set`) this value.
 The unit of this value is `%`.
 
-### Manual mode (binary)
-Manual = Manual or Schedule = Auto.
+### Manual mode (enum)
+Schedule, manual or temporary mode.
 Value can be found in the published state on the `manual_mode` property.
 It's not possible to read (`/get`) this value.
 To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"manual_mode": "VALUE"}`.
-If value equals `Auto` manual mode is ON, if `Manual` OFF.
+The possible values are: `Auto`, `Manual`, `Temporary`.
+
+### Temperature scale (enum)
+Display and schedule unit: Celsius 5–45 °C or Fahrenheit 32–104 °F. Schedules are stored separately. Examples use Celsius..
+Value can be found in the published state on the `temperature_scale` property.
+It's not possible to read (`/get`) this value.
+To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"temperature_scale": "VALUE"}`.
+The possible values are: `celsius`, `fahrenheit`.
+
+### Schedule monday (text)
+Schedule for monday, example: "06:00/20.0 12:00/20.0 18:00/20.0 22:00/20.0".
+Value can be found in the published state on the `schedule_monday` property.
+It's not possible to read (`/get`) this value.
+To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"schedule_monday": "VALUE"}`.
+
+### Schedule tuesday (text)
+Schedule for tuesday, example: "06:00/20.0 12:00/20.0 18:00/20.0 22:00/20.0".
+Value can be found in the published state on the `schedule_tuesday` property.
+It's not possible to read (`/get`) this value.
+To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"schedule_tuesday": "VALUE"}`.
+
+### Schedule wednesday (text)
+Schedule for wednesday, example: "06:00/20.0 12:00/20.0 18:00/20.0 22:00/20.0".
+Value can be found in the published state on the `schedule_wednesday` property.
+It's not possible to read (`/get`) this value.
+To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"schedule_wednesday": "VALUE"}`.
+
+### Schedule thursday (text)
+Schedule for thursday, example: "06:00/20.0 12:00/20.0 18:00/20.0 22:00/20.0".
+Value can be found in the published state on the `schedule_thursday` property.
+It's not possible to read (`/get`) this value.
+To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"schedule_thursday": "VALUE"}`.
+
+### Schedule friday (text)
+Schedule for friday, example: "06:00/20.0 12:00/20.0 18:00/20.0 22:00/20.0".
+Value can be found in the published state on the `schedule_friday` property.
+It's not possible to read (`/get`) this value.
+To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"schedule_friday": "VALUE"}`.
+
+### Schedule saturday (text)
+Schedule for saturday, example: "06:00/20.0 12:00/20.0 18:00/20.0 22:00/20.0".
+Value can be found in the published state on the `schedule_saturday` property.
+It's not possible to read (`/get`) this value.
+To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"schedule_saturday": "VALUE"}`.
+
+### Schedule sunday (text)
+Schedule for sunday, example: "06:00/20.0 12:00/20.0 18:00/20.0 22:00/20.0".
+Value can be found in the published state on the `schedule_sunday` property.
+It's not possible to read (`/get`) this value.
+To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"schedule_sunday": "VALUE"}`.
+
+### Water drop switch (binary)
+Water-drop switch.
+Value can be found in the published state on the `water_drop_switch` property.
+It's not possible to read (`/get`) this value.
+To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"water_drop_switch": "VALUE"}`.
+If value equals `ON` water drop switch is ON, if `OFF` OFF.
+
+### Day standby brightness (numeric)
+Daytime standby brightness.
+Value can be found in the published state on the `day_standby_brightness` property.
+It's not possible to read (`/get`) this value.
+To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"day_standby_brightness": VALUE}`.
+The minimal value is `0` and the maximum value is `8`.
+
+### Night standby brightness (numeric)
+Nighttime standby brightness.
+Value can be found in the published state on the `night_standby_brightness` property.
+It's not possible to read (`/get`) this value.
+To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"night_standby_brightness": VALUE}`.
+The minimal value is `0` and the maximum value is `8`.
+
+### Humidity calibration (numeric)
+Humidity calibration, each step is 3%.
+Value can be found in the published state on the `humidity_calibration` property.
+It's not possible to read (`/get`) this value.
+To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"humidity_calibration": VALUE}`.
+The minimal value is `-9` and the maximum value is `9`.
+
+### Lock mode (enum)
+Child lock mode.
+Value can be found in the published state on the `lock_mode` property.
+It's not possible to read (`/get`) this value.
+To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"lock_mode": "VALUE"}`.
+The possible values are: `semi_locked`, `full_locked`.
 

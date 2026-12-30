@@ -25,6 +25,16 @@ pageClass: device-page
 
 <!-- Notes BEGIN: You can edit here. Add "## Notes" headline if not already present. -->
 
+### Home Assistant configuration
+
+Basic Zigbee2MQTT integration works out of the box. To use the advanced remote
+sensor display and weather features, Home Assistant needs SONOFF's configuration
+files and blueprint. See the [official SNZB-02UL Home Assistant guide](https://help.sonoff.tech/docs/SNZB-02UL#Home_Assistant).
+
+The device supports weather display, but does not fetch weather data itself. The
+blueprint supplies weather information; to enable the device's four-hour weather
+updates, set `periodic_weather_updates` to `enable` and press the device button
+to save the setting.
 
 <!-- Notes END: Do not edit below this line -->
 

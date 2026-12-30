@@ -24,10 +24,17 @@ pageClass: device-page
 
 
 <!-- Notes BEGIN: You can edit here. Add "## Notes" headline if not already present. -->
+## Notes
 
+### Pairing
+The Aqara Outdoor Plug H2 EU should enter pairing mode automatically when you first plug it in. If the LED isn’t flashing rapidly, press the on/off button twice in quick succession, then immediately press it a third time and hold it for about 5 seconds.
 
+### Check the LED color
+If it flashes purple rapidly, Zigbee is already active and you can pair the plug directly with Zigbee2MQTT. If it flashes blue rapidly, Matter over Thread is active. In that case, switch to Zigbee first.
+
+### Switch protocols
+Enable Bluetooth on your phone and open Aqara Home App → Add Accessory. Select the detected plug and tap Switch Protocol → Zigbee. Once the LED flashes purple rapidly, you can pair the plug with Zigbee2MQTT.
 <!-- Notes END: Do not edit below this line -->
-
 
 ## OTA updates
 This device supports OTA updates, for more information see [OTA updates](../guide/usage/ota_updates.md).

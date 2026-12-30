@@ -18,7 +18,7 @@ pageClass: device-page
 | Model | TERNCY-PP01  |
 | Vendor  | [TERNCY](/supported-devices/#v=TERNCY)  |
 | Description | Awareness switch |
-| Exposes | occupancy, temperature, illuminance, action |
+| Exposes | occupancy, occupancy_left, occupancy_right, action_side, battery, temperature, illuminance, action |
 | Picture | ![TERNCY TERNCY-PP01](https://www.zigbee2mqtt.io/images/devices/TERNCY-PP01.png) |
 
 
@@ -65,6 +65,32 @@ Indicates whether the device detected occupancy.
 Value can be found in the published state on the `occupancy` property.
 It's not possible to read (`/get`) or write (`/set`) this value.
 If value equals `true` occupancy is ON, if `false` OFF.
+
+### Occupancy left (binary)
+Motion detected by the left sensor.
+Value can be found in the published state on the `occupancy_left` property.
+It's not possible to read (`/get`) or write (`/set`) this value.
+If value equals `true` occupancy left is ON, if `false` OFF.
+
+### Occupancy right (binary)
+Motion detected by the right sensor.
+Value can be found in the published state on the `occupancy_right` property.
+It's not possible to read (`/get`) or write (`/set`) this value.
+If value equals `true` occupancy right is ON, if `false` OFF.
+
+### Action side (enum)
+Side of the most recent motion detection.
+Value can be found in the published state on the `action_side` property.
+It's not possible to read (`/get`) or write (`/set`) this value.
+The possible values are: `left`, `right`.
+
+### Battery (numeric)
+Remaining battery in %.
+Value can be found in the published state on the `battery` property.
+To read (`/get`) the value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/get` with payload `{"battery": ""}`.
+It's not possible to write (`/set`) this value.
+The minimal value is `0` and the maximum value is `100`.
+The unit of this value is `%`.
 
 ### Temperature (numeric)
 Measured temperature value.

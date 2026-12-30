@@ -37,7 +37,7 @@ reports every flag.
 
 `temporary_mute` is the separate remote hush control. Heiman confirms that, on
 HS1SA-E-PLUS firmware 2.2.0, it only works while a smoke alarm is active: requesting
-it while idle does not pre-emptively silence a future alarm. Use it after confirming
+it while idle does not preemptively silence a future alarm. Use it after confirming
 that an alarm is false. The converter writes `true` as 1 and `false` as 0 to the
 mute-control attribute, but an explicit unmute action for `false` is not confirmed
 for this firmware; use `muted` to check the actual silencing status. The physical

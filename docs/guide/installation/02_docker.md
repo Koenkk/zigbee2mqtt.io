@@ -35,6 +35,7 @@ Execute the following command, update the `--device` parameter to match the loca
 $ docker run \
    --name zigbee2mqtt \
    --restart=unless-stopped \
+   --stop-timeout=60 \
    --device=/dev/serial/by-id/usb-Texas_Instruments_TI_CC2531_USB_CDC___0X00124B0018ED3DDF-if00:/dev/ttyACM0 \
    -p 8080:8080 \
    -v $(pwd)/data:/app/data \
@@ -47,6 +48,7 @@ $ docker run \
 
 - `--name zigbee2mqtt`: Name of container
 - `--restart=unless-stopped`: Automatically start on boot and restart after a crash
+- `--stop-timeout=60`: Give Zigbee2MQTT up to 60 seconds to shut down before Docker kills it (default is 10 seconds). On shutdown, Zigbee2MQTT saves its database and creates a coordinator backup, which can take longer than the default on some setups.
 - `--device=/dev/serial/by-id/usb-Texas_Instruments_TI_CC2531_USB_CDC___0X00124B0018ED3DDF-if00:/dev/ttyACM0`: Location of adapter. The path before the `:` is the path on the host, the path after it is the path that is mapped to inside the container. You should always use the `/dev/serial/by-id/` path on the host.
 - `-v $(pwd)/data:/app/data`: Directory where Zigbee2MQTT stores it configuration (pwd maps to the current working directory)
 - `-v /run/udev:/run/udev:ro`: required for auto-detecting the adapter
@@ -144,6 +146,8 @@ services:
         container_name: zigbee2mqtt
         image: ghcr.io/koenkk/zigbee2mqtt
         restart: unless-stopped
+        # Allow time to save the database and create a coordinator backup on shutdown (default is 10s)
+        stop_grace_period: 60s
         volumes:
             - ./data:/app/data
             - /run/udev:/run/udev:ro

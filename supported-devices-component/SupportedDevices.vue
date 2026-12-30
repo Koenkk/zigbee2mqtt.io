@@ -16,7 +16,7 @@
 </template>
 
 <script>
-import {useDarkMode} from '@vuepress/theme-default/client';
+import {useDarkMode} from '@vuepress/theme-classic/client';
 import Dark from 'quasar/src/plugins/dark/Dark';
 import SessionStorage from 'quasar/src/plugins/storage/SessionStorage';
 import {onMounted, ref, watch} from 'vue';

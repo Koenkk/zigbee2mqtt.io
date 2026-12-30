@@ -32,10 +32,12 @@ Therefore the user `pi` is used the following examples, but the user may differ 
 sudo apt-get install -y curl
 sudo curl -fsSL https://deb.nodesource.com/setup_lts.x | sudo -E bash -
 sudo apt-get install -y nodejs git make g++ gcc libsystemd-dev
+# Node.js 25 and higher no longer include corepack, so install it separately.
+sudo npm install -g corepack
 sudo corepack enable
 
 # Verify that the correct Node.js version has been installed
-node --version  # Should output v20.x.x or higher
+node --version  # Should output v22.x.x or higher
 
 # Create a directory for zigbee2mqtt and set your user as owner of it
 sudo mkdir /opt/zigbee2mqtt
@@ -57,7 +59,7 @@ pnpm install --frozen-lockfile
 > # The --classic argument is required here as Node.js needs full access
 > # to your system in order to be useful.
 > # You can also use the --channel=XX argument to install a legacy version
-> # where XX is the version you want to install (we need 14+).
+> # where XX is the version you want to install (we need 22+).
 > sudo snap install node --classic
 > corepack enable
 >

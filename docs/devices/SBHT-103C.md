@@ -44,7 +44,7 @@ Clock sync over Zigbee now works
 Update firmware (tested with 1.2.20):
 1. Use `Shelly BLE Debug` mobile phone app to scan for devices
 2. Pair to device
-3. If you cant pair, hit button once to get into setup mode and then 4 times to get pairing active (screen show bLE)
+3. If you can't pair, hit button once to get into setup mode and then 4 times to get pairing active (screen show bLE)
 4. App should offer OTA right away, otherwise click `OTA`, follow instructions (you want stock firmware if asked)
 5. Wait for OTA to finish
    

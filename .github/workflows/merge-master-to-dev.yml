@@ -11,7 +11,7 @@ jobs:
         steps:
             - uses: actions/checkout@v7
             - name: Merge master -> dev
-              uses: devmasx/merge-branch@master
+              uses: devmasx/merge-branch@dd60e3efede0524f24d3b0e08222634430dddbdf # master before https://github.com/devmasx/merge-branch/issues/45
               with:
                   type: now
                   head_to_merge: master
