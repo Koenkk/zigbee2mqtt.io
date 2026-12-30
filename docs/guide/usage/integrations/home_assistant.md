@@ -87,20 +87,18 @@ automation:
 
 Note: `event` entity is **experimental** and may **break** in the future.
 
-This method work by responding to the state change of an [`event` entity](https://www.home-assistant.io/integrations/event). The specific event can be targeted via the `event_type` attribute. Until the implementation becomes finalized, the event types and additional attributes are subject to change and you have to enable `event` entities explicitly by setting `homeassistant: {experimental_event_entities: true}` (see [Configuration](../../configuration/homeassistant.md) for more info).
+This method works by responding to an [`event` entity](https://www.home-assistant.io/integrations/event) with the [Event received](https://www.home-assistant.io/triggers/event.received/) trigger (requires Home Assistant 2026.7 or later). The specific event is selected via the `event_type` option. Until the implementation becomes finalized, the event types and additional attributes are subject to change and you have to enable `event` entities explicitly by setting `homeassistant: {experimental_event_entities: true}` (see [Configuration](../../configuration/homeassistant.md) for more info).
 
 ```yaml
 automation:
     - alias: Respond to button click
       triggers:
-          - trigger: state
-            entity_id: event.my_switch_click
-            to: ~
-      conditions:
-          - condition: template
-            value_template: "{{trigger.from_state.state != 'unavailable'}}"
-          - condition: template
-            value_template: "{{trigger.to_state.attributes.event_type == 'single'}}"
+          - trigger: event.received
+            target:
+                entity_id: event.my_switch_click
+            options:
+                event_type:
+                    - single
       actions:
           - action: light.toggle
             target:
@@ -109,13 +107,12 @@ automation:
 
 For some multi-button devices, the event entity splits the raw action into an event type and an additional `button` attribute. For example, `1_single` becomes `event_type: single` with `button: '1'`, and `up_double` becomes `event_type: double` with `button: up`. Check the event entity's attributes in Home Assistant's Developer tools after pressing the button.
 
-In the automation above, keep the state trigger and the first condition that ignores recovery from `unavailable`. Replace the second condition with a check of both attributes:
+To respond to a specific button, add a condition on the `button` attribute to the automation above:
 
 ```yaml
-- condition: template
-  value_template: >-
-      {{ trigger.to_state.attributes.event_type == 'single'
-         and trigger.to_state.attributes.button | default('') == '1' }}
+conditions:
+    - condition: template
+      value_template: "{{ trigger.to_state.attributes.button | default('') == '1' }}"
 ```
 
 Existing automations that match the full action in `event_type` need to use the split attributes when the event entity reports them. The raw MQTT `action` value remains unchanged; the [MQTT device trigger](#via-mqtt-device-trigger-recommended) is another way to target it.
@@ -130,13 +127,14 @@ This method works by responding to the state change event of a sensor. For this 
 ```yaml
 automation:
     - alias: Respond to button action
-      trigger:
-          platform: state
-          entity_id: sensor.my_switch_action
-          to: 'single'
-      action:
-          entity_id: light.my_bulb_light
-          service: light.toggle
+      triggers:
+          - trigger: state
+            entity_id: sensor.my_switch_action
+            to: 'single'
+      actions:
+          - action: light.toggle
+            target:
+                entity_id: light.my_bulb_light
 ```
 
 ## Groups
@@ -307,15 +305,15 @@ script:
 automation:
     - id: 'zigbee2mqtt_create_notification_on_successful_interview'
       alias: Zigbee Device Joined Notification
-      trigger:
-          platform: mqtt
-          topic: 'zigbee2mqtt/bridge/event'
-      condition:
-          condition: template
-          value_template: '{{trigger.payload_json.type == "device_interview" and trigger.payload_json.data.status == "successful" and trigger.payload_json.data.supported}}'
-      action:
-          - service: persistent_notification.create
-            data_template:
+      triggers:
+          - trigger: mqtt
+            topic: 'zigbee2mqtt/bridge/event'
+      conditions:
+          - condition: template
+            value_template: '{{trigger.payload_json.type == "device_interview" and trigger.payload_json.data.status == "successful" and trigger.payload_json.data.supported}}'
+      actions:
+          - action: persistent_notification.create
+            data:
                 title: Device joined the Zigbee2MQTT network
                 message: 'Name: {{trigger.payload_json.data.friendly_name}},
                     Vendor: {{trigger.payload_json.data.definition.vendor}},
