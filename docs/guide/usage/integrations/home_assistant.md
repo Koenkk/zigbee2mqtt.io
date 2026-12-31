@@ -365,6 +365,41 @@ entities:
     - entity: script.zigbee2mqtt_remove
 ```
 
+## Troubleshooting
+
+### Devices do not appear in Home Assistant
+
+First check whether the discovery messages reach your MQTT broker. In Home Assistant, go to _Settings_ -> _Devices & services_ -> _MQTT_ -> _Configure_, enter `homeassistant/#` (or your own [`homeassistant.discovery_topic`](../../configuration/homeassistant.md) followed by `/#`) under _Listen to a topic_ and select _Start listening_. The discovery messages are retained, so they should show up immediately.
+
+If there are no messages for **any** device:
+
+- Check that `homeassistant.enabled` is `true` in the Zigbee2MQTT `configuration.yaml`, and restart Zigbee2MQTT after changing it.
+- Check that Home Assistant and Zigbee2MQTT are connected to the same MQTT broker.
+
+If there are messages, but **no** device appears:
+
+- Check that discovery is enabled in the options of the Home Assistant MQTT integration.
+- Check that the discovery prefix in these options is the same as [`homeassistant.discovery_topic`](../../configuration/homeassistant.md) (both are `homeassistant` by default).
+
+If only **some** devices or groups are missing:
+
+- The interview of the device has to be completed successfully, see [Interview fails](../../faq/README.md#interview-fails).
+- The device should not have `homeassistant: null` in its [configuration](../../configuration/devices-groups.md#specific-device-options), as this disables discovery.
+- A group needs at least one member, and only some types are supported, see [Groups](#groups).
+
+### Actions of a button or remote are missing
+
+An action only becomes available as MQTT device trigger after the device has sent it once. Press each button in every way you want to use (e.g. single, double and hold), then check the triggers of the device again. See [Via MQTT device trigger](#via-mqtt-device-trigger-recommended).
+
+### Entities are `unknown` or `unavailable` after restarting Home Assistant
+
+Zigbee2MQTT sends the last known states 30 seconds after Home Assistant reports that it is online, so wait a moment first. If the problem persists:
+
+- Check that the birth message is enabled in the options of the Home Assistant MQTT integration, that its topic is the same as [`homeassistant.status_topic`](../../configuration/homeassistant.md) (`homeassistant/status` by default), and that its payload is `online`.
+- Check that `advanced.cache_state` is `true` (default), otherwise there are no states to send.
+- Check that `mqtt.force_disable_retain` is `false` (default). Home Assistant needs the retained discovery messages after a restart.
+- If [device availability](../../configuration/device-availability.md) is enabled, check in the Zigbee2MQTT frontend whether the device is offline.
+
 ## Zigbee Network Map (Custom Card)
 
 [Zigbee Network Map Home Assistant Custom Card](https://github.com/azuwis/zigbee2mqtt-networkmap/).
