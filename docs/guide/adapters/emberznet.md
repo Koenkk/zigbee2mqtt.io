@@ -79,7 +79,8 @@ With external antenna(+3 dBi). Only supports software flow control (make sure no
 - [Product Page](https://sonoff.tech/products/sonoff-zigbee-thread-usb-dongle-dongle-plus-mg24)
 - [Flashing](https://dongle.sonoff.tech/sonoff-dongle-flasher/)
 - [Hardware-specification](https://dongle.sonoff.tech/guide/dongle-pmg24/hardware-specification-dongle-pmg24/)
-- [Buy](https://sonoff.tech/products/sonoff-zigbee-thread-usb-dongle-dongle-plus-mg24)
+- Buy: [Official Store - Worldwide](https://sonoff.tech/products/sonoff-zigbee-thread-usb-dongle-dongle-plus-mg24)  
+  Local fast delivery: [BE, NL](https://slimmehardware.nl/product/sonoff-dongle-plus-mg24-usb-adapter-dongle-pmg24-zigbee-3-0/)
 
 <img src="../../images/dongle-pmg24-device.jpg" width="200" />
 
