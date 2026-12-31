@@ -18,7 +18,7 @@ pageClass: device-page
 | Model | L1-E  |
 | Vendor  | [Heiman](/supported-devices/#v=Heiman)  |
 | Description | Smart Water leakage sensor |
-| Exposes | battery, water_leak, battery_low, alarm_indicator, reported_packages, rejoin_count, reboot_count |
+| Exposes | battery, water_leak, battery_low, alarm_indicator, identify, reported_packages, rejoin_count, reboot_count |
 | Picture | ![Heiman L1-E](https://www.zigbee2mqtt.io/images/devices/L1-E.png) |
 
 
@@ -29,6 +29,11 @@ pageClass: device-page
 <!-- Notes END: Do not edit below this line -->
 
 
+
+## Options
+*[How to use device type specific configuration](../guide/configuration/devices-groups.md#specific-device-options)*
+
+* `identify_timeout`: Sets the duration of the identification procedure in seconds (i.e., how long the device would flash).The value ranges from 1 to 30 seconds (default: 3). The value must be a number with a minimum value of `1` and with a maximum value of `30`
 
 
 ## Exposes
@@ -59,6 +64,13 @@ Value can be found in the published state on the `alarm_indicator` property.
 To read (`/get`) the value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/get` with payload `{"alarm_indicator": ""}`.
 To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"alarm_indicator": VALUE}`.
 If value equals `true` alarm indicator is ON, if `false` OFF.
+
+### Identify (enum)
+Initiate device identification.
+Value will **not** be published in the state.
+It's not possible to read (`/get`) this value.
+To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"identify": "VALUE"}`.
+The possible values are: `identify`.
 
 ### Reported packages (numeric)
 for diagnostic purpose, how many zigbee packages has the reported in a day..

@@ -18,7 +18,7 @@ pageClass: device-page
 | Model | SP-EUC01  |
 | Vendor  | [Aqara](/supported-devices/#v=Aqara)  |
 | Description | Smart plug EU |
-| Exposes | switch (state), power, energy, power_outage_memory, voltage, current, device_temperature, consumer_connected, led_disabled_night, overload_protection, auto_off, button_lock |
+| Exposes | switch (state), power, energy, power_outage_memory, power_outage_count, voltage, current, device_temperature, consumer_connected, led_disabled_night, overload_protection, auto_off, button_lock |
 | Power consumption | [View power profile on Powercalc](https://library.powercalc.nl/profiles/aqara/sp-euc01) |
 | Picture | ![Aqara SP-EUC01](https://www.zigbee2mqtt.io/images/devices/SP-EUC01.png) |
 
@@ -94,6 +94,11 @@ Value can be found in the published state on the `power_outage_memory` property.
 To read (`/get`) the value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/get` with payload `{"power_outage_memory": ""}`.
 To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"power_outage_memory": VALUE}`.
 If value equals `true` power outage memory is ON, if `false` OFF.
+
+### Power outage count (numeric)
+Number of power outages.
+Value can be found in the published state on the `power_outage_count` property.
+It's not possible to read (`/get`) or write (`/set`) this value.
 
 ### Voltage (numeric)
 Measured electrical potential value.

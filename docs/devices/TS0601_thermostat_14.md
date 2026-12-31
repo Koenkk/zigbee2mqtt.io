@@ -18,7 +18,7 @@ pageClass: device-page
 | Model | TS0601_thermostat_14  |
 | Vendor  | [AVATTO](/supported-devices/#v=AVATTO)  |
 | Description | Thermostatic radiator valve |
-| Exposes | climate (current_heating_setpoint, local_temperature, preset, system_mode, running_state, local_temperature_calibration), child_lock, battery, battery_low, switch (state), schedule_monday, schedule_tuesday, schedule_wednesday, schedule_thursday, schedule_friday, schedule_saturday, schedule_sunday, eco_temperature, comfort_temperature, holiday_temperature, window_open, frost_protection, frost_protection_temperature, scale_protection, error, boost_heating |
+| Exposes | climate (current_heating_setpoint, local_temperature, preset, system_mode, running_state, local_temperature_calibration), child_lock, battery, battery_low, switch (state), schedule_monday, schedule_tuesday, schedule_wednesday, schedule_thursday, schedule_friday, schedule_saturday, schedule_sunday, eco_temperature, comfort_temperature, holiday_temperature, window_open, frost_protection, frost_protection_temperature, error, state |
 | Picture | ![AVATTO TS0601_thermostat_14](https://www.zigbee2mqtt.io/images/devices/TS0601_thermostat_14.png) |
 
 
@@ -158,21 +158,15 @@ To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/
 The minimal value is `5` and the maximum value is `15`.
 The unit of this value is `°C`.
 
-### Scale protection (binary)
-Value can be found in the published state on the `scale_protection` property.
-It's not possible to read (`/get`) this value.
-To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"scale_protection": "VALUE"}`.
-If value equals `ON` scale protection is ON, if `OFF` OFF.
-
 ### Error (numeric)
 If NTC is damaged, "Er" will be on the TRV display..
 Value can be found in the published state on the `error` property.
 It's not possible to read (`/get`) or write (`/set`) this value.
 
-### Boost heating (binary)
-Boost Heating: the device will enter the boost heating mode..
-Value can be found in the published state on the `boost_heating` property.
+### State (binary)
+Power: OFF switches the valve off (the display shows off and it stops heating) in any mode..
+Value can be found in the published state on the `state` property.
 It's not possible to read (`/get`) this value.
-To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"boost_heating": "VALUE"}`.
-If value equals `ON` boost heating is ON, if `OFF` OFF.
+To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"state": "VALUE"}`.
+If value equals `ON` state is ON, if `OFF` OFF.
 

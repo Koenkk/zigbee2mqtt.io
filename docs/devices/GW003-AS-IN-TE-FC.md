@@ -18,7 +18,7 @@ pageClass: device-page
 | Model | GW003-AS-IN-TE-FC  |
 | Vendor  | [Atlantic Group](/supported-devices/#v=Atlantic%20Group)  |
 | Description | Interface Naviclim for Takao air conditioners |
-| Exposes | programming_operation_mode, climate (local_temperature, occupied_cooling_setpoint, occupied_heating_setpoint, system_mode, preset, fan_mode, swing_mode), quiet_fan, ac_louver_position |
+| Exposes | programming_operation_mode, climate (local_temperature, occupied_cooling_setpoint, occupied_heating_setpoint, system_mode, preset, fan_mode, swing_mode), ac_louver_position, quiet_fan |
 | Picture | ![Atlantic Group GW003-AS-IN-TE-FC](https://www.zigbee2mqtt.io/images/devices/GW003-AS-IN-TE-FC.png) |
 
 
@@ -53,17 +53,17 @@ This climate device supports the following features: `local_temperature`, `occup
 - `system_mode`: Mode of this device. To control publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"system_mode": "VALUE"}` where `VALUE` is one of: `off`, `heat`, `cool`, `auto`, `dry`, `fan_only`. To read send a message to `zigbee2mqtt/FRIENDLY_NAME/get` with payload `{"system_mode": ""}`.
 - `preset`: Mode of this device (similar to system_mode). To control publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"preset": "VALUE"}` where `VALUE` is one of: `activity`, `boost`, `eco`. Reading (`/get`) this attribute is not possible.
 
-### Quiet fan (binary)
-Fan quiet mode.
-Value can be found in the published state on the `quiet_fan` property.
-It's not possible to read (`/get`) this value.
-To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"quiet_fan": VALUE}`.
-If value equals `true` quiet fan is ON, if `false` OFF.
-
 ### Ac louver position (enum)
 Ac louver position of this device.
 Value can be found in the published state on the `ac_louver_position` property.
 It's not possible to read (`/get`) this value.
 To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"ac_louver_position": "VALUE"}`.
 The possible values are: `quarter_open`, `half_open`, `three_quarters_open`, `fully_open`.
+
+### Quiet fan (binary)
+Fan quiet mode.
+Value can be found in the published state on the `quiet_fan` property.
+To read (`/get`) the value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/get` with payload `{"quiet_fan": ""}`.
+To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"quiet_fan": VALUE}`.
+If value equals `true` quiet fan is ON, if `false` OFF.
 

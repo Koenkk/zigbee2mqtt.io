@@ -18,7 +18,7 @@ pageClass: device-page
 | Model | GM25TEQ-TYZ-2/25  |
 | Vendor  | [Moes](/supported-devices/#v=Moes)  |
 | Description | Roller Shade Blinds Motor for 38mm Tube |
-| Exposes | cover (state, position), motor_direction |
+| Exposes | cover (state, position), motor_direction, calibration, fault |
 | Picture | ![Moes GM25TEQ-TYZ-2/25](https://www.zigbee2mqtt.io/images/devices/GM25TEQ-TYZ-2-25.png) |
 
 
@@ -63,4 +63,17 @@ Value can be found in the published state on the `motor_direction` property.
 It's not possible to read (`/get`) this value.
 To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"motor_direction": "VALUE"}`.
 The possible values are: `normal`, `reversed`.
+
+### Calibration (binary)
+Limit setting mode (requires cleared limits and correct motor_direction; see device docs).
+Value can be found in the published state on the `calibration` property.
+It's not possible to read (`/get`) this value.
+To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"calibration": "VALUE"}`.
+If value equals `ON` calibration is ON, if `OFF` OFF.
+
+### Fault (binary)
+Indicates whether a fault was detected.
+Value can be found in the published state on the `fault` property.
+It's not possible to read (`/get`) or write (`/set`) this value.
+If value equals `true` fault is ON, if `false` OFF.
 

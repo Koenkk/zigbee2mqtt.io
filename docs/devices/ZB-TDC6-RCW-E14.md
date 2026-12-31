@@ -18,7 +18,7 @@ pageClass: device-page
 | Model | ZB-TDC6-RCW-E14  |
 | Vendor  | [Moes](/supported-devices/#v=Moes)  |
 | Description | RGB+CCT 5W E14 LED bulb |
-| Exposes | light (state, brightness, color_temp, color_xy), effect, do_not_disturb, color_power_on_behavior |
+| Exposes | light (state, brightness, color_temp, color_xy, level_config), effect, do_not_disturb, color_power_on_behavior |
 | Picture | ![Moes ZB-TDC6-RCW-E14](https://www.zigbee2mqtt.io/images/devices/ZB-TDC6-RCW-E14.png) |
 
 
@@ -50,7 +50,7 @@ Alternatively, reset it with [Touchlink](../guide/usage/touchlink.md).
 ## Exposes
 
 ### Light 
-This light supports the following features: `state`, `brightness`, `color_temp`, `color_xy`.
+This light supports the following features: `state`, `brightness`, `color_temp`, `color_xy`, `level_config`.
 - `state`: To control the state publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"state": "ON"}`, `{"state": "OFF"}` or `{"state": "TOGGLE"}`. To read the state send a message to `zigbee2mqtt/FRIENDLY_NAME/get` with payload `{"state": ""}`.
                 
 - `brightness`: To control the brightness publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"brightness": VALUE}` where `VALUE` is a number between `0` and `254`. To read the brightness send a message to `zigbee2mqtt/FRIENDLY_NAME/get` with payload `{"brightness": ""}`.

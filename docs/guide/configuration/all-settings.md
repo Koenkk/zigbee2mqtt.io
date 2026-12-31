@@ -1051,6 +1051,19 @@ groups:
 - Type: `number`
 - Possible values: `0`, `1`, `2`
 
+#### transition
+
+Default transition time (in seconds) for lights in this group. Ignored for members that don't support transitions. A transition given in the command overrides it.
+
+```yaml
+groups:
+    1:
+        transition: 0
+```
+
+- Type: `number`
+- Minimum: `0`
+
 #### off_state
 
 Control when to publish state OFF or CLOSE for a group. 'all_members_off': only publish state OFF/CLOSE when all group members are in state OFF/CLOSE, 'last_member_state': publish state OFF whenever one of its members changes to OFF

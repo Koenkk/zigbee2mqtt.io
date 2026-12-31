@@ -18,7 +18,7 @@ pageClass: device-page
 | Model | VOCKQJK11LM  |
 | Vendor  | [Aqara](/supported-devices/#v=Aqara)  |
 | Description | TVOC air quality monitor |
-| Exposes | device_temperature, battery, voltage, air_quality, voc, temperature, humidity, display_unit |
+| Exposes | device_temperature, battery, voltage, power_outage_count, air_quality, voc, temperature, humidity, display_unit |
 | Picture | ![Aqara VOCKQJK11LM](https://www.zigbee2mqtt.io/images/devices/VOCKQJK11LM.png) |
 | White-label | Aqara AAQS-S01 |
 
@@ -77,6 +77,11 @@ Voltage of the battery in millivolts.
 Value can be found in the published state on the `voltage` property.
 It's not possible to read (`/get`) or write (`/set`) this value.
 The unit of this value is `mV`.
+
+### Power outage count (numeric)
+Number of power outages.
+Value can be found in the published state on the `power_outage_count` property.
+It's not possible to read (`/get`) or write (`/set`) this value.
 
 ### Air quality (enum)
 Measured air quality.

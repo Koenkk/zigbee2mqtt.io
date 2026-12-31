@@ -18,7 +18,7 @@ pageClass: device-page
 | Model | XHK1-TC  |
 | Vendor  | [Technicolor](/supported-devices/#v=Technicolor)  |
 | Description | Xfinity security keypad |
-| Exposes | battery, voltage, occupancy, battery_low, tamper, presence, contact, temperature, action_code, action_transaction, action_zone, action |
+| Exposes | battery, voltage, occupancy, battery_low, tamper, presence, contact, temperature, action_code, action_transaction, action_zone, arm_mode, action |
 | Picture | ![Technicolor XHK1-TC](https://www.zigbee2mqtt.io/images/devices/XHK1-TC.png) |
 
 
@@ -126,6 +126,7 @@ The automation server must follow the notification with an actual change to the 
 <!-- Notes END: Do not edit below this line -->
 
 
+
 ## Options
 *[How to use device type specific configuration](../guide/configuration/devices-groups.md#specific-device-options)*
 
@@ -201,6 +202,13 @@ It's not possible to read (`/get`) or write (`/set`) this value.
 Alarm zone. Default value 0.
 Value can be found in the published state on the `action_zone` property.
 It's not possible to read (`/get`) or write (`/set`) this value.
+
+### Arm mode (composite)
+Can be set by publishing to `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"arm_mode": {"mode": "VALUE", "transaction": VALUE, "delay": VALUE, "audiblenotif": VALUE}}`
+- `mode` (enum): Arm mode allowed values: `disarm`, `arm_day_zones`, `arm_night_zones`, `arm_all_zones`, `exit_delay`, `entry_delay`, `not_ready`, `in_alarm`, `arming_stay`, `arming_night`, `arming_away`, `invalid_code`, `already_disarmed`
+- `transaction` (numeric): Transaction number, only set this when responding to an action of the keypad 
+- `delay` (numeric): Countdown for exit_delay and entry_delay max value is 255, unit is s
+- `audiblenotif` (numeric): Audible notification (0 = mute, 1 = default) max value is 255
 
 ### Action (enum)
 Triggered action (e.g. a button click).

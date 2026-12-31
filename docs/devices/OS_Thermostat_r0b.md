@@ -18,7 +18,7 @@ pageClass: device-page
 | Model | OS_Thermostat_r0b  |
 | Vendor  | [Slacky-DIY](/supported-devices/#v=Slacky-DIY)  |
 | Description | Open source thermostat based on Tuya |
-| Exposes | climate (local_temperature, local_temperature_calibration, occupied_heating_setpoint, system_mode, running_state, schedule), min_heat_setpoint_limit, max_heat_setpoint_limit, programming_operation_mode, outdoor_temperature, keypad_lockout, sensor_used, dead_band, external_temperature_calibration, brightness |
+| Exposes | climate (local_temperature, local_temperature_calibration, occupied_heating_setpoint, system_mode, running_state, schedule), min_heat_setpoint_limit, max_heat_setpoint_limit, programming_operation_mode, schedule_monday, schedule_tuesday, schedule_wednesday, schedule_thursday, schedule_friday, schedule_saturday, schedule_sunday, outdoor_temperature, keypad_lockout, sensor_used, dead_band, external_temperature_calibration, brightness, fault, alarm_count |
 | Picture | ![Slacky-DIY OS_Thermostat_r0b](https://www.zigbee2mqtt.io/images/devices/OS_Thermostat_r0b.png) |
 
 
@@ -71,6 +71,41 @@ To read (`/get`) the value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME
 To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"programming_operation_mode": "VALUE"}`.
 The possible values are: `setpoint`, `schedule`.
 
+### Schedule monday (text)
+Monday's schedule.
+Value can be found in the published state on the `schedule_monday` property.
+It's not possible to read (`/get`) or write (`/set`) this value.
+
+### Schedule tuesday (text)
+Tuesday's schedule.
+Value can be found in the published state on the `schedule_tuesday` property.
+It's not possible to read (`/get`) or write (`/set`) this value.
+
+### Schedule wednesday (text)
+Wednesday's schedule.
+Value can be found in the published state on the `schedule_wednesday` property.
+It's not possible to read (`/get`) or write (`/set`) this value.
+
+### Schedule thursday (text)
+Thursday's schedule.
+Value can be found in the published state on the `schedule_thursday` property.
+It's not possible to read (`/get`) or write (`/set`) this value.
+
+### Schedule friday (text)
+Friday's schedule.
+Value can be found in the published state on the `schedule_friday` property.
+It's not possible to read (`/get`) or write (`/set`) this value.
+
+### Schedule saturday (text)
+Saturday's schedule.
+Value can be found in the published state on the `schedule_saturday` property.
+It's not possible to read (`/get`) or write (`/set`) this value.
+
+### Schedule sunday (text)
+Sunday's schedule.
+Value can be found in the published state on the `schedule_sunday` property.
+It's not possible to read (`/get`) or write (`/set`) this value.
+
 ### Outdoor temperature (numeric)
 Current temperature measured from the floor outer sensor.
 Value can be found in the published state on the `outdoor_temperature` property.
@@ -121,4 +156,15 @@ Value can be found in the published state on the `brightness_2` property.
 To read (`/get`) the value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/get` with payload `{"brightness_2": ""}`.
 To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"brightness_2": VALUE}`.
 The minimal value is `0` and the maximum value is `8`.
+
+### Fault (text)
+Active thermostat faults (sensor errors or temperature range).
+Value can be found in the published state on the `fault` property.
+It's not possible to read (`/get`) or write (`/set`) this value.
+
+### Alarm count (numeric)
+Number of active thermostat alarms.
+Value can be found in the published state on the `alarm_count` property.
+To read (`/get`) the value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/get` with payload `{"alarm_count": ""}`.
+It's not possible to write (`/set`) this value.
 

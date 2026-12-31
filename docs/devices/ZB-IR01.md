@@ -18,7 +18,7 @@ pageClass: device-page
 | Model | ZB-IR01  |
 | Vendor  | [easyiot](/supported-devices/#v=easyiot)  |
 | Description | Infrared remote control equipped with local code library, |
-| Exposes | last_received_command, send_command, ac_kfid_offset_model, ac_power, ac_mode, ac_temperature, ac_wind_speed |
+| Exposes | last_received_command, send_command, ac_kfid_offset_model, ac_power, ac_mode, ac_temperature, ac_wind_speed, ac_sweep_vertical, ac_sweep_horizontal |
 | Picture | ![easyiot ZB-IR01](https://www.zigbee2mqtt.io/images/devices/ZB-IR01.png) |
 
 
@@ -1135,4 +1135,18 @@ Value will **not** be published in the state.
 It's not possible to read (`/get`) this value.
 To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"ac_wind_speed": "VALUE"}`.
 The possible values are: `auto`, `low`, `medium`, `high`, `strong`.
+
+### Ac sweep vertical (binary)
+AC up/down sweep.
+Value can be found in the published state on the `ac_sweep_vertical` property.
+To read (`/get`) the value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/get` with payload `{"ac_sweep_vertical": ""}`.
+To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"ac_sweep_vertical": "VALUE"}`.
+If value equals `on` ac sweep vertical is ON, if `off` OFF.
+
+### Ac sweep horizontal (binary)
+AC left/right sweep.
+Value can be found in the published state on the `ac_sweep_horizontal` property.
+To read (`/get`) the value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/get` with payload `{"ac_sweep_horizontal": ""}`.
+To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"ac_sweep_horizontal": "VALUE"}`.
+If value equals `on` ac sweep horizontal is ON, if `off` OFF.
 

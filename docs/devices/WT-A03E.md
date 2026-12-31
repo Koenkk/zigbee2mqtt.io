@@ -54,26 +54,30 @@ This device supports OTA updates, for more information see [OTA updates](../guid
 ### Battery (numeric)
 Battery percentage.
 Value can be found in the published state on the `battery` property.
-It's not possible to read (`/get`) or write (`/set`) this value.
+To read (`/get`) the value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/get` with payload `{"battery": ""}`.
+It's not possible to write (`/set`) this value.
 The minimal value is `0` and the maximum value is `100`.
 The unit of this value is `%`.
 
 ### Voltage (numeric)
 Voltage of the battery in millivolts.
 Value can be found in the published state on the `voltage` property.
-It's not possible to read (`/get`) or write (`/set`) this value.
+To read (`/get`) the value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/get` with payload `{"voltage": ""}`.
+It's not possible to write (`/set`) this value.
 The unit of this value is `mV`.
 
 ### Valve alarm (binary)
 Indicates whether temperature control abnormal notification has reported an active alert.
 Value can be found in the published state on the `valve_alarm` property.
-It's not possible to read (`/get`) or write (`/set`) this value.
+To read (`/get`) the value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/get` with payload `{"valve_alarm": ""}`.
+It's not possible to write (`/set`) this value.
 If value equals `true` valve alarm is ON, if `false` OFF.
 
 ### Window open (binary)
 Indicates whether open window detection has reported an open window.
 Value can be found in the published state on the `window_open` property.
-It's not possible to read (`/get`) or write (`/set`) this value.
+To read (`/get`) the value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/get` with payload `{"window_open": ""}`.
+It's not possible to write (`/set`) this value.
 If value equals `true` window open is ON, if `false` OFF.
 
 ### Climate 

@@ -18,7 +18,7 @@ pageClass: device-page
 | Model | ZNYB01LM  |
 | Vendor  | [Aqara](/supported-devices/#v=Aqara)  |
 | Description | Smart bathroom heater T1 |
-| Exposes | identify, light (state, brightness, color_temp, color_temp_startup), climate (local_temperature, current_heating_setpoint, system_mode, running_state, fan_mode, swing_mode), heater_power, operating_mode, night_light_mode, mute_prompt_tone, mute_prompt_start_time, mute_prompt_end_time, constant_temperature_mode |
+| Exposes | identify, light (state, brightness, color_temp, color_temp_startup, level_config), climate (local_temperature, current_heating_setpoint, system_mode, running_state, fan_mode, swing_mode), heater_power, operating_mode, night_light_mode, mute_prompt_tone, mute_prompt_start_time, mute_prompt_end_time, constant_temperature_mode |
 | Picture | ![Aqara ZNYB01LM](https://www.zigbee2mqtt.io/images/devices/ZNYB01LM.png) |
 
 
@@ -55,7 +55,7 @@ To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/
 The possible values are: `identify`.
 
 ### Light 
-This light supports the following features: `state`, `brightness`, `color_temp`, `color_temp_startup`.
+This light supports the following features: `state`, `brightness`, `color_temp`, `color_temp_startup`, `level_config`.
 - `state`: To control the state publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"state": "ON"}`, `{"state": "OFF"}` or `{"state": "TOGGLE"}`. To read the state send a message to `zigbee2mqtt/FRIENDLY_NAME/get` with payload `{"state": ""}`.
                 
 - `brightness`: To control the brightness publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"brightness": VALUE}` where `VALUE` is a number between `0` and `254`. To read the brightness send a message to `zigbee2mqtt/FRIENDLY_NAME/get` with payload `{"brightness": ""}`.

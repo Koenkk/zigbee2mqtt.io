@@ -18,7 +18,7 @@ pageClass: device-page
 | Model | QAT42Z2B  |
 | Vendor  | [QA](/supported-devices/#v=QA)  |
 | Description | 2 channel scene switch |
-| Exposes | switch (state), backlight_brightness, action |
+| Exposes | switch (state), switch_mode, backlight_brightness, action |
 | Picture | ![QA QAT42Z2B](https://www.zigbee2mqtt.io/images/devices/QAT42Z2B.png) |
 
 
@@ -48,6 +48,20 @@ The current state of this switch is in the published state under the `state_l2` 
 To control this switch publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"state_l2": "ON"}`, `{"state_l2": "OFF"}` or `{"state_l2": "TOGGLE"}`.
 To read the current state of this switch publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/get` with payload `{"state_l2": ""}`.
 
+### Switch mode (enum, l1 endpoint)
+Sets the mode of the switch to act as a switch or as a scene.
+Value can be found in the published state on the `switch_mode_l1` property.
+It's not possible to read (`/get`) this value.
+To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"switch_mode_l1": "VALUE"}`.
+The possible values are: `switch`, `scene`.
+
+### Switch mode (enum, l2 endpoint)
+Sets the mode of the switch to act as a switch or as a scene.
+Value can be found in the published state on the `switch_mode_l2` property.
+It's not possible to read (`/get`) this value.
+To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"switch_mode_l2": "VALUE"}`.
+The possible values are: `switch`, `scene`.
+
 ### Backlight brightness (numeric)
 Backlight brightness (0-99).
 Value can be found in the published state on the `backlight_brightness` property.
@@ -60,5 +74,5 @@ The unit of this value is `%`.
 Triggered action (e.g. a button click).
 Value can be found in the published state on the `action` property.
 It's not possible to read (`/get`) or write (`/set`) this value.
-The possible values are: `scene_1`, `scene_2`.
+The possible values are: `scene_1`, `scene_2`, `switch_1_scene`, `switch_2_scene`.
 

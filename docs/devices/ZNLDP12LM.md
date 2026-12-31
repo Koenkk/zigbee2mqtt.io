@@ -18,7 +18,7 @@ pageClass: device-page
 | Model | ZNLDP12LM  |
 | Vendor  | [Aqara](/supported-devices/#v=Aqara)  |
 | Description | Light bulb |
-| Exposes | light (state, brightness, color_temp), power_outage_count, device_temperature, power_outage_memory |
+| Exposes | light (state, brightness, color_temp, level_config), power_outage_count, device_temperature, power_outage_memory |
 | Power consumption | [View power profile on Powercalc](https://library.powercalc.nl/profiles/aqara/znldp12lm) |
 | Picture | ![Aqara ZNLDP12LM](https://www.zigbee2mqtt.io/images/devices/ZNLDP12LM.png) |
 
@@ -52,7 +52,7 @@ This device supports OTA updates, for more information see [OTA updates](../guid
 ## Exposes
 
 ### Light 
-This light supports the following features: `state`, `brightness`, `color_temp`.
+This light supports the following features: `state`, `brightness`, `color_temp`, `level_config`.
 - `state`: To control the state publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"state": "ON"}`, `{"state": "OFF"}` or `{"state": "TOGGLE"}`. To read the state send a message to `zigbee2mqtt/FRIENDLY_NAME/get` with payload `{"state": ""}`.
                 
 - `brightness`: To control the brightness publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"brightness": VALUE}` where `VALUE` is a number between `0` and `254`. To read the brightness send a message to `zigbee2mqtt/FRIENDLY_NAME/get` with payload `{"brightness": ""}`.

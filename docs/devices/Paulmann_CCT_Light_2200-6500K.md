@@ -1,6 +1,6 @@
 ---
-title: "Paulmann CCT Light 2200-6500K control via MQTT"
-description: "Integrate your Paulmann CCT Light 2200-6500K via Zigbee2MQTT with whatever smart home infrastructure you are using without the vendor's bridge or gateway."
+title: "Paulmann Paulmann_CCT_Light_2200-6500K control via MQTT"
+description: "Integrate your Paulmann Paulmann_CCT_Light_2200-6500K via Zigbee2MQTT with whatever smart home infrastructure you are using without the vendor's bridge or gateway."
 addedAt: 2026-12-01T14:10:53.740Z
 pageClass: device-page
 ---
@@ -11,15 +11,16 @@ pageClass: device-page
 <!-- Do not use h1 or h2 heading within "## Notes"-Section. -->
 <!-- !!!! -->
 
-# Paulmann CCT Light 2200-6500K
+# Paulmann Paulmann_CCT_Light_2200-6500K
 
 |     |     |
 |-----|-----|
-| Model | 503.95  |
+| Model | Paulmann_CCT_Light_2200-6500K  |
 | Vendor  | [Paulmann](/supported-devices/#v=Paulmann)  |
-| Description | Generic Paulmann CCT light, tuneable white 2200-6500K, configurable startup behaviour |
-| Exposes | identify, light (state, brightness, color_temp, color_temp_startup), effect, power_on_behavior |
-| Picture | ![Paulmann CCT Light 2200-6500K](https://www.zigbee2mqtt.io/images/devices/Paulmann_CCT_Light_2200-6500K.png) |
+| Description | Paulmann tuneable white 2200-6500K |
+| Exposes | identify, light (state, brightness, color_temp, color_temp_startup, level_config), effect, power_on_behavior |
+| Picture | ![Paulmann Paulmann_CCT_Light_2200-6500K](https://www.zigbee2mqtt.io/images/devices/Paulmann_CCT_Light_2200-6500K.png) |
+
 
 
 <!-- Notes BEGIN: You can edit here. Add "## Notes" headline if not already present. -->
@@ -47,7 +48,7 @@ Different light variants have identical ZigBee modelID `CCT light`.
 In consequence those devices can show up inaccurate.
 
 Variants with 2200-6500K color temperature range
-are the [503.91], [503.92], [503.93], [503.94], [503.95](./503.95.md) and [503.96].
+are the [503.91], [503.92], [503.93], [503.94], [503.95] and [503.96].
 Other variants with the identical controller embedded will match accordingly.
 <!-- Notes END: Do not edit below this line -->
 
@@ -75,7 +76,7 @@ To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/
 The possible values are: `identify`.
 
 ### Light 
-This light supports the following features: `state`, `brightness`, `color_temp`, `color_temp_startup`.
+This light supports the following features: `state`, `brightness`, `color_temp`, `color_temp_startup`, `level_config`.
 - `state`: To control the state publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"state": "ON"}`, `{"state": "OFF"}` or `{"state": "TOGGLE"}`. To read the state send a message to `zigbee2mqtt/FRIENDLY_NAME/get` with payload `{"state": ""}`.
                 
 - `brightness`: To control the brightness publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"brightness": VALUE}` where `VALUE` is a number between `0` and `254`. To read the brightness send a message to `zigbee2mqtt/FRIENDLY_NAME/get` with payload `{"brightness": ""}`.

@@ -31,6 +31,16 @@ function getOptionDocs(option: Option) {
     } else if (option.type === 'list') {
         if (option.item_type.type === 'enum') {
             extra = `The value must be a list of ${option.item_type.values.map((v) => `\`${v}\``).join(', ')}`;
+        } else if (option.property === 'software_zones') {
+            extra = `Example:
+\`\`\`yaml
+software_zones:
+  - x_min: -100 # in cm, negative = left of the sensor
+    x_max: 100
+    y_min: 0 # in cm, distance ahead of the sensor
+    y_max: 200
+\`\`\`
+`;
         } else {
             assert(option.item_type.type === 'numeric');
             extra = `The value must be a list of numbers`;
@@ -83,5 +93,5 @@ switch_actions:
 
     assert(extra !== undefined, `No option doc generator for '${JSON.stringify(option)}'`);
 
-    return `* \`${option.property}\`: ${addTrailingDot(option.description ?? '')} ${addTrailingDot(extra)}`;
+    return `* \`${option.property}\`: ${addTrailingDot((option.description ?? '').replace(/<(?=[a-z/])/gi, '&lt;'))} ${addTrailingDot(extra)}`;
 }

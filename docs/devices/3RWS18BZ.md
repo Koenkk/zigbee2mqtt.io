@@ -18,7 +18,7 @@ pageClass: device-page
 | Model | 3RWS18BZ  |
 | Vendor  | [Third Reality](/supported-devices/#v=Third%20Reality)  |
 | Description | Water sensor |
-| Exposes | switch (state), water_leak, battery_low, battery, water_leak_buzzer, water_leak_buzzer_alarm_mode |
+| Exposes | switch (state), water_leak, battery_low, battery, water_leak_buzzer, water_leak_buzzer_alarm_mode, siren_zone_id |
 | Picture | ![Third Reality 3RWS18BZ](https://www.zigbee2mqtt.io/images/devices/3RWS18BZ.png) |
 
 
@@ -86,4 +86,11 @@ To read (`/get`) the value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME
 To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"water_leak_buzzer_alarm_mode": VALUE}`.
 The minimal value is `0` and the maximum value is `255`.
 The unit of this value is `min`.
+
+### Siren zone id (numeric)
+Siren zone ID.
+Value can be found in the published state on the `siren_zone_id` property.
+To read (`/get`) the value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/get` with payload `{"siren_zone_id": ""}`.
+To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"siren_zone_id": VALUE}`.
+The minimal value is `0` and the maximum value is `255`.
 

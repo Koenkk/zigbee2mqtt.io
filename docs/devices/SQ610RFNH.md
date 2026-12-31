@@ -18,7 +18,7 @@ pageClass: device-page
 | Model | SQ610RFNH  |
 | Vendor  | [Salus Controls](/supported-devices/#v=Salus%20Controls)  |
 | Description | Quantum wireless thermostat |
-| Exposes | climate (current_heating_setpoint, local_temperature, system_mode, running_state), humidity, battery, child_lock, wiring_centre_zones |
+| Exposes | climate (current_heating_setpoint, local_temperature, system_mode, running_state), humidity, battery, child_lock, temperature_offset, frost_setpoint, min_heat_setpoint, max_heat_setpoint, heat_control, display_resolution, wiring_centre_zones |
 | Picture | ![Salus Controls SQ610RFNH](https://www.zigbee2mqtt.io/images/devices/SQ610RFNH.png) |
 
 
@@ -107,6 +107,46 @@ Value can be found in the published state on the `child_lock` property.
 It's not possible to read (`/get`) this value.
 To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"child_lock": "VALUE"}`.
 If value equals `LOCK` child lock is ON, if `UNLOCK` OFF.
+
+### Temperature offset (numeric)
+Value can be found in the published state on the `temperature_offset` property.
+To read (`/get`) the value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/get` with payload `{"temperature_offset": ""}`.
+To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"temperature_offset": VALUE}`.
+The minimal value is `-3.5` and the maximum value is `3.5`.
+The unit of this value is `°C`.
+
+### Frost setpoint (numeric)
+Value can be found in the published state on the `frost_setpoint` property.
+To read (`/get`) the value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/get` with payload `{"frost_setpoint": ""}`.
+To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"frost_setpoint": VALUE}`.
+The minimal value is `5` and the maximum value is `35`.
+The unit of this value is `°C`.
+
+### Min heat setpoint (numeric)
+Value can be found in the published state on the `min_heat_setpoint` property.
+To read (`/get`) the value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/get` with payload `{"min_heat_setpoint": ""}`.
+To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"min_heat_setpoint": VALUE}`.
+The minimal value is `5` and the maximum value is `39.5`.
+The unit of this value is `°C`.
+
+### Max heat setpoint (numeric)
+Value can be found in the published state on the `max_heat_setpoint` property.
+To read (`/get`) the value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/get` with payload `{"max_heat_setpoint": ""}`.
+To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"max_heat_setpoint": VALUE}`.
+The minimal value is `5.5` and the maximum value is `40`.
+The unit of this value is `°C`.
+
+### Heat control (enum)
+Value can be found in the published state on the `heat_control` property.
+To read (`/get`) the value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/get` with payload `{"heat_control": ""}`.
+To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"heat_control": "VALUE"}`.
+The possible values are: `itlc_ufh`, `itlc_rad`, `itlc_elect`, `span_0.25`, `span_0.5`, `thb_actuator`.
+
+### Display resolution (enum)
+Value can be found in the published state on the `display_resolution` property.
+To read (`/get`) the value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/get` with payload `{"display_resolution": ""}`.
+To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"display_resolution": "VALUE"}`.
+The possible values are: `0.5`, `0.1`.
 
 ### Wiring centre zones (list)
 Pairs the thermostat with these wiring centre zones, taking them over from any other thermostat.

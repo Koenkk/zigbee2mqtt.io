@@ -1,7 +1,7 @@
 ---
-title: "Heiman S2-E control via MQTT"
-description: "Integrate your Heiman S2-E via Zigbee2MQTT with whatever smart home infrastructure you are using without the vendor's bridge or gateway."
-addedAt: 2026-08-30T18:06:52
+title: "Heiman S1-TL control via MQTT"
+description: "Integrate your Heiman S1-TL via Zigbee2MQTT with whatever smart home infrastructure you are using without the vendor's bridge or gateway."
+addedAt: 2026-12-31T16:51:17.974Z
 pageClass: device-page
 ---
 
@@ -11,15 +11,15 @@ pageClass: device-page
 <!-- Do not use h1 or h2 heading within "## Notes"-Section. -->
 <!-- !!!! -->
 
-# Heiman S2-E
+# Heiman S1-TL
 
 |     |     |
 |-----|-----|
-| Model | S2-E  |
+| Model | S1-TL  |
 | Vendor  | [Heiman](/supported-devices/#v=Heiman)  |
 | Description | Smart smoke alarm |
-| Exposes | battery, identify, temperature, smoke, battery_low, test, fault_state, muted, trigger_selftest, temporary_mute, heartbeat_indicator, interconnectable, smoke_level, smoke_unit, chamber_contamination, link_available, siren_for_automation_only, shielding_sensor_detection, temperature_offset, reported_packages, rejoin_count, reboot_count |
-| Picture | ![Heiman S2-E](https://www.zigbee2mqtt.io/images/devices/S2-E.png) |
+| Exposes | battery, identify, temperature, humidity, smoke, battery_low, test, alarm_state, fault_state, muted, trigger_selftest, temporary_mute, heartbeat_indicator, interconnectable, smoke_level, smoke_unit, chamber_contamination, link_available, siren_for_automation_only, shielding_sensor_detection, temperature_offset, humidity_offset, reported_packages, rejoin_count, reboot_count |
+| Picture | ![Heiman S1-TL](https://www.zigbee2mqtt.io/images/devices/S1-TL.png) |
 
 
 
@@ -39,6 +39,10 @@ This device supports OTA updates, for more information see [OTA updates](../guid
 * `temperature_calibration`: Calibrates the temperature value (absolute offset), takes into effect on next report of device. The value must be a number.
 
 * `temperature_precision`: Number of digits after decimal point for temperature, takes into effect on next report of device. This option can only decrease the precision, not increase it. The value must be a number with a minimum value of `0` and with a maximum value of `3`
+
+* `humidity_calibration`: Calibrates the humidity value (absolute offset), takes into effect on next report of device. The value must be a number.
+
+* `humidity_precision`: Number of digits after decimal point for humidity, takes into effect on next report of device. This option can only decrease the precision, not increase it. The value must be a number with a minimum value of `0` and with a maximum value of `3`
 
 * `identify_timeout`: Sets the duration of the identification procedure in seconds (i.e., how long the device would flash).The value ranges from 1 to 30 seconds (default: 3). The value must be a number with a minimum value of `1` and with a maximum value of `30`
 
@@ -67,6 +71,13 @@ To read (`/get`) the value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME
 It's not possible to write (`/set`) this value.
 The unit of this value is `°C`.
 
+### Humidity (numeric)
+Measured relative humidity.
+Value can be found in the published state on the `humidity` property.
+To read (`/get`) the value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/get` with payload `{"humidity": ""}`.
+It's not possible to write (`/set`) this value.
+The unit of this value is `%`.
+
 ### Smoke (binary)
 Indicates whether the device detected smoke.
 Value can be found in the published state on the `smoke` property.
@@ -84,6 +95,13 @@ Indicates whether the device is currently performing a test.
 Value can be found in the published state on the `test` property.
 It's not possible to read (`/get`) or write (`/set`) this value.
 If value equals `true` test is ON, if `false` OFF.
+
+### Alarm state (enum)
+It indicates the level of alarm states.
+Value can be found in the published state on the `alarm_state` property.
+To read (`/get`) the value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/get` with payload `{"alarm_state": ""}`.
+It's not possible to write (`/set`) this value.
+The possible values are: `normal`, `prealarm`, `alarmed`, `critical_alarm`.
 
 ### Fault state (text)
 Device fault status (normal or fault types)..
@@ -173,6 +191,13 @@ used for temperature offset, unit: ℃.
 Value can be found in the published state on the `temperature_offset` property.
 To read (`/get`) the value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/get` with payload `{"temperature_offset": ""}`.
 To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"temperature_offset": VALUE}`.
+The minimal value is `-15` and the maximum value is `15`.
+
+### Humidity offset (numeric)
+used for humidity offset, unit: RH%.
+Value can be found in the published state on the `humidity_offset` property.
+To read (`/get`) the value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/get` with payload `{"humidity_offset": ""}`.
+To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"humidity_offset": VALUE}`.
 The minimal value is `-15` and the maximum value is `15`.
 
 ### Reported packages (numeric)

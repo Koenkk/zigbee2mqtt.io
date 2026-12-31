@@ -18,7 +18,7 @@ pageClass: device-page
 | Model | TRV-ZBL  |
 | Vendor  | [SONOFF](/supported-devices/#v=SONOFF)  |
 | Description | Zigbee thermostatic radiator valve |
-| Exposes | climate (local_temperature, local_temperature_calibration, occupied_heating_setpoint, system_mode, running_state), battery, fault_status, screen_orientation, child_lock, open_window, frost_protection_temperature, temperature_sensor_select, external_temperature_input, idle_steps, closing_steps, valve_opening_limit_voltage, valve_closing_limit_voltage, valve_motor_running_voltage, heating_valve_position, idle_valve_position, temperature_accuracy, smart_temperature_control, temporary_mode_mode, temporary_mode_duration, temporary_mode_target_temperature, low_battery_valve_state, schedule_active_group, schedule_group_to_edit, weekly_schedule_sunday, weekly_schedule_monday, weekly_schedule_tuesday, weekly_schedule_wednesday, weekly_schedule_thursday, weekly_schedule_friday, weekly_schedule_saturday, remote_temperature_linkage, remote_setpoint_temperature, open_window_detected, heat_percentage_hour, valve_travel_calibration, motor_travel_calibration_status |
+| Exposes | climate (local_temperature, local_temperature_calibration, occupied_heating_setpoint, system_mode, running_state), battery, fault_status, screen_orientation, child_lock, open_window, frost_protection_temperature, temperature_sensor_select, external_temperature_input, external_temperature_input_1, external_temperature_input_1_state, external_temperature_input_2, external_temperature_input_2_state, external_temperature_input_3, external_temperature_input_3_state, external_temperature_input_4, external_temperature_input_4_state, external_temperature_input_5, external_temperature_input_5_state, device_work_mode, idle_steps, closing_steps, valve_opening_limit_voltage, valve_closing_limit_voltage, valve_motor_running_voltage, heating_valve_position, idle_valve_position, temperature_accuracy, smart_temperature_control, temporary_mode_mode, temporary_mode_duration, temporary_mode_target_temperature, low_battery_valve_state, schedule_active_group, schedule_group_to_edit, weekly_schedule_sunday, weekly_schedule_monday, weekly_schedule_tuesday, weekly_schedule_wednesday, weekly_schedule_thursday, weekly_schedule_friday, weekly_schedule_saturday, remote_temperature_linkage, remote_setpoint_temperature, open_window_detected, heat_percentage_hour, valve_travel_calibration, valve_opening, night_mode, night_mode_period, holiday_enabled, holiday_start_time, holiday_end_time, holiday_mode, holiday_target_temperature, direct_control_enable, duration_time, valve_direct_control_target, motor_travel_calibration_status |
 | Picture | ![SONOFF TRV-ZBL](https://www.zigbee2mqtt.io/images/devices/TRV-ZBL.png) |
 
 
@@ -106,6 +106,88 @@ To read (`/get`) the value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME
 To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"external_temperature_input": VALUE}`.
 The minimal value is `0` and the maximum value is `99.9`.
 The unit of this value is `°C`.
+
+### External temperature input 1 (numeric)
+The value of an external temperature sensor. Note: synchronisation of this value with the external temperature sensor needs to happen outside of Zigbee2MQTT..
+Value can be found in the published state on the `external_temperature_input_1` property.
+To read (`/get`) the value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/get` with payload `{"external_temperature_input_1": ""}`.
+To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"external_temperature_input_1": VALUE}`.
+The minimal value is `0` and the maximum value is `99.9`.
+The unit of this value is `°C`.
+
+### External temperature input 1 state (enum)
+Select the temperature source state used for control. unbound: The external sensor is not bound. online: Uses the external temperature sensor. offline: The external sensor is offline. restored: The external sensor has reconnected..
+Value can be found in the published state on the `external_temperature_input_1_state` property.
+To read (`/get`) the value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/get` with payload `{"external_temperature_input_1_state": ""}`.
+To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"external_temperature_input_1_state": "VALUE"}`.
+The possible values are: `unbound`, `online`, `offline`, `restored`.
+
+### External temperature input 2 (numeric)
+The value of an external temperature sensor. Note: synchronisation of this value with the external temperature sensor needs to happen outside of Zigbee2MQTT..
+Value can be found in the published state on the `external_temperature_input_2` property.
+To read (`/get`) the value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/get` with payload `{"external_temperature_input_2": ""}`.
+To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"external_temperature_input_2": VALUE}`.
+The minimal value is `0` and the maximum value is `99.9`.
+The unit of this value is `°C`.
+
+### External temperature input 2 state (enum)
+Select the temperature source state used for control. unbound: The external sensor is not bound. online: Uses the external temperature sensor. offline: The external sensor is offline. restored: The external sensor has reconnected..
+Value can be found in the published state on the `external_temperature_input_2_state` property.
+To read (`/get`) the value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/get` with payload `{"external_temperature_input_2_state": ""}`.
+To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"external_temperature_input_2_state": "VALUE"}`.
+The possible values are: `unbound`, `online`, `offline`, `restored`.
+
+### External temperature input 3 (numeric)
+The value of an external temperature sensor. Note: synchronisation of this value with the external temperature sensor needs to happen outside of Zigbee2MQTT..
+Value can be found in the published state on the `external_temperature_input_3` property.
+To read (`/get`) the value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/get` with payload `{"external_temperature_input_3": ""}`.
+To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"external_temperature_input_3": VALUE}`.
+The minimal value is `0` and the maximum value is `99.9`.
+The unit of this value is `°C`.
+
+### External temperature input 3 state (enum)
+Select the temperature source state used for control. unbound: The external sensor is not bound. online: Uses the external temperature sensor. offline: The external sensor is offline. restored: The external sensor has reconnected..
+Value can be found in the published state on the `external_temperature_input_3_state` property.
+To read (`/get`) the value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/get` with payload `{"external_temperature_input_3_state": ""}`.
+To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"external_temperature_input_3_state": "VALUE"}`.
+The possible values are: `unbound`, `online`, `offline`, `restored`.
+
+### External temperature input 4 (numeric)
+The value of an external temperature sensor. Note: synchronisation of this value with the external temperature sensor needs to happen outside of Zigbee2MQTT..
+Value can be found in the published state on the `external_temperature_input_4` property.
+To read (`/get`) the value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/get` with payload `{"external_temperature_input_4": ""}`.
+To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"external_temperature_input_4": VALUE}`.
+The minimal value is `0` and the maximum value is `99.9`.
+The unit of this value is `°C`.
+
+### External temperature input 4 state (enum)
+Select the temperature source state used for control. unbound: The external sensor is not bound. online: Uses the external temperature sensor. offline: The external sensor is offline. restored: The external sensor has reconnected..
+Value can be found in the published state on the `external_temperature_input_4_state` property.
+To read (`/get`) the value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/get` with payload `{"external_temperature_input_4_state": ""}`.
+To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"external_temperature_input_4_state": "VALUE"}`.
+The possible values are: `unbound`, `online`, `offline`, `restored`.
+
+### External temperature input 5 (numeric)
+The value of an external temperature sensor. Note: synchronisation of this value with the external temperature sensor needs to happen outside of Zigbee2MQTT..
+Value can be found in the published state on the `external_temperature_input_5` property.
+To read (`/get`) the value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/get` with payload `{"external_temperature_input_5": ""}`.
+To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"external_temperature_input_5": VALUE}`.
+The minimal value is `0` and the maximum value is `99.9`.
+The unit of this value is `°C`.
+
+### External temperature input 5 state (enum)
+Select the temperature source state used for control. unbound: The external sensor is not bound. online: Uses the external temperature sensor. offline: The external sensor is offline. restored: The external sensor has reconnected..
+Value can be found in the published state on the `external_temperature_input_5_state` property.
+To read (`/get`) the value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/get` with payload `{"external_temperature_input_5_state": ""}`.
+To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"external_temperature_input_5_state": "VALUE"}`.
+The possible values are: `unbound`, `online`, `offline`, `restored`.
+
+### Device work mode (enum)
+Operating mode reported by the device..
+Value can be found in the published state on the `device_work_mode` property.
+To read (`/get`) the value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/get` with payload `{"device_work_mode": ""}`.
+It's not possible to write (`/set`) this value.
+The possible values are: `frost_protection`, `manual`, `schedule`, `temporary_manual`, `holiday`, `direct_control`.
 
 ### Idle steps (numeric)
 Number of steps used for calibration (no-load steps).
@@ -201,14 +283,14 @@ To read (`/get`) the value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME
 To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"low_battery_valve_state": "VALUE"}`.
 The possible values are: `close`, `open_30`.
 
-### Schedule active group (enum)
+### Weekly schedule active group (enum)
 The schedule group currently used in Auto mode..
 Value can be found in the published state on the `schedule_active_group` property.
 To read (`/get`) the value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/get` with payload `{"schedule_active_group": ""}`.
 To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"schedule_active_group": "VALUE"}`.
 The possible values are: `1`, `2`, `3`.
 
-### Schedule group to edit (enum)
+### Weekly schedule edit group (enum)
 Select the schedule group to view or edit its weekly schedule settings..
 Value can be found in the published state on the `schedule_group_to_edit` property.
 To read (`/get`) the value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/get` with payload `{"schedule_group_to_edit": ""}`.
@@ -288,10 +370,88 @@ The unit of this value is `%`.
 
 ### Valve travel calibration (enum)
 Calibrates the valve travel range to ensure accurate opening and closing control..
-Value can be found in the published state on the `valve_travel_calibration` property.
-To read (`/get`) the value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/get` with payload `{"valve_travel_calibration": ""}`.
+Value will **not** be published in the state.
+It's not possible to read (`/get`) this value.
 To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"valve_travel_calibration": "VALUE"}`.
 The possible values are: `calibrate`.
+
+### Valve opening (numeric)
+Current valve opening percentage..
+Value can be found in the published state on the `valve_opening` property.
+To read (`/get`) the value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/get` with payload `{"valve_opening": ""}`.
+It's not possible to write (`/set`) this value.
+The minimal value is `0` and the maximum value is `100`.
+The unit of this value is `%`.
+
+### Night mode (binary)
+Reduce screen brightness during the scheduled period..
+Value can be found in the published state on the `night_mode` property.
+To read (`/get`) the value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/get` with payload `{"night_mode": ""}`.
+To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"night_mode": "VALUE"}`.
+If value equals `enable` night mode is ON, if `disable` OFF.
+
+### Night mode period (text)
+Period during which night mode brightness is used. Format: HH:mm-HH:mm, e.g. 00:00-06:00..
+Value can be found in the published state on the `night_mode_period` property.
+To read (`/get`) the value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/get` with payload `{"night_mode_period": ""}`.
+To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"night_mode_period": "VALUE"}`.
+
+### Holiday mode (binary)
+When enabled, the thermostat applies your holiday heating settings at the scheduled start time and resumes normal heating control at the scheduled end time. The thermostat screen displays HO while holiday mode is active..
+Value can be found in the published state on the `holiday_enabled` property.
+To read (`/get`) the value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/get` with payload `{"holiday_enabled": ""}`.
+To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"holiday_enabled": VALUE}`.
+If value equals `true` holiday mode is ON, if `false` OFF.
+
+### Holiday begin time (text)
+Enter the local date and time when Holiday mode starts (YYYY-MM-DDTHH:mm)..
+Value can be found in the published state on the `holiday_start_time` property.
+To read (`/get`) the value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/get` with payload `{"holiday_start_time": ""}`.
+To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"holiday_start_time": "VALUE"}`.
+
+### Holiday end time (text)
+Enter the local date and time when Holiday mode ends (YYYY-MM-DDTHH:mm). The end time must be after the start time..
+Value can be found in the published state on the `holiday_end_time` property.
+To read (`/get`) the value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/get` with payload `{"holiday_end_time": ""}`.
+To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"holiday_end_time": "VALUE"}`.
+
+### Holiday mode heating behavior (enum)
+Heating behavior during the holiday..
+Value can be found in the published state on the `holiday_mode` property.
+To read (`/get`) the value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/get` with payload `{"holiday_mode": ""}`.
+To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"holiday_mode": "VALUE"}`.
+The possible values are: `target_temperature`, `off`, `open`.
+
+### Holiday mode target temperature (numeric)
+Set the temperature to maintain during the holiday.
+Value can be found in the published state on the `holiday_target_temperature` property.
+To read (`/get`) the value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/get` with payload `{"holiday_target_temperature": ""}`.
+To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"holiday_target_temperature": VALUE}`.
+The minimal value is `5` and the maximum value is `30`.
+The unit of this value is `°C`.
+
+### Valve direct control (binary)
+Enable or disable direct valve control. The default opening is 50% and duration is permanent..
+Value can be found in the published state on the `direct_control_enable` property.
+To read (`/get`) the value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/get` with payload `{"direct_control_enable": ""}`.
+To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"direct_control_enable": VALUE}`.
+If value equals `true` valve direct control is ON, if `false` OFF.
+
+### Valve direct control duration (numeric)
+Direct control duration in minutes: 0 means permanent (default), or set 1 to 1440. Changes are saved while off and sent immediately while on..
+Value can be found in the published state on the `duration_time` property.
+To read (`/get`) the value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/get` with payload `{"duration_time": ""}`.
+To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"duration_time": VALUE}`.
+The minimal value is `0` and the maximum value is `1439`.
+The unit of this value is `min`.
+
+### Valve direct control opening (numeric)
+Target valve opening. Changes are saved while direct control is off and sent immediately while it is on. Default: 50%..
+Value can be found in the published state on the `valve_direct_control_target` property.
+To read (`/get`) the value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/get` with payload `{"valve_direct_control_target": ""}`.
+To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"valve_direct_control_target": VALUE}`.
+The minimal value is `0` and the maximum value is `100`.
+The unit of this value is `%`.
 
 ### Motor travel calibration status (text)
 Motor travel calibration status.

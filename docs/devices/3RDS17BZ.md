@@ -18,7 +18,7 @@ pageClass: device-page
 | Model | 3RDS17BZ  |
 | Vendor  | [Third Reality](/supported-devices/#v=Third%20Reality)  |
 | Description | Door sensor |
-| Exposes | contact, battery_low, battery, voltage, delay_open |
+| Exposes | contact, battery_low, battery, voltage, delay_open, siren_zone_id |
 | Picture | ![Third Reality 3RDS17BZ](https://www.zigbee2mqtt.io/images/devices/3RDS17BZ.png) |
 
 
@@ -72,4 +72,11 @@ To read (`/get`) the value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME
 To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"delay_open": VALUE}`.
 The minimal value is `0` and the maximum value is `65535`.
 The unit of this value is `s`.
+
+### Siren zone id (numeric)
+Siren zone ID.
+Value can be found in the published state on the `siren_zone_id` property.
+To read (`/get`) the value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/get` with payload `{"siren_zone_id": ""}`.
+To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"siren_zone_id": VALUE}`.
+The minimal value is `0` and the maximum value is `255`.
 

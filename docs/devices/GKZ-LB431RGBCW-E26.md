@@ -18,7 +18,7 @@ pageClass: device-page
 | Model | GKZ-LB431RGBCW-E26  |
 | Vendor  | [Hejhome](/supported-devices/#v=Hejhome)  |
 | Description | Z26 RGB+CCT light bulb |
-| Exposes | light (state, brightness, color_temp, color_xy), effect, do_not_disturb, color_power_on_behavior |
+| Exposes | light (state, brightness, color_temp, color_xy, level_config), effect, do_not_disturb, color_power_on_behavior |
 | Picture | ![Hejhome GKZ-LB431RGBCW-E26](https://www.zigbee2mqtt.io/images/devices/GKZ-LB431RGBCW-E26.png) |
 
 
@@ -52,7 +52,7 @@ Do not apply this keep-alive requirement to other `TS0505B` manufacturer fingerp
 ## Exposes
 
 ### Light 
-This light supports the following features: `state`, `brightness`, `color_temp`, `color_xy`.
+This light supports the following features: `state`, `brightness`, `color_temp`, `color_xy`, `level_config`.
 - `state`: To control the state publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"state": "ON"}`, `{"state": "OFF"}` or `{"state": "TOGGLE"}`. To read the state send a message to `zigbee2mqtt/FRIENDLY_NAME/get` with payload `{"state": ""}`.
                 
 - `brightness`: To control the brightness publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"brightness": VALUE}` where `VALUE` is a number between `0` and `254`. To read the brightness send a message to `zigbee2mqtt/FRIENDLY_NAME/get` with payload `{"brightness": ""}`.

@@ -20,6 +20,7 @@ pageClass: device-page
 | Description | Motion sensor |
 | Exposes | occupancy, tamper, battery_low, battery, temperature, humidity, illuminance |
 | Picture | ![OWON PIR313-E](https://www.zigbee2mqtt.io/images/devices/PIR313-E.png) |
+| White-label | Gluon PIR313 |
 
 
 

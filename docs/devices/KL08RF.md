@@ -18,7 +18,7 @@ pageClass: device-page
 | Model | KL08RF  |
 | Vendor  | [Salus Controls](/supported-devices/#v=Salus%20Controls)  |
 | Description | iT600 8-zone wiring centre |
-| Exposes |  |
+| Exposes | zone_1, zone_2, zone_3, zone_4, zone_5, zone_6, zone_7, zone_8 |
 | Picture | ![Salus Controls KL08RF](https://www.zigbee2mqtt.io/images/devices/KL08RF.png) |
 
 
@@ -55,5 +55,51 @@ This device supports OTA updates, for more information see [OTA updates](../guid
 
 ## Exposes
 
+### Zone 1 (text)
+Thermostat address in zone 1, or null if the zone is free.
+Value can be found in the published state on the `zone_1` property.
+To read (`/get`) the value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/get` with payload `{"zone_1": ""}`.
+It's not possible to write (`/set`) this value.
 
+### Zone 2 (text)
+Thermostat address in zone 2, or null if the zone is free.
+Value can be found in the published state on the `zone_2` property.
+To read (`/get`) the value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/get` with payload `{"zone_2": ""}`.
+It's not possible to write (`/set`) this value.
+
+### Zone 3 (text)
+Thermostat address in zone 3, or null if the zone is free.
+Value can be found in the published state on the `zone_3` property.
+To read (`/get`) the value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/get` with payload `{"zone_3": ""}`.
+It's not possible to write (`/set`) this value.
+
+### Zone 4 (text)
+Thermostat address in zone 4, or null if the zone is free.
+Value can be found in the published state on the `zone_4` property.
+To read (`/get`) the value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/get` with payload `{"zone_4": ""}`.
+It's not possible to write (`/set`) this value.
+
+### Zone 5 (text)
+Thermostat address in zone 5, or null if the zone is free.
+Value can be found in the published state on the `zone_5` property.
+To read (`/get`) the value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/get` with payload `{"zone_5": ""}`.
+It's not possible to write (`/set`) this value.
+
+### Zone 6 (text)
+Thermostat address in zone 6, or null if the zone is free.
+Value can be found in the published state on the `zone_6` property.
+To read (`/get`) the value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/get` with payload `{"zone_6": ""}`.
+It's not possible to write (`/set`) this value.
+
+### Zone 7 (text)
+Thermostat address in zone 7, or null if the zone is free.
+Value can be found in the published state on the `zone_7` property.
+To read (`/get`) the value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/get` with payload `{"zone_7": ""}`.
+It's not possible to write (`/set`) this value.
+
+### Zone 8 (text)
+Thermostat address in zone 8, or null if the zone is free.
+Value can be found in the published state on the `zone_8` property.
+To read (`/get`) the value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/get` with payload `{"zone_8": ""}`.
+It's not possible to write (`/set`) this value.
 

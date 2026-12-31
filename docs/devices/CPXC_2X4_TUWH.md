@@ -18,7 +18,7 @@ pageClass: device-page
 | Model | CPXC 2X4 TUWH  |
 | Vendor  | [Acuity Brands Lighting (ABL)](/supported-devices/#v=Acuity%20Brands%20Lighting%20(ABL))  |
 | Description | Lithonia CPX Connect 2x4 smart tunable white LED troffer with integrated motion sensor |
-| Exposes | light (state, brightness, color_temp), power_on_behavior, occupancy, occupancy_timeout, pir_uto_delay, pir_uto_threshold |
+| Exposes | light (state, brightness, color_temp, level_config), power_on_behavior, occupancy, occupancy_timeout, pir_uto_delay, pir_uto_threshold |
 | Picture | ![Acuity Brands Lighting (ABL) CPXC 2X4 TUWH](https://www.zigbee2mqtt.io/images/devices/CPXC-2X4-TUWH.png) |
 
 
@@ -45,7 +45,7 @@ pageClass: device-page
 ## Exposes
 
 ### Light 
-This light supports the following features: `state`, `brightness`, `color_temp`.
+This light supports the following features: `state`, `brightness`, `color_temp`, `level_config`.
 - `state`: To control the state publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"state": "ON"}`, `{"state": "OFF"}` or `{"state": "TOGGLE"}`. To read the state send a message to `zigbee2mqtt/FRIENDLY_NAME/get` with payload `{"state": ""}`.
                 
 - `brightness`: To control the brightness publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"brightness": VALUE}` where `VALUE` is a number between `0` and `254`. To read the brightness send a message to `zigbee2mqtt/FRIENDLY_NAME/get` with payload `{"brightness": ""}`.

@@ -18,7 +18,7 @@ pageClass: device-page
 | Model | KD-R01D  |
 | Vendor  | [Aqara](/supported-devices/#v=Aqara)  |
 | Description | Dimmer switch H2 EU |
-| Exposes | device_temperature, power, energy, voltage, current, led_indicator, flip_indicator_light, power_on_behavior, light (state, brightness, level_config), effect, action_rotation_angle, action_rotation_angle_speed, action_rotation_percent, action_rotation_percent_speed, action_rotation_time, action_rotation_button_state, operation_mode, multi_click, mode_switch, event_mode, sensitivity, phase, min_brightness, max_brightness, action |
+| Exposes | device_temperature, power, energy, voltage, current, led_indicator, flip_indicator_light, power_on_behavior, on_level, light (state, brightness, level_config), effect, action_rotation_angle, action_rotation_angle_speed, action_rotation_percent, action_rotation_percent_speed, action_rotation_time, action_rotation_button_state, operation_mode, multi_click, mode_switch, event_mode, sensitivity, phase, min_brightness, max_brightness, action |
 | Picture | ![Aqara KD-R01D](https://www.zigbee2mqtt.io/images/devices/KD-R01D.png) |
 
 
@@ -42,6 +42,8 @@ This device supports OTA updates, for more information see [OTA updates](../guid
 
 ## Options
 *[How to use device type specific configuration](../guide/configuration/devices-groups.md#specific-device-options)*
+
+* `fade_in_full_range`: Fade in at a constant speed: seconds for a switch-on from 0 to 100 %. Without it, on_transition_time is the duration for any level. Empty or 0 disables it. The value must be a number with a minimum value of `0` and with a maximum value of `60`
 
 * `device_temperature_calibration`: Calibrates the device_temperature value (absolute offset), takes into effect on next report of device. The value must be a number.
 
@@ -118,6 +120,13 @@ Value can be found in the published state on the `power_on_behavior` property.
 To read (`/get`) the value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/get` with payload `{"power_on_behavior": ""}`.
 To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"power_on_behavior": "VALUE"}`.
 The possible values are: `on`, `previous`, `off`, `inverted`.
+
+### On level (numeric)
+Level the light switches on to (also via the knob), 0 keeps the previous level.
+Value can be found in the published state on the `on_level` property.
+It's not possible to read (`/get`) this value.
+To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"on_level": VALUE}`.
+The minimal value is `0` and the maximum value is `254`.
 
 ### Light 
 This light supports the following features: `state`, `brightness`, `level_config`.
@@ -258,5 +267,5 @@ The unit of this value is `%`.
 Triggered action (e.g. a button click).
 Value can be found in the published state on the `action` property.
 It's not possible to read (`/get`) or write (`/set`) this value.
-The possible values are: `start_rotating`, `rotation`, `stop_rotating`, `hold`, `single`, `double`, `release`.
+The possible values are: `start_rotating`, `rotation`, `stop_rotating`, `press_turn_left`, `press_turn_right`, `hold`, `single`, `double`, `release`.
 

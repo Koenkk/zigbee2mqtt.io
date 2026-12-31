@@ -18,7 +18,7 @@ pageClass: device-page
 | Model | QAT44Z6  |
 | Vendor  | [QA](/supported-devices/#v=QA)  |
 | Description | 6 channel scene switch |
-| Exposes | switch (state), backlight_brightness, action |
+| Exposes | switch (state), switch_mode, backlight_brightness, action |
 | Picture | ![QA QAT44Z6](https://www.zigbee2mqtt.io/images/devices/QAT44Z6.png) |
 
 
@@ -68,6 +68,48 @@ The current state of this switch is in the published state under the `state_l6` 
 To control this switch publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"state_l6": "ON"}`, `{"state_l6": "OFF"}` or `{"state_l6": "TOGGLE"}`.
 To read the current state of this switch publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/get` with payload `{"state_l6": ""}`.
 
+### Switch mode (enum, l1 endpoint)
+Sets the mode of the switch to act as a switch or as a scene.
+Value can be found in the published state on the `switch_mode_l1` property.
+It's not possible to read (`/get`) this value.
+To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"switch_mode_l1": "VALUE"}`.
+The possible values are: `switch`, `scene`.
+
+### Switch mode (enum, l2 endpoint)
+Sets the mode of the switch to act as a switch or as a scene.
+Value can be found in the published state on the `switch_mode_l2` property.
+It's not possible to read (`/get`) this value.
+To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"switch_mode_l2": "VALUE"}`.
+The possible values are: `switch`, `scene`.
+
+### Switch mode (enum, l3 endpoint)
+Sets the mode of the switch to act as a switch or as a scene.
+Value can be found in the published state on the `switch_mode_l3` property.
+It's not possible to read (`/get`) this value.
+To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"switch_mode_l3": "VALUE"}`.
+The possible values are: `switch`, `scene`.
+
+### Switch mode (enum, l4 endpoint)
+Sets the mode of the switch to act as a switch or as a scene.
+Value can be found in the published state on the `switch_mode_l4` property.
+It's not possible to read (`/get`) this value.
+To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"switch_mode_l4": "VALUE"}`.
+The possible values are: `switch`, `scene`.
+
+### Switch mode (enum, l5 endpoint)
+Sets the mode of the switch to act as a switch or as a scene.
+Value can be found in the published state on the `switch_mode_l5` property.
+It's not possible to read (`/get`) this value.
+To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"switch_mode_l5": "VALUE"}`.
+The possible values are: `switch`, `scene`.
+
+### Switch mode (enum, l6 endpoint)
+Sets the mode of the switch to act as a switch or as a scene.
+Value can be found in the published state on the `switch_mode_l6` property.
+It's not possible to read (`/get`) this value.
+To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"switch_mode_l6": "VALUE"}`.
+The possible values are: `switch`, `scene`.
+
 ### Backlight brightness (numeric)
 Backlight brightness (0-99).
 Value can be found in the published state on the `backlight_brightness` property.
@@ -80,5 +122,5 @@ The unit of this value is `%`.
 Triggered action (e.g. a button click).
 Value can be found in the published state on the `action` property.
 It's not possible to read (`/get`) or write (`/set`) this value.
-The possible values are: `scene_1`, `scene_2`, `scene_3`, `scene_4`, `scene_5`, `scene_6`.
+The possible values are: `scene_1`, `scene_2`, `scene_3`, `scene_4`, `scene_5`, `scene_6`, `switch_1_scene`, `switch_2_scene`, `switch_3_scene`, `switch_4_scene`, `switch_5_scene`, `switch_6_scene`.
 

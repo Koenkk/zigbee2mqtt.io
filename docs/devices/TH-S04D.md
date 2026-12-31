@@ -84,6 +84,10 @@ This device supports OTA updates, for more information see [OTA updates](../guid
 
 * `max_target_temp`: Maximum target temperature for the thermostat (default: 30°C). The value must be a number with a minimum value of `-20` and with a maximum value of `60`
 
+* `local_temperature_calibration`: Calibrates the local_temperature value (absolute offset), takes into effect on next report of device. The value must be a number.
+
+* `local_temperature_precision`: Number of digits after decimal point for local_temperature, takes into effect on next report of device. This option can only decrease the precision, not increase it. The value must be a number with a minimum value of `0` and with a maximum value of `3`
+
 * `thermostat_protocol`: Thermostat protocol: auto (default, detected from the firmware), legacy (PMTSD, older firmware) or ha (0x0174, newer firmware). The value must be one of `auto`, `legacy`, `ha`
 
 * `setpoint_step`: Target temperature step (default: 0.5°C). Only supported by newer firmware. The value must be a number with a minimum value of `0.1` and with a maximum value of `1`

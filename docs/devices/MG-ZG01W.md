@@ -18,7 +18,7 @@ pageClass: device-page
 | Model | MG-ZG01W  |
 | Vendor  | [Tuya](/supported-devices/#v=Tuya)  |
 | Description | 1 gang switch with power meter |
-| Exposes | switch (state), countdown, voltage, current, power, power_on_behavior, backlight_mode |
+| Exposes | switch (state), countdown, voltage, current, power, power_on_behavior, backlight_mode, l1_on_color, l1_on_brightness, l1_off_color, l1_off_brightness |
 | Picture | ![Tuya MG-ZG01W](https://www.zigbee2mqtt.io/images/devices/MG-ZG01W.png) |
 
 
@@ -94,4 +94,32 @@ Value can be found in the published state on the `backlight_mode` property.
 It's not possible to read (`/get`) this value.
 To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"backlight_mode": "VALUE"}`.
 If value equals `ON` backlight mode is ON, if `OFF` OFF.
+
+### L1 on color (enum)
+Gang 1 ON LED colour.
+Value can be found in the published state on the `l1_on_color` property.
+To read (`/get`) the value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/get` with payload `{"l1_on_color": ""}`.
+To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"l1_on_color": "VALUE"}`.
+The possible values are: `red`, `orange`, `yellow`, `green`, `blue`, `indigo`, `violet`, `white`, `magenta`, `cyan`.
+
+### L1 on brightness (numeric)
+Gang 1 ON LED brightness.
+Value can be found in the published state on the `l1_on_brightness` property.
+To read (`/get`) the value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/get` with payload `{"l1_on_brightness": ""}`.
+To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"l1_on_brightness": VALUE}`.
+The minimal value is `0` and the maximum value is `100`.
+
+### L1 off color (enum)
+Gang 1 OFF LED colour.
+Value can be found in the published state on the `l1_off_color` property.
+To read (`/get`) the value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/get` with payload `{"l1_off_color": ""}`.
+To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"l1_off_color": "VALUE"}`.
+The possible values are: `red`, `orange`, `yellow`, `green`, `blue`, `indigo`, `violet`, `white`, `magenta`, `cyan`.
+
+### L1 off brightness (numeric)
+Gang 1 OFF LED brightness.
+Value can be found in the published state on the `l1_off_brightness` property.
+To read (`/get`) the value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/get` with payload `{"l1_off_brightness": ""}`.
+To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"l1_off_brightness": VALUE}`.
+The minimal value is `0` and the maximum value is `100`.
 

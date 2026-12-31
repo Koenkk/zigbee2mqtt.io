@@ -55,5 +55,5 @@ The possible values are: `identify`.
 Triggered action (e.g. a button click).
 Value can be found in the published state on the `action` property.
 It's not possible to read (`/get`) or write (`/set`) this value.
-The possible values are: `on`, `off`, `toggle`, `brightness_move_to_level`, `brightness_move_up`, `brightness_move_down`, `brightness_step_up`, `brightness_step_down`, `brightness_stop`, `open`, `close`, `stop`.
+The possible values are: `on_1`, `on_2`, `off_1`, `off_2`, `toggle_1`, `toggle_2`, `brightness_move_to_level_1`, `brightness_move_to_level_2`, `brightness_move_up_1`, `brightness_move_up_2`, `brightness_move_down_1`, `brightness_move_down_2`, `brightness_step_up_1`, `brightness_step_up_2`, `brightness_step_down_1`, `brightness_step_down_2`, `brightness_stop_1`, `brightness_stop_2`, `open_1`, `open_2`, `close_1`, `close_2`, `stop_1`, `stop_2`.
 

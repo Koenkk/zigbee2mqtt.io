@@ -18,7 +18,7 @@ pageClass: device-page
 | Model | HS2NLV  |
 | Vendor  | [Heiman](/supported-devices/#v=Heiman)  |
 | Description | Smart notifier |
-| Exposes | identify, light (state, brightness, color_temp, color_temp_startup, color_hs), power_on_behavior, temperature, humidity, light_effect, light_speed, light_intensity, light_palette, light_options, light_effect_count, light_pixel_count, sound_volume, language, room, floor, voice, temperature_offset, humidity_offset, reported_packages, rejoin_count, reboot_count |
+| Exposes | identify, light (state, brightness, color_temp, color_temp_startup, color_hs, level_config), power_on_behavior, temperature, humidity, light_effect, light_speed, light_intensity, light_palette, light_options, light_effect_count, light_pixel_count, sound_volume, language, room, floor, voice, temperature_offset, humidity_offset, reported_packages, rejoin_count, reboot_count |
 | Picture | ![Heiman HS2NLV](https://www.zigbee2mqtt.io/images/devices/HS2NLV.png) |
 
 
@@ -63,7 +63,7 @@ To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/
 The possible values are: `identify`.
 
 ### Light 
-This light supports the following features: `state`, `brightness`, `color_temp`, `color_temp_startup`, `color_hs`.
+This light supports the following features: `state`, `brightness`, `color_temp`, `color_temp_startup`, `color_hs`, `level_config`.
 - `state`: To control the state publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"state": "ON"}`, `{"state": "OFF"}` or `{"state": "TOGGLE"}`. To read the state send a message to `zigbee2mqtt/FRIENDLY_NAME/get` with payload `{"state": ""}`.
                 
 - `brightness`: To control the brightness publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"brightness": VALUE}` where `VALUE` is a number between `0` and `254`. To read the brightness send a message to `zigbee2mqtt/FRIENDLY_NAME/get` with payload `{"brightness": ""}`.

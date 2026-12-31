@@ -18,7 +18,7 @@ pageClass: device-page
 | Model | HCXDD13LM  |
 | Vendor  | [Aqara](/supported-devices/#v=Aqara)  |
 | Description | Nebula ceiling lamp H1 |
-| Exposes | light (state, brightness, color_temp), power_on_behavior |
+| Exposes | light (state, brightness, color_temp, level_config), power_on_behavior |
 | Picture | ![Aqara HCXDD13LM](https://www.zigbee2mqtt.io/images/devices/HCXDD13LM.png) |
 
 
@@ -46,7 +46,7 @@ This device supports OTA updates, for more information see [OTA updates](../guid
 ## Exposes
 
 ### Light 
-This light supports the following features: `state`, `brightness`, `color_temp`.
+This light supports the following features: `state`, `brightness`, `color_temp`, `level_config`.
 - `state`: To control the state publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"state": "ON"}`, `{"state": "OFF"}` or `{"state": "TOGGLE"}`. To read the state send a message to `zigbee2mqtt/FRIENDLY_NAME/get` with payload `{"state": ""}`.
                 
 - `brightness`: To control the brightness publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"brightness": VALUE}` where `VALUE` is a number between `0` and `254`. To read the brightness send a message to `zigbee2mqtt/FRIENDLY_NAME/get` with payload `{"brightness": ""}`.

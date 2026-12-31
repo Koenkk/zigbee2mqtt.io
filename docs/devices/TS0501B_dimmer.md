@@ -18,7 +18,7 @@ pageClass: device-page
 | Model | TS0501B_dimmer  |
 | Vendor  | [Tuya](/supported-devices/#v=Tuya)  |
 | Description | Zigbee dimmer |
-| Exposes | light (state, brightness, color_temp), do_not_disturb |
+| Exposes | light (state, brightness, color_temp, level_config), do_not_disturb |
 | Picture | ![Tuya TS0501B_dimmer](https://www.zigbee2mqtt.io/images/devices/TS0501B_dimmer.png) |
 
 
@@ -43,7 +43,7 @@ pageClass: device-page
 ## Exposes
 
 ### Light 
-This light supports the following features: `state`, `brightness`, `color_temp`.
+This light supports the following features: `state`, `brightness`, `color_temp`, `level_config`.
 - `state`: To control the state publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"state": "ON"}`, `{"state": "OFF"}` or `{"state": "TOGGLE"}`. To read the state send a message to `zigbee2mqtt/FRIENDLY_NAME/get` with payload `{"state": ""}`.
                 
 - `brightness`: To control the brightness publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"brightness": VALUE}` where `VALUE` is a number between `0` and `254`. To read the brightness send a message to `zigbee2mqtt/FRIENDLY_NAME/get` with payload `{"brightness": ""}`.

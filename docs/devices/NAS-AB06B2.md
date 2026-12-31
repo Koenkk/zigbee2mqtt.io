@@ -31,8 +31,6 @@ pageClass: device-page
 1. Do not insert a battery in the back of the device.
 2. Connect the device to power via USB-C.
 3. Press and hold the button for 6 seconds until the device enters pairing mode.
-
-
 <!-- Notes END: Do not edit below this line -->
 
 

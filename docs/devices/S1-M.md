@@ -18,7 +18,7 @@ pageClass: device-page
 | Model | S1-M  |
 | Vendor  | [Heiman](/supported-devices/#v=Heiman)  |
 | Description | Smart smoke alarm |
-| Exposes | battery, identify, temperature, humidity, smoke, battery_low, test, alarm_state, fault_state, muted, trigger_selftest, temporary_mute, heartbeat_indicator, interconnectable, smoke_level, smoke_unit, chamber_contamination, link_available, siren_for_automation_only, shielding_sensor_detection, temperature_offset, humidity_offset, reported_packages, rejoin_count, reboot_count |
+| Exposes | battery, identify, temperature, smoke, battery_low, test, alarm_state, fault_state, muted, trigger_selftest, temporary_mute, heartbeat_indicator, interconnectable, smoke_level, smoke_unit, chamber_contamination, link_available, siren_for_automation_only, temperature_offset, reported_packages, rejoin_count, reboot_count |
 | Picture | ![Heiman S1-M](https://www.zigbee2mqtt.io/images/devices/S1-M.png) |
 
 
@@ -39,10 +39,6 @@ This device supports OTA updates, for more information see [OTA updates](../guid
 * `temperature_calibration`: Calibrates the temperature value (absolute offset), takes into effect on next report of device. The value must be a number.
 
 * `temperature_precision`: Number of digits after decimal point for temperature, takes into effect on next report of device. This option can only decrease the precision, not increase it. The value must be a number with a minimum value of `0` and with a maximum value of `3`
-
-* `humidity_calibration`: Calibrates the humidity value (absolute offset), takes into effect on next report of device. The value must be a number.
-
-* `humidity_precision`: Number of digits after decimal point for humidity, takes into effect on next report of device. This option can only decrease the precision, not increase it. The value must be a number with a minimum value of `0` and with a maximum value of `3`
 
 * `identify_timeout`: Sets the duration of the identification procedure in seconds (i.e., how long the device would flash).The value ranges from 1 to 30 seconds (default: 3). The value must be a number with a minimum value of `1` and with a maximum value of `30`
 
@@ -70,13 +66,6 @@ Value can be found in the published state on the `temperature` property.
 To read (`/get`) the value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/get` with payload `{"temperature": ""}`.
 It's not possible to write (`/set`) this value.
 The unit of this value is `°C`.
-
-### Humidity (numeric)
-Measured relative humidity.
-Value can be found in the published state on the `humidity` property.
-To read (`/get`) the value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/get` with payload `{"humidity": ""}`.
-It's not possible to write (`/set`) this value.
-The unit of this value is `%`.
 
 ### Smoke (binary)
 Indicates whether the device detected smoke.
@@ -178,26 +167,11 @@ To read (`/get`) the value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME
 To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"siren_for_automation_only": "VALUE"}`.
 The possible values are: `stop`, `smoke_siren`, `co_siren`.
 
-### Shielding sensor detection (numeric)
-Duration of shielding sensor detection.
-Value can be found in the published state on the `shielding_sensor_detection` property.
-To read (`/get`) the value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/get` with payload `{"shielding_sensor_detection": ""}`.
-To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"shielding_sensor_detection": VALUE}`.
-The minimal value is `0` and the maximum value is `20`.
-The unit of this value is `min`.
-
 ### Temperature offset (numeric)
 used for temperature offset, unit: ℃.
 Value can be found in the published state on the `temperature_offset` property.
 To read (`/get`) the value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/get` with payload `{"temperature_offset": ""}`.
 To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"temperature_offset": VALUE}`.
-The minimal value is `-15` and the maximum value is `15`.
-
-### Humidity offset (numeric)
-used for humidity offset, unit: RH%.
-Value can be found in the published state on the `humidity_offset` property.
-To read (`/get`) the value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/get` with payload `{"humidity_offset": ""}`.
-To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"humidity_offset": VALUE}`.
 The minimal value is `-15` and the maximum value is `15`.
 
 ### Reported packages (numeric)

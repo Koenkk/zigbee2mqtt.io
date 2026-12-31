@@ -18,8 +18,9 @@ pageClass: device-page
 | Model | LB-L18D  |
 | Vendor  | [Aqara](/supported-devices/#v=Aqara)  |
 | Description | Floor lamp T1 |
-| Exposes | identify, light (state, brightness, color_temp, color_temp_startup, color_xy, color_hs), effect, power_on_behavior |
+| Exposes | identify, light (state, brightness, color_temp, color_temp_startup, color_xy, level_config), power_on_behavior, off_on_duration, on_off_duration, scene, custom_scene, custom_effect, pattern, music_sync, music_sync_effect, music_sync_sensitivity, segment_colors |
 | Picture | ![Aqara LB-L18D](https://www.zigbee2mqtt.io/images/devices/LB-L18D.png) |
+| White-label | Aqara LB-L18E |
 
 
 
@@ -35,8 +36,6 @@ The lamp has 18 zones, zone 1 at the bottom. `segment_colors` sets them in one g
 
 ### Scenes
 `scene` starts one of the lamp's 48 built-in scenes (0-47); it is empty while none runs, for example after `segment_colors`. The lamp does not report scenes started with its button or the Aqara app. To follow those, set the `scene_poll_interval` option, e.g. to 30 seconds, so Zigbee2MQTT reads the active scene regularly (default -1, disabled).
-
-
 <!-- Notes END: Do not edit below this line -->
 
 
@@ -66,7 +65,7 @@ To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/
 The possible values are: `identify`.
 
 ### Light 
-This light supports the following features: `state`, `brightness`, `color_temp`, `color_temp_startup`, `color_xy`, `color_hs`.
+This light supports the following features: `state`, `brightness`, `color_temp`, `color_temp_startup`, `color_xy`, `level_config`.
 - `state`: To control the state publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"state": "ON"}`, `{"state": "OFF"}` or `{"state": "TOGGLE"}`. To read the state send a message to `zigbee2mqtt/FRIENDLY_NAME/get` with payload `{"state": ""}`.
                 
 - `brightness`: To control the brightness publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"brightness": VALUE}` where `VALUE` is a number between `0` and `254`. To read the brightness send a message to `zigbee2mqtt/FRIENDLY_NAME/get` with payload `{"brightness": ""}`.
@@ -80,11 +79,6 @@ This light supports the following features: `state`, `brightness`, `color_temp`,
   - `{"color": {"r": R, "g": G, "b": B}}` e.g. `{"color":{"r":46,"g":102,"b":150}}`
   - `{"color": {"rgb": "R,G,B"}}` e.g. `{"color":{"rgb":"46,102,150"}}`
   - `{"color": {"hex": HEX}}` e.g. `{"color":{"hex":"#547CFF"}}`
-- `color_hs`: To control the hue/saturation (color) publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"color": {"hue": HUE, "saturation": SATURATION}}` (e.g. `{"color":{"hue":360,"saturation":100}}`). To read the hue/saturation send a message to `zigbee2mqtt/FRIENDLY_NAME/get` with payload `{"color":{"hue":"","saturation":""}}`. Alternatively it is possible to set the hue/saturation via:
-                
-  - HSB space (hue, saturation, brightness): `{"color": {"h": H, "s": S, "b": B}}` e.g. `{"color":{"h":360,"s":100,"b":100}}` or `{"color": {"hsb": "H,S,B"}}` e.g. `{"color":{"hsb":"360,100,100"}}`
-  - HSV space (hue, saturation, value):`{"color": {"h": H, "s": S, "v": V}}` e.g. `{"color":{"h":360,"s":100,"v":100}}` or `{"color": {"hsv": "H,S,V"}}` e.g. `{"color":{"hsv":"360,100,100"}}`
-  - HSL space (hue, saturation, lightness)`{"color": {"h": H, "s": S, "l": L}}` e.g. `{"color":{"h":360,"s":100,"l":100}}` or `{"color": {"hsl": "H,S,L"}}` e.g. `{"color":{"hsl":"360,100,100"}}`
 
 #### On with timed off
 When setting the state to ON, it might be possible to specify an automatic shutoff after a certain amount of time. To do this add an additional property `on_time` to the payload which is the time in seconds the state should remain on.
@@ -120,19 +114,8 @@ To do this send a payload like below to `zigbee2mqtt/FRIENDLY_NAME/set`
   "color_temp_move": "down", // Move to cooler color temperature at default rate
   "color_temp_move": {"rate": 30, "minimum": 150, "maximum": 500}, // Move with custom rate and constraints
   "color_temp_step": 99, // Increase color temperature by 99
-  "hue_move": 40, // Starts moving hue up at 40 units per second, will endlessly loop (allowed value range: -255 till 255)
-  "hue_step": -90, // Decrease hue by 90 (allowed value range: -255 till 255)
-  "saturation_move": -55, // Starts moving saturation down at -55 units per second (allowed value range: -255 till 255)
-  "saturation_step": 66, // Increase saturation by 66 (allowed value range: -255 till 255)
 }
 ````
-
-### Effect (enum)
-Triggers an effect on the light (e.g. make light blink for a few seconds).
-Value will **not** be published in the state.
-It's not possible to read (`/get`) this value.
-To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"effect": "VALUE"}`.
-The possible values are: `blink`, `breathe`, `okay`, `channel_change`, `finish_effect`, `stop_effect`, `colorloop`, `stop_colorloop`.
 
 ### Power-on behavior (enum)
 Controls the behavior when the device is powered on after power loss.
@@ -140,4 +123,83 @@ Value can be found in the published state on the `power_on_behavior` property.
 To read (`/get`) the value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/get` with payload `{"power_on_behavior": ""}`.
 To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"power_on_behavior": "VALUE"}`.
 The possible values are: `off`, `on`, `toggle`, `previous`.
+
+### Off on duration (numeric)
+Duration for light to gradually brighten when turning on.
+Value can be found in the published state on the `off_on_duration` property.
+To read (`/get`) the value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/get` with payload `{"off_on_duration": ""}`.
+To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"off_on_duration": VALUE}`.
+The minimal value is `0` and the maximum value is `10`.
+The unit of this value is `s`.
+
+### On off duration (numeric)
+Duration for light to gradually dim when turning off.
+Value can be found in the published state on the `on_off_duration` property.
+To read (`/get`) the value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/get` with payload `{"on_off_duration": ""}`.
+To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"on_off_duration": VALUE}`.
+The minimal value is `0` and the maximum value is `10`.
+The unit of this value is `s`.
+
+### Scene (numeric)
+Recall a built-in scene.
+Value will **not** be published in the state.
+It's not possible to read (`/get`) this value.
+To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"scene": VALUE}`.
+The minimal value is `0` and the maximum value is `255`.
+
+### Custom scene (text)
+Static colors as JSON, e.g. {"mode":"stretch","colors":["#ff0000","#00ff00"]}. Modes: stretch (spread evenly, max 8), gradient (same, blended), repeat (one color per bulb, repeated, max 6).
+Value will **not** be published in the state.
+It's not possible to read (`/get`) this value.
+To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"custom_scene": "VALUE"}`.
+
+### Custom effect (text)
+Effect as JSON, e.g. {"effect":"comet","speed":50,"colors":["#ff0000","#0000ff"]}. Effects: breathing, twinkle, rainbow_fade, color_fade, segment_fade, wave, running_wave, hard_switch, marquee, marquee_2, marquee_fast, marquee_reverse, alternating_dim, color_wipe, comet, comet_reverse, fill; speed 1-100; max 8 colors.
+Value will **not** be published in the state.
+It's not possible to read (`/get`) this value.
+To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"custom_effect": "VALUE"}`.
+
+### Pattern (composite)
+Own pattern: a layout or an effect, and the first `colors` of the color pickers.
+Can be set by publishing to `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"pattern": {"mode": "VALUE", "effect": "VALUE", "speed": VALUE, "colors": VALUE, "color_1": VALUE, "color_2": VALUE, "color_3": VALUE, "color_4": VALUE, "color_5": VALUE, "color_6": VALUE, "color_7": VALUE, "color_8": VALUE}}`
+- `mode` (enum): Layout when effect is none allowed values: `stretch`, `gradient`, `repeat`
+- `effect` (enum): Effect (none = static) allowed values: `none`, `breathing`, `twinkle`, `rainbow_fade`, `color_fade`, `segment_fade`, `wave`, `running_wave`, `hard_switch`, `marquee`, `marquee_2`, `marquee_fast`, `marquee_reverse`, `alternating_dim`, `color_wipe`, `comet`, `comet_reverse`, `fill`
+- `speed` (numeric): Effect speed min value is 1, max value is 100
+- `colors` (numeric): Number of colors used min value is 1, max value is 8
+- `color_hs` (composite) 
+- `color_hs` (composite) 
+- `color_hs` (composite) 
+- `color_hs` (composite) 
+- `color_hs` (composite) 
+- `color_hs` (composite) 
+- `color_hs` (composite) 
+- `color_hs` (composite) 
+
+### Music sync (binary)
+Music sync using the built-in microphone.
+Value can be found in the published state on the `music_sync` property.
+To read (`/get`) the value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/get` with payload `{"music_sync": ""}`.
+To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"music_sync": "VALUE"}`.
+If value equals `ON` music sync is ON, if `OFF` OFF.
+
+### Music sync effect (enum)
+Music sync effect.
+Value can be found in the published state on the `music_sync_effect` property.
+To read (`/get`) the value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/get` with payload `{"music_sync_effect": ""}`.
+To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"music_sync_effect": "VALUE"}`.
+The possible values are: `stretch`, `pulse`, `dash`, `flash`.
+
+### Music sync sensitivity (numeric)
+Music sync microphone sensitivity.
+Value can be found in the published state on the `music_sync_sensitivity` property.
+To read (`/get`) the value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/get` with payload `{"music_sync_sensitivity": ""}`.
+To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"music_sync_sensitivity": VALUE}`.
+The minimal value is `0` and the maximum value is `100`.
+The unit of this value is `%`.
+
+### Segment colors (list)
+Set individual segment colors; segments that are not listed are switched off..
+Can be set by publishing to `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"segment_colors": [{"segment": VALUE, "color": VALUE}]}`
+- `segment` (numeric): Segment number (1 is the bottom) min value is 1, max value is 18
+- `color` (composite): RGB color object 
 

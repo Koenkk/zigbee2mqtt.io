@@ -18,7 +18,7 @@ pageClass: device-page
 | Model | VB-RGBTW-A19  |
 | Vendor  | [Control4](/supported-devices/#v=Control4)  |
 | Description | Vibrant RGB tunable white A19 lamp |
-| Exposes | identify, light (state, brightness, color_temp, color_temp_startup, color_xy), effect, power_on_behavior |
+| Exposes | identify, light (state, brightness, color_temp, color_temp_startup, color_xy, level_config), effect, power_on_behavior |
 | Picture | ![Control4 VB-RGBTW-A19](https://www.zigbee2mqtt.io/images/devices/VB-RGBTW-A19.png) |
 
 
@@ -55,7 +55,7 @@ To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/
 The possible values are: `identify`.
 
 ### Light 
-This light supports the following features: `state`, `brightness`, `color_temp`, `color_temp_startup`, `color_xy`.
+This light supports the following features: `state`, `brightness`, `color_temp`, `color_temp_startup`, `color_xy`, `level_config`.
 - `state`: To control the state publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"state": "ON"}`, `{"state": "OFF"}` or `{"state": "TOGGLE"}`. To read the state send a message to `zigbee2mqtt/FRIENDLY_NAME/get` with payload `{"state": ""}`.
                 
 - `brightness`: To control the brightness publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"brightness": VALUE}` where `VALUE` is a number between `0` and `254`. To read the brightness send a message to `zigbee2mqtt/FRIENDLY_NAME/get` with payload `{"brightness": ""}`.

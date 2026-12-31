@@ -18,7 +18,7 @@ pageClass: device-page
 | Model | WZS5  |
 | Vendor  | [Skydance](/supported-devices/#v=Skydance)  |
 | Description | Zigbee 3.0 RGB+CCT LED controller |
-| Exposes | light (state, brightness, color_temp, color_hs), effect, scene_data |
+| Exposes | light (state, brightness, color_temp, color_hs, level_config), effect, scene_data |
 | Picture | ![Skydance WZS5](https://www.zigbee2mqtt.io/images/devices/WZS5.png) |
 | White-label | Skydance WZ5_dim_2 |
 
@@ -79,7 +79,7 @@ The controller always restores its previous state after a power cut, this can't 
 ## Exposes
 
 ### Light 
-This light supports the following features: `state`, `brightness`, `color_temp`, `color_hs`.
+This light supports the following features: `state`, `brightness`, `color_temp`, `color_hs`, `level_config`.
 - `state`: To control the state publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"state": "ON"}`, `{"state": "OFF"}` or `{"state": "TOGGLE"}`. To read the state send a message to `zigbee2mqtt/FRIENDLY_NAME/get` with payload `{"state": ""}`.
                 
 - `brightness`: To control the brightness publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"brightness": VALUE}` where `VALUE` is a number between `0` and `254`. To read the brightness send a message to `zigbee2mqtt/FRIENDLY_NAME/get` with payload `{"brightness": ""}`.

@@ -18,7 +18,7 @@ pageClass: device-page
 | Model | B07KG5KF5R  |
 | Vendor  | [GMY Smart Bulb](/supported-devices/#v=GMY%20Smart%20Bulb)  |
 | Description | GMY Smart bulb, 470lm, vintage dimmable, 2700-6500k, E27 |
-| Exposes | light (state, brightness, color_temp, color_temp_startup), effect, power_on_behavior |
+| Exposes | light (state, brightness, color_temp, color_temp_startup, level_config), effect, power_on_behavior |
 | Picture | ![GMY Smart Bulb B07KG5KF5R](https://www.zigbee2mqtt.io/images/devices/B07KG5KF5R.png) |
 
 
@@ -43,7 +43,7 @@ pageClass: device-page
 ## Exposes
 
 ### Light 
-This light supports the following features: `state`, `brightness`, `color_temp`, `color_temp_startup`.
+This light supports the following features: `state`, `brightness`, `color_temp`, `color_temp_startup`, `level_config`.
 - `state`: To control the state publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"state": "ON"}`, `{"state": "OFF"}` or `{"state": "TOGGLE"}`. To read the state send a message to `zigbee2mqtt/FRIENDLY_NAME/get` with payload `{"state": ""}`.
                 
 - `brightness`: To control the brightness publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"brightness": VALUE}` where `VALUE` is a number between `0` and `254`. To read the brightness send a message to `zigbee2mqtt/FRIENDLY_NAME/get` with payload `{"brightness": ""}`.

@@ -18,7 +18,7 @@ pageClass: device-page
 | Model | S60ZBTPG  |
 | Vendor  | [SONOFF](/supported-devices/#v=SONOFF)  |
 | Description | Zigbee smart plug |
-| Exposes | energy, switch (state), power_on_behavior, network_indicator, current, voltage, power, energy_yesterday, energy_today, energy_month, inching_control_set, outlet_control_protect, overload_protection |
+| Exposes | energy, switch (state), power_on_behavior, child_lock, network_indicator, current, voltage, power, energy_yesterday, energy_today, energy_month, inching_control_set, outlet_control_protect, overload_protection |
 | Picture | ![SONOFF S60ZBTPG](https://www.zigbee2mqtt.io/images/devices/S60ZBTPG.png) |
 
 
@@ -81,6 +81,13 @@ To read (`/get`) the value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME
 To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"power_on_behavior": "VALUE"}`.
 The possible values are: `off`, `on`, `toggle`, `previous`.
 
+### Child lock (binary)
+Enables/disables physical input on the device.
+Value can be found in the published state on the `child_lock` property.
+To read (`/get`) the value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/get` with payload `{"child_lock": ""}`.
+To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"child_lock": "VALUE"}`.
+If value equals `LOCK` child lock is ON, if `UNLOCK` OFF.
+
 ### Network indicator (binary)
 Network indicator settings, turn off/on the blue online status network indicator..
 Value can be found in the published state on the `network_indicator` property.
@@ -135,7 +142,7 @@ Device Inching function Settings. The device will automatically turn off (turn o
 Can be set by publishing to `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"inching_control_set": {"inching_control": "VALUE", "inching_time": VALUE, "inching_mode": "VALUE"}}`
 - `inching_control` (binary): Enable/disable inching function. allowed values: `ENABLE` or `DISABLE`
 - `inching_time` (numeric): Delay time for executing a inching action. min value is 0.5, max value is 3599.5, unit is seconds
-- `inching_mode` (binary): Set inching off or inching on mode. allowed values: `ON` or `OFF`
+- `inching_mode` (binary): Set inching off or inching on mode. OFF: turn off automatically after each turn on. ON: turn on automatically after each turn off. Defaults to ON when omitted. allowed values: `ON` or `OFF`
 
 ### Outlet control protect (binary)
 Outlet overload protection Settings.

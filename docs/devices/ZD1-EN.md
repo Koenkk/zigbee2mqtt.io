@@ -18,7 +18,7 @@ pageClass: device-page
 | Model | ZD1-EN  |
 | Vendor  | [IMOU](/supported-devices/#v=IMOU)  |
 | Description | Door & window sensor |
-| Exposes | alarm, tamper, battery_low, battery |
+| Exposes | contact, tamper, battery_low, battery |
 | Picture | ![IMOU ZD1-EN](https://www.zigbee2mqtt.io/images/devices/ZD1-EN.png) |
 
 
@@ -33,11 +33,11 @@ pageClass: device-page
 
 ## Exposes
 
-### Alarm (binary)
-Indicates whether the alarm is triggered.
-Value can be found in the published state on the `alarm` property.
+### Contact (binary)
+Indicates whether the device is opened or closed.
+Value can be found in the published state on the `contact` property.
 It's not possible to read (`/get`) or write (`/set`) this value.
-If value equals `true` alarm is ON, if `false` OFF.
+If value equals `false` contact is ON, if `true` OFF.
 
 ### Tamper (binary)
 Indicates whether the device is tampered.

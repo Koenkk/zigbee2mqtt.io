@@ -18,7 +18,7 @@ pageClass: device-page
 | Model | MINI-ZBRBS  |
 | Vendor  | [SONOFF](/supported-devices/#v=SONOFF)  |
 | Description | Zigbee smart roller shutter switch |
-| Exposes | cover (state, position), motor_travel_calibration_action, motor_travel_calibration_status, moving, external_trigger_mode, single_switch_mode |
+| Exposes | cover (state, position), motor_travel_calibration_action, motor_travel_calibration_status, moving, external_trigger_mode, motor_reversal, manual_calibration_compensation, manual_calibration_compensation_time, single_switch_mode |
 | Picture | ![SONOFF MINI-ZBRBS](https://www.zigbee2mqtt.io/images/devices/MINI-ZBRBS.png) |
 
 
@@ -80,11 +80,33 @@ It's not possible to write (`/set`) this value.
 The possible values are: `stop`, `forward`, `reverse`.
 
 ### External trigger mode (enum)
-External trigger mode, which can be one of edge, pulse, following(off), following(on). The appropriate triggering mode can be selected according to the type of external switch to achieve a better use experience..
+External trigger mode, which can be one of edge, pulse. The appropriate triggering mode can be selected according to the type of external switch to achieve a better use experience..
 Value can be found in the published state on the `external_trigger_mode` property.
 To read (`/get`) the value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/get` with payload `{"external_trigger_mode": ""}`.
 To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"external_trigger_mode": "VALUE"}`.
-The possible values are: `edge`, `pulse`, `following(off)`, `following(on)`.
+The possible values are: `edge`, `pulse`.
+
+### Motor reversal (binary)
+Reverse the motor direction for both Zigbee commands and external switch controls..
+Value can be found in the published state on the `motor_reversal` property.
+To read (`/get`) the value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/get` with payload `{"motor_reversal": ""}`.
+To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"motor_reversal": "VALUE"}`.
+If value equals `ON` motor reversal is ON, if `OFF` OFF.
+
+### Manual calibration compensation (binary)
+Enable Extra Time in manual calibration mode to add additional runtime when fully opening/closing the blind.
+Value can be found in the published state on the `manual_calibration_compensation` property.
+To read (`/get`) the value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/get` with payload `{"manual_calibration_compensation": ""}`.
+To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"manual_calibration_compensation": "VALUE"}`.
+If value equals `ON` manual calibration compensation is ON, if `OFF` OFF.
+
+### Manual calibration compensation time (numeric)
+Position accuracy with manual calibration may drift slightly over long-term use. Extra Time adds additional runtime to keep the blind opening/closing as expected. When enabled: Actual travel time = Calibrated travel time + Extra time.
+Value can be found in the published state on the `manual_calibration_compensation_time` property.
+To read (`/get`) the value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/get` with payload `{"manual_calibration_compensation_time": ""}`.
+To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"manual_calibration_compensation_time": VALUE}`.
+The minimal value is `0` and the maximum value is `120`.
+The unit of this value is `s`.
 
 ### Single switch mode (binary)
 Single-button pulse mode: both external switch inputs toggle open/close on a short press, and move the curtain until the switch is released on a long press. Only effective while the external trigger mode is pulse..

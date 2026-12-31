@@ -18,7 +18,7 @@ pageClass: device-page
 | Model | TS0210_5oy7cysk  |
 | Vendor  | [ONENUO](/supported-devices/#v=ONENUO)  |
 | Description | Vibration sensor |
-| Exposes | battery, voltage, vibration, sensitivity |
+| Exposes | vibration, sensitivity, battery, voltage |
 | Picture | ![ONENUO TS0210_5oy7cysk](https://www.zigbee2mqtt.io/images/devices/TS0210_5oy7cysk.png) |
 
 
@@ -38,19 +38,6 @@ pageClass: device-page
 
 ## Exposes
 
-### Battery (numeric)
-Remaining battery in %, can take up to 24 hours before reported.
-Value can be found in the published state on the `battery` property.
-It's not possible to read (`/get`) or write (`/set`) this value.
-The minimal value is `0` and the maximum value is `100`.
-The unit of this value is `%`.
-
-### Voltage (numeric)
-Voltage of the battery in millivolts.
-Value can be found in the published state on the `voltage` property.
-It's not possible to read (`/get`) or write (`/set`) this value.
-The unit of this value is `mV`.
-
 ### Vibration (binary)
 Indicates whether the device detected vibration.
 Value can be found in the published state on the `vibration` property.
@@ -63,4 +50,19 @@ Value can be found in the published state on the `sensitivity` property.
 It's not possible to read (`/get`) this value.
 To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"sensitivity": VALUE}`.
 The minimal value is `0` and the maximum value is `50`.
+
+### Battery (numeric)
+Remaining battery in %.
+Value can be found in the published state on the `battery` property.
+To read (`/get`) the value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/get` with payload `{"battery": ""}`.
+It's not possible to write (`/set`) this value.
+The minimal value is `0` and the maximum value is `100`.
+The unit of this value is `%`.
+
+### Voltage (numeric)
+Reported battery voltage in millivolts.
+Value can be found in the published state on the `voltage` property.
+To read (`/get`) the value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/get` with payload `{"voltage": ""}`.
+It's not possible to write (`/set`) this value.
+The unit of this value is `mV`.
 

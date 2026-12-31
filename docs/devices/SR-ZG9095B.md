@@ -66,7 +66,7 @@ Enables/disables physical input on the device.
 Value can be found in the published state on the `child_lock` property.
 To read (`/get`) the value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/get` with payload `{"child_lock": ""}`.
 To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"child_lock": "VALUE"}`.
-If value equals `UNLOCK` child lock is ON, if `LOCK` OFF.
+If value equals `LOCK` child lock is ON, if `UNLOCK` OFF.
 
 ### Lcd brightness (enum)
 OLED brightness when operating the buttons.  Default: Medium..

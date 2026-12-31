@@ -18,7 +18,7 @@ pageClass: device-page
 | Model | ZWSM16-4  |
 | Vendor  | [AVATTO](/supported-devices/#v=AVATTO)  |
 | Description | 4 gang switch module |
-| Exposes | switch (state), countdown, power_on_behavior, switch_type, indicator_mode |
+| Exposes | switch (state), countdown, power_on_behavior, switch_type, indicator_mode, inching_control_set |
 | Picture | ![AVATTO ZWSM16-4](https://www.zigbee2mqtt.io/images/devices/ZWSM16-4.png) |
 
 
@@ -112,4 +112,16 @@ Value can be found in the published state on the `indicator_mode` property.
 To read (`/get`) the value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/get` with payload `{"indicator_mode": ""}`.
 To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"indicator_mode": "VALUE"}`.
 The possible values are: `off`, `off/on`, `on/off`, `on`.
+
+### Inching control set (composite)
+Device Inching function Settings. The device will automatically turn off after each turn on for a specified period of time..
+Can be set by publishing to `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"inching_control_set": {"inching_control_1": "VALUE", "inching_time_1": VALUE, "inching_control_2": "VALUE", "inching_time_2": VALUE, "inching_control_3": "VALUE", "inching_time_3": VALUE, "inching_control_4": "VALUE", "inching_time_4": VALUE}}`
+- `inching_control` (binary): Enable/disable inching function for endpoint 1. allowed values: `ENABLE` or `DISABLE`
+- `inching_time` (numeric): Delay time for executing a inching action for endpoint 1. min value is 1, max value is 65535, unit is seconds
+- `inching_control` (binary): Enable/disable inching function for endpoint 2. allowed values: `ENABLE` or `DISABLE`
+- `inching_time` (numeric): Delay time for executing a inching action for endpoint 2. min value is 1, max value is 65535, unit is seconds
+- `inching_control` (binary): Enable/disable inching function for endpoint 3. allowed values: `ENABLE` or `DISABLE`
+- `inching_time` (numeric): Delay time for executing a inching action for endpoint 3. min value is 1, max value is 65535, unit is seconds
+- `inching_control` (binary): Enable/disable inching function for endpoint 4. allowed values: `ENABLE` or `DISABLE`
+- `inching_time` (numeric): Delay time for executing a inching action for endpoint 4. min value is 1, max value is 65535, unit is seconds
 

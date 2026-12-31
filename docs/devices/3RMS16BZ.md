@@ -18,7 +18,7 @@ pageClass: device-page
 | Model | 3RMS16BZ  |
 | Vendor  | [Third Reality](/supported-devices/#v=Third%20Reality)  |
 | Description | Wireless motion sensor |
-| Exposes | occupancy, battery_low, battery, voltage |
+| Exposes | occupancy, battery_low, battery, voltage, cooldown, siren_zone_id |
 | Picture | ![Third Reality 3RMS16BZ](https://www.zigbee2mqtt.io/images/devices/3RMS16BZ.png) |
 
 
@@ -60,4 +60,19 @@ Voltage of the battery in millivolts.
 Value can be found in the published state on the `voltage` property.
 It's not possible to read (`/get`) or write (`/set`) this value.
 The unit of this value is `mV`.
+
+### Cooldown (numeric)
+Cooldown time between motion detections (seconds, 5–3600, default: 30).
+Value can be found in the published state on the `cooldown` property.
+To read (`/get`) the value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/get` with payload `{"cooldown": ""}`.
+To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"cooldown": VALUE}`.
+The minimal value is `5` and the maximum value is `3600`.
+The unit of this value is `s`.
+
+### Siren zone id (numeric)
+Siren zone ID.
+Value can be found in the published state on the `siren_zone_id` property.
+To read (`/get`) the value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/get` with payload `{"siren_zone_id": ""}`.
+To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"siren_zone_id": VALUE}`.
+The minimal value is `0` and the maximum value is `255`.
 

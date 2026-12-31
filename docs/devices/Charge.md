@@ -81,7 +81,7 @@ Status.
 Value can be found in the published state on the `status` property.
 To read (`/get`) the value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/get` with payload `{"status": ""}`.
 It's not possible to write (`/set`) this value.
-The possible values are: `plugged_out`, `off`, `plugged_in_charging`, `plugged_in_paused`, `plugged_in`, `stopped`.
+The possible values are: `plugged_out`, `off`, `plugged_in_charging`, `plugged_in_paused`, `plugged_in`, `stopped`, `disconnecting`.
 
 ### Start charging (enum)
 Press to start charging.

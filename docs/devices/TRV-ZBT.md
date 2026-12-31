@@ -18,7 +18,7 @@ pageClass: device-page
 | Model | TRV-ZBT  |
 | Vendor  | [SONOFF](/supported-devices/#v=SONOFF)  |
 | Description | Zigbee thermostatic radiator valve |
-| Exposes | climate (occupied_heating_setpoint, local_temperature, local_temperature_calibration, system_mode, running_state), battery, fault_status, screen_direction, child_lock, open_window, frost_protection_temperature, temperature_sensor_select, external_temperature_input, idle_steps, closing_steps, valve_opening_limit_voltage, valve_closing_limit_voltage, valve_motor_running_voltage, heating_valve_position, idle_valve_position, temperature_accuracy, smart_temperature_control, temporary_mode_mode, temporary_mode_duration, temporary_mode_target_temperature, low_battery_valve_state, schedule_active_group, schedule_group_to_edit, weekly_schedule_sunday, weekly_schedule_monday, weekly_schedule_tuesday, weekly_schedule_wednesday, weekly_schedule_thursday, weekly_schedule_friday, weekly_schedule_saturday, remote_temperature_linkage, remote_setpoint_temperature, open_window_detected, heat_percentage_hour, valve_travel_calibration, motor_travel_calibration_status, bluetooth_pairing, bluetooth_pairing_status, read_temperature_control_history, temperature_control_history |
+| Exposes | climate (occupied_heating_setpoint, local_temperature, local_temperature_calibration, system_mode, running_state), battery, voltage, fault_status, screen_direction, child_lock, open_window, frost_protection_temperature, temperature_sensor_select, external_temperature_input, idle_steps, closing_steps, valve_opening_limit_voltage, valve_closing_limit_voltage, valve_motor_running_voltage, heating_valve_position, idle_valve_position, temperature_accuracy, smart_temperature_control, temporary_mode_mode, temporary_mode_duration, temporary_mode_target_temperature, low_battery_valve_state, schedule_active_group, schedule_group_to_edit, weekly_schedule_sunday, weekly_schedule_monday, weekly_schedule_tuesday, weekly_schedule_wednesday, weekly_schedule_thursday, weekly_schedule_friday, weekly_schedule_saturday, remote_temperature_linkage, remote_setpoint_temperature, open_window_detected, heat_percentage_hour, valve_travel_calibration, valve_opening, motor_travel_calibration_status, bluetooth_pairing, bluetooth_pairing_status, read_temperature_control_history, temperature_control_history |
 | Picture | ![SONOFF TRV-ZBT](https://www.zigbee2mqtt.io/images/devices/TRV-ZBT.png) |
 
 
@@ -49,7 +49,6 @@ is in Auto mode (`system_mode: auto`).
   the new target temperature.
 
 In all of the above cases, `system_mode` remains `auto`.
-
 <!-- Notes END: Do not edit below this line -->
 
 
@@ -80,6 +79,13 @@ To read (`/get`) the value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME
 It's not possible to write (`/set`) this value.
 The minimal value is `0` and the maximum value is `100`.
 The unit of this value is `%`.
+
+### Voltage (numeric)
+Reported battery voltage in millivolts.
+Value can be found in the published state on the `voltage` property.
+To read (`/get`) the value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/get` with payload `{"voltage": ""}`.
+It's not possible to write (`/set`) this value.
+The unit of this value is `mV`.
 
 ### Fault status (text)
 Reports the current device fault condition..
@@ -225,14 +231,14 @@ To read (`/get`) the value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME
 To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"low_battery_valve_state": "VALUE"}`.
 The possible values are: `close`, `open_30`.
 
-### Schedule active group (enum)
+### Weekly schedule active group (enum)
 The schedule group currently used in Auto mode..
 Value can be found in the published state on the `schedule_active_group` property.
 To read (`/get`) the value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/get` with payload `{"schedule_active_group": ""}`.
 To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"schedule_active_group": "VALUE"}`.
 The possible values are: `1`, `2`, `3`.
 
-### Schedule group to edit (enum)
+### Weekly schedule edit group (enum)
 Select the schedule group to view or edit its weekly schedule settings..
 Value can be found in the published state on the `schedule_group_to_edit` property.
 To read (`/get`) the value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/get` with payload `{"schedule_group_to_edit": ""}`.
@@ -316,6 +322,14 @@ Value can be found in the published state on the `valve_travel_calibration` prop
 To read (`/get`) the value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/get` with payload `{"valve_travel_calibration": ""}`.
 To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"valve_travel_calibration": "VALUE"}`.
 The possible values are: `calibrate`.
+
+### Valve opening (numeric)
+Current valve opening percentage..
+Value can be found in the published state on the `valve_opening` property.
+To read (`/get`) the value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/get` with payload `{"valve_opening": ""}`.
+It's not possible to write (`/set`) this value.
+The minimal value is `0` and the maximum value is `100`.
+The unit of this value is `%`.
 
 ### Motor travel calibration status (text)
 Motor travel calibration status.

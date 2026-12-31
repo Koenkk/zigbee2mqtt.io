@@ -18,7 +18,7 @@ pageClass: device-page
 | Model | S-ZB-COV1-R251  |
 | Vendor  | [smarli.](/supported-devices/#v=smarli.)  |
 | Description | cover |
-| Exposes | cover (state, position, tilt), power, voltage, current, energy, curtain_type, calibrate, identify |
+| Exposes | moving, cover (state, position, tilt), power, voltage, current, energy, curtain_type, calibrate, identify |
 | Picture | ![smarli. S-ZB-COV1-R251](https://www.zigbee2mqtt.io/images/devices/S-ZB-COV1-R251.png) |
 
 
@@ -57,6 +57,11 @@ pageClass: device-page
 
 
 ## Exposes
+
+### Moving (enum)
+Value can be found in the published state on the `moving` property.
+It's not possible to read (`/get`) or write (`/set`) this value.
+The possible values are: `UP`, `STOP`, `DOWN`.
 
 ### Cover 
 The current state of this cover is in the published state under the `state` property (value is `OPEN` or `CLOSE`).

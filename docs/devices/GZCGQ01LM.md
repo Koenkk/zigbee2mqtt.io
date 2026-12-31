@@ -18,7 +18,7 @@ pageClass: device-page
 | Model | GZCGQ01LM  |
 | Vendor  | [Xiaomi](/supported-devices/#v=Xiaomi)  |
 | Description | Mi light sensor |
-| Exposes | battery, voltage, illuminance |
+| Exposes | battery, voltage, power_outage_count, illuminance |
 | Picture | ![Xiaomi GZCGQ01LM](https://www.zigbee2mqtt.io/images/devices/GZCGQ01LM.png) |
 | White-label | Xiaomi YTC4043GL |
 
@@ -64,6 +64,11 @@ Voltage of the battery in millivolts.
 Value can be found in the published state on the `voltage` property.
 It's not possible to read (`/get`) or write (`/set`) this value.
 The unit of this value is `mV`.
+
+### Power outage count (numeric)
+Number of power outages.
+Value can be found in the published state on the `power_outage_count` property.
+It's not possible to read (`/get`) or write (`/set`) this value.
 
 ### Illuminance (numeric)
 Measured illuminance. 0 = too low to be measured.

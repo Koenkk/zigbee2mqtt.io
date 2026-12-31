@@ -1,6 +1,6 @@
 ---
-title: "EfektaLab EFEKTA_T2_v3_LR control via MQTT"
-description: "Integrate your EfektaLab EFEKTA_T2_v3_LR via Zigbee2MQTT with whatever smart home infrastructure you are using without the vendor's bridge or gateway."
+title: "EFEKTA EFEKTA_T2_v3_LR control via MQTT"
+description: "Integrate your EFEKTA EFEKTA_T2_v3_LR via Zigbee2MQTT with whatever smart home infrastructure you are using without the vendor's bridge or gateway."
 addedAt: 2026-12-01T14:10:59.658Z
 pageClass: device-page
 ---
@@ -11,15 +11,15 @@ pageClass: device-page
 <!-- Do not use h1 or h2 heading within "## Notes"-Section. -->
 <!-- !!!! -->
 
-# EfektaLab EFEKTA_T2_v3_LR
+# EFEKTA EFEKTA_T2_v3_LR
 
 |     |     |
 |-----|-----|
 | Model | EFEKTA_T2_v3_LR  |
-| Vendor  | [EfektaLab](/supported-devices/#v=EfektaLab)  |
+| Vendor  | [EFEKTA](/supported-devices/#v=EFEKTA)  |
 | Description | Temperature smart monitor with two sensors and a signal amplifier, AA batteries |
 | Exposes | identify, temperature, resolution, battery, battery_low, lifetime, reading_interval, smart_sleep, tx_radio_power, config_report_enable, comparison_previous_data, enable_temperature, invert_logic_temperature, high_temperature, low_temperature |
-| Picture | ![EfektaLab EFEKTA_T2_v3_LR](https://www.zigbee2mqtt.io/images/devices/EFEKTA_T2_v3_LR.png) |
+| Picture | ![EFEKTA EFEKTA_T2_v3_LR](https://www.zigbee2mqtt.io/images/devices/EFEKTA_T2_v3_LR.png) |
 
 
 

@@ -18,7 +18,7 @@ pageClass: device-page
 | Model | TS202PIR1-z  |
 | Vendor  | [Tuya](/supported-devices/#v=Tuya)  |
 | Description | ZP01 PIR motion sensor (pvvx/ZigbeeTLc) |
-| Exposes | battery, voltage, occupancy, switch (state), power_on_behavior, pir_timeout, action |
+| Exposes | battery, voltage, occupancy, switch (state), power_on_behavior, pir_timeout, motion_led, action |
 | Picture | ![Tuya TS202PIR1-z](https://www.zigbee2mqtt.io/images/devices/TS202PIR1-z.png) |
 
 
@@ -90,6 +90,13 @@ To read (`/get`) the value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME
 To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"pir_timeout": VALUE}`.
 The minimal value is `0` and the maximum value is `65535`.
 The unit of this value is `s`.
+
+### Motion LED (binary)
+Blink the LED on motion detection. LED feedback for button presses, pairing and identify is not affected. Firmware default ON..
+Value can be found in the published state on the `motion_led` property.
+To read (`/get`) the value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/get` with payload `{"motion_led": ""}`.
+To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"motion_led": "VALUE"}`.
+If value equals `ON` motion LED is ON, if `OFF` OFF.
 
 ### Action (enum)
 Triggered action (e.g. a button click).

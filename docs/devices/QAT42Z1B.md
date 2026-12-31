@@ -18,7 +18,7 @@ pageClass: device-page
 | Model | QAT42Z1B  |
 | Vendor  | [QA](/supported-devices/#v=QA)  |
 | Description | 1 channel scene switch |
-| Exposes | switch (state), backlight_brightness, action |
+| Exposes | switch (state), switch_mode, backlight_brightness, action |
 | Picture | ![QA QAT42Z1B](https://www.zigbee2mqtt.io/images/devices/QAT42Z1B.png) |
 
 
@@ -43,6 +43,13 @@ The current state of this switch is in the published state under the `state` pro
 To control this switch publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"state": "ON"}`, `{"state": "OFF"}` or `{"state": "TOGGLE"}`.
 To read the current state of this switch publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/get` with payload `{"state": ""}`.
 
+### Switch mode (enum)
+Sets the mode of the switch to act as a switch or as a scene.
+Value can be found in the published state on the `switch_mode` property.
+It's not possible to read (`/get`) this value.
+To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"switch_mode": "VALUE"}`.
+The possible values are: `switch`, `scene`.
+
 ### Backlight brightness (numeric)
 Backlight brightness (0-99).
 Value can be found in the published state on the `backlight_brightness` property.
@@ -55,5 +62,5 @@ The unit of this value is `%`.
 Triggered action (e.g. a button click).
 Value can be found in the published state on the `action` property.
 It's not possible to read (`/get`) or write (`/set`) this value.
-The possible values are: `scene_1`.
+The possible values are: `scene_1`, `switch_1_scene`.
 

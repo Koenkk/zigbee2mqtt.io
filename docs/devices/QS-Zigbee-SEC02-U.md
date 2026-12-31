@@ -18,7 +18,7 @@ pageClass: device-page
 | Model | QS-Zigbee-SEC02-U  |
 | Vendor  | [Tuya](/supported-devices/#v=Tuya)  |
 | Description | Zigbee 3.0 smart light switch module 2 gang |
-| Exposes | switch (state), power_on_behavior, switch_type |
+| Exposes | switch (state), power_on_behavior, switch_type, indicator_mode |
 | Picture | ![Tuya QS-Zigbee-SEC02-U](https://www.zigbee2mqtt.io/images/devices/QS-Zigbee-SEC02-U.png) |
 
 
@@ -75,4 +75,11 @@ Value can be found in the published state on the `switch_type` property.
 To read (`/get`) the value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/get` with payload `{"switch_type": ""}`.
 To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"switch_type": "VALUE"}`.
 The possible values are: `toggle`, `state`, `momentary`.
+
+### Indicator mode (enum)
+LED indicator mode.
+Value can be found in the published state on the `indicator_mode` property.
+To read (`/get`) the value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/get` with payload `{"indicator_mode": ""}`.
+It's not possible to write (`/set`) this value.
+The possible values are: `off`, `off/on`, `on/off`, `on`.
 

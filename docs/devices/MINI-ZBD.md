@@ -107,7 +107,7 @@ Device Inching function Settings. The device will automatically turn off (turn o
 Can be set by publishing to `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"inching_control_set": {"inching_control": "VALUE", "inching_time": VALUE, "inching_mode": "VALUE"}}`
 - `inching_control` (binary): Enable/disable inching function. allowed values: `ENABLE` or `DISABLE`
 - `inching_time` (numeric): Delay time for executing a inching action. min value is 0.5, max value is 3599.5, unit is seconds
-- `inching_mode` (binary): Set inching off or inching on mode. allowed values: `ON` or `OFF`
+- `inching_mode` (binary): Set inching off or inching on mode. OFF: turn off automatically after each turn on. ON: turn on automatically after each turn off. Defaults to ON when omitted. allowed values: `ON` or `OFF`
 
 ### Action (enum)
 Triggered action (e.g. a button click).

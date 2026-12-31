@@ -18,7 +18,7 @@ pageClass: device-page
 | Model | SSM-U02  |
 | Vendor  | [Aqara](/supported-devices/#v=Aqara)  |
 | Description | Single switch module T1 (no neutral) |
-| Exposes | switch (state), power_outage_memory, switch_type, power_outage_count, device_temperature |
+| Exposes | switch (state), power_outage_memory, switch_type, power_outage_count, device_temperature, state_change_source |
 | Picture | ![Aqara SSM-U02](https://www.zigbee2mqtt.io/images/devices/SSM-U02.png) |
 
 
@@ -86,4 +86,10 @@ Temperature of the device.
 Value can be found in the published state on the `device_temperature` property.
 It's not possible to read (`/get`) or write (`/set`) this value.
 The unit of this value is `°C`.
+
+### State change source (enum)
+Who made the last state change. manual: a person using the wall switch, zigbee: a remote command (app, automation...), power_restored: the device itself, when the power came back.
+Value can be found in the published state on the `state_change_source` property.
+It's not possible to read (`/get`) or write (`/set`) this value.
+The possible values are: `manual`, `zigbee`, `power_restored`, `unknown`.
 

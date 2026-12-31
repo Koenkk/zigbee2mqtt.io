@@ -18,7 +18,7 @@ pageClass: device-page
 | Model | ZG-204ZV1-z  |
 | Vendor  | [HOBEIAN](/supported-devices/#v=HOBEIAN)  |
 | Description | Millimeter wave motion sensor (pvvx/ZigbeeTLc) |
-| Exposes | battery, voltage, illuminance, occupancy, switch (state), power_on_behavior, fading_time, motion_detection_sensitivity, action |
+| Exposes | battery, voltage, illuminance, occupancy, switch (state), power_on_behavior, fading_time, motion_detection_sensitivity, light_level, illuminance_threshold, illuminance_offset, illuminance_maximum, motion_led, illuminance_measurement_interval, action |
 | Picture | ![HOBEIAN ZG-204ZV1-z](https://www.zigbee2mqtt.io/images/devices/ZG-204ZV1-z.png) |
 
 
@@ -108,6 +108,51 @@ Value can be found in the published state on the `motion_detection_sensitivity` 
 To read (`/get`) the value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/get` with payload `{"motion_detection_sensitivity": ""}`.
 To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"motion_detection_sensitivity": VALUE}`.
 The minimal value is `1` and the maximum value is `254`.
+
+### Light level (enum)
+Illuminance relative to the illuminance threshold.
+Value can be found in the published state on the `light_level` property.
+To read (`/get`) the value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/get` with payload `{"light_level": ""}`.
+It's not possible to write (`/set`) this value.
+The possible values are: `on_target`, `below_target`, `above_target`, `unknown`.
+
+### Illuminance threshold (numeric)
+On motion, "on" is only sent if the illuminance is not above this, 0 disables the check.
+Value can be found in the published state on the `illuminance_threshold` property.
+To read (`/get`) the value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/get` with payload `{"illuminance_threshold": ""}`.
+To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"illuminance_threshold": VALUE}`.
+The minimal value is `0` and the maximum value is `3576000`.
+The unit of this value is `lx`.
+
+### Illuminance offset (numeric)
+Illuminance sensor zero calibration in raw ADC units.
+Value can be found in the published state on the `illuminance_offset` property.
+To read (`/get`) the value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/get` with payload `{"illuminance_offset": ""}`.
+To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"illuminance_offset": VALUE}`.
+The minimal value is `0` and the maximum value is `65535`.
+
+### Illuminance maximum (numeric)
+Reported illuminance at full scale.
+Value can be found in the published state on the `illuminance_maximum` property.
+To read (`/get`) the value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/get` with payload `{"illuminance_maximum": ""}`.
+To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"illuminance_maximum": VALUE}`.
+The minimal value is `0` and the maximum value is `65535`.
+The unit of this value is `lx`.
+
+### Motion LED (binary)
+Blink the LED on motion detection. LED feedback for button presses, pairing and identify is not affected. Firmware default ON..
+Value can be found in the published state on the `motion_led` property.
+To read (`/get`) the value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/get` with payload `{"motion_led": ""}`.
+To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"motion_led": "VALUE"}`.
+If value equals `ON` motion LED is ON, if `OFF` OFF.
+
+### Illuminance measurement interval (numeric)
+Illuminance measurement interval (default 15 seconds).
+Value can be found in the published state on the `illuminance_measurement_interval` property.
+To read (`/get`) the value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/get` with payload `{"illuminance_measurement_interval": ""}`.
+To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"illuminance_measurement_interval": VALUE}`.
+The minimal value is `3` and the maximum value is `40`.
+The unit of this value is `s`.
 
 ### Action (enum)
 Triggered action (e.g. a button click).

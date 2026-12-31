@@ -18,13 +18,12 @@ pageClass: device-page
 | Model | SNZB-02UL  |
 | Vendor  | [SONOFF](/supported-devices/#v=SONOFF)  |
 | Description | E-ink screen temperature and humidity sensor |
-| Exposes | battery, temperature, humidity, dew_point, vpd, remote_sensors_state, remote_temperature, remote_humidity, remote_pressure, periodic_weather_updates, weather, comfort_temperature_min, comfort_temperature_max, temperature_units, comfort_humidity_min, comfort_humidity_max, temperature_calibration, humidity_calibration |
+| Exposes | battery, voltage, temperature, humidity, dew_point, vpd, remote_sensors_state, remote_temperature, remote_humidity, remote_pressure, periodic_weather_updates, weather, comfort_temperature_min, comfort_temperature_max, temperature_units, comfort_humidity_min, comfort_humidity_max, temperature_calibration, humidity_calibration |
 | Picture | ![SONOFF SNZB-02UL](https://www.zigbee2mqtt.io/images/devices/SNZB-02UL.png) |
 
 
 
 <!-- Notes BEGIN: You can edit here. Add "## Notes" headline if not already present. -->
-
 ### Home Assistant configuration
 
 Basic Zigbee2MQTT integration works out of the box. To use the advanced remote
@@ -35,7 +34,6 @@ The device supports weather display, but does not fetch weather data itself. The
 blueprint supplies weather information; to enable the device's four-hour weather
 updates, set `periodic_weather_updates` to `enable` and press the device button
 to save the setting.
-
 <!-- Notes END: Do not edit below this line -->
 
 
@@ -64,6 +62,13 @@ To read (`/get`) the value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME
 It's not possible to write (`/set`) this value.
 The minimal value is `0` and the maximum value is `100`.
 The unit of this value is `%`.
+
+### Voltage (numeric)
+Reported battery voltage in millivolts.
+Value can be found in the published state on the `voltage` property.
+To read (`/get`) the value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/get` with payload `{"voltage": ""}`.
+It's not possible to write (`/set`) this value.
+The unit of this value is `mV`.
 
 ### Temperature (numeric)
 Measured temperature value.
@@ -99,11 +104,11 @@ To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/
 The possible values are: `enable`, `disable`.
 
 ### Remote temperature (numeric)
-Remote temperature value displayed on the E-ink screen. Note: wake up the device by pressing the button on the back before changing this value..
+Remote temperature value displayed on the E-ink screen. Note: Wake up the device by pressing the button on the back before changing this value. The configurable range is -50°C to 60°C. Please ensure the selected value is within the remote sensor's recommended operating temperature range..
 Value can be found in the published state on the `remote_temperature` property.
 It's not possible to read (`/get`) this value.
 To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"remote_temperature": VALUE}`.
-The minimal value is `-20` and the maximum value is `60`.
+The minimal value is `-50` and the maximum value is `60`.
 The unit of this value is `°C`.
 
 ### Remote humidity (numeric)
@@ -111,7 +116,7 @@ Remote humidity value displayed on the E-ink screen. Note: wake up the device by
 Value can be found in the published state on the `remote_humidity` property.
 It's not possible to read (`/get`) this value.
 To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"remote_humidity": VALUE}`.
-The minimal value is `5` and the maximum value is `95`.
+The minimal value is `1` and the maximum value is `99`.
 The unit of this value is `%`.
 
 ### Remote pressure (numeric)

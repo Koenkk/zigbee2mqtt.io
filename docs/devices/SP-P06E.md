@@ -36,6 +36,7 @@ If it flashes purple rapidly, Zigbee is already active and you can pair the plug
 Enable Bluetooth on your phone and open Aqara Home App → Add Accessory. Select the detected plug and tap Switch Protocol → Zigbee. Once the LED flashes purple rapidly, you can pair the plug with Zigbee2MQTT.
 <!-- Notes END: Do not edit below this line -->
 
+
 ## OTA updates
 This device supports OTA updates, for more information see [OTA updates](../guide/usage/ota_updates.md).
 

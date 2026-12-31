@@ -17,7 +17,7 @@ pageClass: device-page
 |-----|-----|
 | Model | ZVL-PRO  |
 | Vendor  | [Nova Digital](/supported-devices/#v=Nova%20Digital)  |
-| Description | Water walve |
+| Description | Water valve |
 | Exposes | switch (state), battery, countdown, work_state, water_once |
 | Picture | ![Nova Digital ZVL-PRO](https://www.zigbee2mqtt.io/images/devices/ZVL-PRO.png) |
 

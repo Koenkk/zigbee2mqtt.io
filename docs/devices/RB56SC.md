@@ -18,7 +18,7 @@ pageClass: device-page
 | Model | RB56SC  |
 | Vendor  | [Acuity Brands Lighting (ABL)](/supported-devices/#v=Acuity%20Brands%20Lighting%20(ABL))  |
 | Description | Juno Retrobasics 4" and 6" LED smart downlight |
-| Exposes | light (state, brightness, color_temp, color_xy), effect, power_on_behavior |
+| Exposes | light (state, brightness, color_temp, color_xy, level_config), effect, power_on_behavior |
 | Picture | ![Acuity Brands Lighting (ABL) RB56SC](https://www.zigbee2mqtt.io/images/devices/RB56SC.png) |
 
 
@@ -43,7 +43,7 @@ pageClass: device-page
 ## Exposes
 
 ### Light 
-This light supports the following features: `state`, `brightness`, `color_temp`, `color_xy`.
+This light supports the following features: `state`, `brightness`, `color_temp`, `color_xy`, `level_config`.
 - `state`: To control the state publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"state": "ON"}`, `{"state": "OFF"}` or `{"state": "TOGGLE"}`. To read the state send a message to `zigbee2mqtt/FRIENDLY_NAME/get` with payload `{"state": ""}`.
                 
 - `brightness`: To control the brightness publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"brightness": VALUE}` where `VALUE` is a number between `0` and `254`. To read the brightness send a message to `zigbee2mqtt/FRIENDLY_NAME/get` with payload `{"brightness": ""}`.

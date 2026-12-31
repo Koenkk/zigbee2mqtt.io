@@ -18,7 +18,7 @@ pageClass: device-page
 | Model | micro-duo  |
 | Vendor  | [Heatzy](/supported-devices/#v=Heatzy)  |
 | Description | Pilot wire controller with relay, energy metering and Bluetooth OTA |
-| Exposes | switch (state), power, energy, pilot_wire_mode, ble_ota_status, ble_ota |
+| Exposes | switch (state), power, energy, device_temperature, overheat_threshold, power_overload_threshold, last_alarm, pilot_wire_mode, ble_ota_status, ble_ota |
 | Picture | ![Heatzy micro-duo](https://www.zigbee2mqtt.io/images/devices/micro-duo.png) |
 
 
@@ -43,6 +43,8 @@ This device supports OTA updates, for more information see [OTA updates](../guid
 * `energy_calibration`: Calibrates the energy value (percentual offset), takes into effect on next report of device. The value must be a number.
 
 * `energy_precision`: Number of digits after decimal point for energy, takes into effect on next report of device. This option can only decrease the precision, not increase it. The value must be a number with a minimum value of `0` and with a maximum value of `3`
+
+* `device_temperature_calibration`: Calibrates the device_temperature value (absolute offset), takes into effect on next report of device. The value must be a number.
 
 * `state_action`: State actions will also be published as 'action' when true (default false). The value must be `true` or `false`
 
@@ -73,6 +75,33 @@ Value can be found in the published state on the `energy_relay` property.
 To read (`/get`) the value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/get` with payload `{"energy_relay": ""}`.
 It's not possible to write (`/set`) this value.
 The unit of this value is `kWh`.
+
+### Device temperature (numeric, relay endpoint)
+Temperature of the device.
+Value can be found in the published state on the `device_temperature_relay` property.
+To read (`/get`) the value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/get` with payload `{"device_temperature_relay": ""}`.
+It's not possible to write (`/set`) this value.
+The unit of this value is `°C`.
+
+### Overheat threshold (numeric)
+Overheat threshold.
+Value can be found in the published state on the `overheat_threshold` property.
+To read (`/get`) the value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/get` with payload `{"overheat_threshold": ""}`.
+It's not possible to write (`/set`) this value.
+The unit of this value is `°C`.
+
+### Power overload threshold (numeric)
+Power overload threshold.
+Value can be found in the published state on the `power_overload_threshold` property.
+To read (`/get`) the value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/get` with payload `{"power_overload_threshold": ""}`.
+It's not possible to write (`/set`) this value.
+The unit of this value is `W`.
+
+### Last alarm (enum)
+Last alarm reported by the device.
+Value can be found in the published state on the `last_alarm` property.
+It's not possible to read (`/get`) or write (`/set`) this value.
+The possible values are: `power_overload`, `overheat`.
 
 ### Pilot wire mode (enum, pilot_wire endpoint)
 Pilot wire mode.

@@ -105,7 +105,7 @@ The possible values are: `positive`, `negative`.
 Triggered action (e.g. a button click).
 Value can be found in the published state on the `action` property.
 It's not possible to read (`/get`) or write (`/set`) this value.
-The possible values are: `single_l1`, `double_l1`, `triple_l1`, `quadruple_l1`, `5_click_l1`, `6_click_l1`, `7_click_l1`, `hold_l1`, `release_l1`, `single_l2`, `double_l2`, `triple_l2`, `quadruple_l2`, `5_click_l2`, `6_click_l2`, `7_click_l2`, `hold_l2`, `release_l2`, `single_l3`, `double_l3`, `triple_l3`, `quadruple_l3`, `5_click_l3`, `6_click_l3`, `7_click_l3`, `hold_l3`, `release_l3`, `single_l4`, `double_l4`, `triple_l4`, `quadruple_l4`, `5_click_l4`, `6_click_l4`, `7_click_l4`, `hold_l4`, `release_l4`.
+The possible values are: `single_l1`, `double_l1`, `triple_l1`, `quadruple_l1`, `5_click_l1`, `6_click_l1`, `7_click_l1`, `hold_l1`, `release_l1`, `single_l2`, `double_l2`, `triple_l2`, `quadruple_l2`, `5_click_l2`, `6_click_l2`, `7_click_l2`, `hold_l2`, `release_l2`, `single_l3`, `double_l3`, `triple_l3`, `quadruple_l3`, `5_click_l3`, `6_click_l3`, `7_click_l3`, `hold_l3`, `release_l3`.
 
 ### Action duration (numeric)
 Triggered action duration in seconds.

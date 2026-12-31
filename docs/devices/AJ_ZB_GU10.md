@@ -18,7 +18,7 @@ pageClass: device-page
 | Model | AJ_ZB_GU10  |
 | Vendor  | [Ajax Online](/supported-devices/#v=Ajax%20Online)  |
 | Description | Smart Zigbee pro GU10 spotlight bulb |
-| Exposes | light (state, brightness, color_temp, color_temp_startup, color_xy), power_on_behavior |
+| Exposes | light (state, brightness, color_temp, color_temp_startup, color_xy, level_config), power_on_behavior |
 | Power consumption | [View power profile on Powercalc](https://library.powercalc.nl/profiles/ajax-online/aj-zb-gu10) |
 | Picture | ![Ajax Online AJ_ZB_GU10](https://www.zigbee2mqtt.io/images/devices/AJ_ZB_GU10.png) |
 
@@ -44,7 +44,7 @@ pageClass: device-page
 ## Exposes
 
 ### Light 
-This light supports the following features: `state`, `brightness`, `color_temp`, `color_temp_startup`, `color_xy`.
+This light supports the following features: `state`, `brightness`, `color_temp`, `color_temp_startup`, `color_xy`, `level_config`.
 - `state`: To control the state publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"state": "ON"}`, `{"state": "OFF"}` or `{"state": "TOGGLE"}`. To read the state send a message to `zigbee2mqtt/FRIENDLY_NAME/get` with payload `{"state": ""}`.
                 
 - `brightness`: To control the brightness publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"brightness": VALUE}` where `VALUE` is a number between `0` and `254`. To read the brightness send a message to `zigbee2mqtt/FRIENDLY_NAME/get` with payload `{"brightness": ""}`.

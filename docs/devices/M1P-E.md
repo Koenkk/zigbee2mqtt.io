@@ -117,7 +117,7 @@ occupied to unoccupied delay.
 Value can be found in the published state on the `unoccupied_delay` property.
 To read (`/get`) the value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/get` with payload `{"unoccupied_delay": ""}`.
 To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"unoccupied_delay": VALUE}`.
-The minimal value is `5` and the maximum value is `3600`.
+The minimal value is `30` and the maximum value is `1800`.
 The unit of this value is `s`.
 
 ### Radar detection max range (numeric)

@@ -18,7 +18,7 @@ pageClass: device-page
 | Model | TOWSMR1-40A-A  |
 | Vendor  | [Chayo](/supported-devices/#v=Chayo)  |
 | Description | Single-phase multifunction RCBO (DIN Module) |
-| Exposes | switch (state), temperature, current, power, voltage, energy, event, over_voltage_setting, over_voltage_threshold, under_voltage_setting, under_voltage_threshold, temperature_setting, temperature_threshold, over_power_setting, over_power_threshold, auto_reclosing, restore_default, overcurrent_recloser, leakage_recloser, overpower_recloser, over_current_setting, over_current_threshold |
+| Exposes | switch (state), temperature, current, power, voltage, energy, event, over_voltage_setting, over_voltage_threshold, under_voltage_setting, under_voltage_threshold, temperature_setting, temperature_threshold, over_power_setting, over_power_threshold, auto_reclosing, restore_default, overcurrent_recloser, leakage_recloser, overpower_recloser, power_on_behavior, over_current_setting, over_current_threshold |
 | Picture | ![Chayo TOWSMR1-40A-A](https://www.zigbee2mqtt.io/images/devices/TOWSMR1-40A-A.png) |
 
 
@@ -195,6 +195,13 @@ Value can be found in the published state on the `overpower_recloser` property.
 It's not possible to read (`/get`) this value.
 To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"overpower_recloser": "VALUE"}`.
 If value equals `ON` overpower Recloser is ON, if `OFF` OFF.
+
+### Power-on behavior (enum)
+Controls the behavior when the device is powered on after power loss.
+Value can be found in the published state on the `power_on_behavior` property.
+It's not possible to read (`/get`) this value.
+To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"power_on_behavior": "VALUE"}`.
+The possible values are: `off`, `previous`, `on`.
 
 ### Over current setting (enum)
 Over current setting.

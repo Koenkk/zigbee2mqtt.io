@@ -18,7 +18,7 @@ pageClass: device-page
 | Model | ZG-204ZS-z  |
 | Vendor  | [HOBEIAN](/supported-devices/#v=HOBEIAN)  |
 | Description | Dual PIR and mmWave radar presence and luminance sensor (pvvx/ZigbeeTLc) |
-| Exposes | battery, voltage, illuminance, occupancy, motion, presence, presence_state, switch (state), power_on_behavior, fading_time, zone1_motion_threshold, zone1_still_threshold, zone2_motion_threshold, zone2_still_threshold, zone3_motion_threshold, zone3_still_threshold, radar_trigger_scans, action |
+| Exposes | battery, voltage, illuminance, occupancy, motion, presence, presence_state, switch (state), power_on_behavior, fading_time, zone1_motion_threshold, zone1_still_threshold, zone2_motion_threshold, zone2_still_threshold, zone3_motion_threshold, zone3_still_threshold, radar_trigger_scans, radar_enable, light_level, illuminance_threshold, illuminance_offset, illuminance_maximum, illuminance_measurement_interval, motion_led, action |
 | Picture | ![HOBEIAN ZG-204ZS-z](https://www.zigbee2mqtt.io/images/devices/ZG-204ZS-z.png) |
 
 
@@ -166,6 +166,58 @@ Value can be found in the published state on the `radar_trigger_scans` property.
 To read (`/get`) the value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/get` with payload `{"radar_trigger_scans": ""}`.
 To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"radar_trigger_scans": VALUE}`.
 The minimal value is `1` and the maximum value is `10`.
+
+### Radar enable (binary)
+Enable the mmWave radar. OFF: PIR only, the radar is never powered, which saves battery. Firmware default ON..
+Value can be found in the published state on the `radar_enable` property.
+To read (`/get`) the value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/get` with payload `{"radar_enable": ""}`.
+To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"radar_enable": "VALUE"}`.
+If value equals `ON` radar enable is ON, if `OFF` OFF.
+
+### Light level (enum)
+Illuminance relative to the illuminance threshold.
+Value can be found in the published state on the `light_level` property.
+To read (`/get`) the value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/get` with payload `{"light_level": ""}`.
+It's not possible to write (`/set`) this value.
+The possible values are: `on_target`, `below_target`, `above_target`, `unknown`.
+
+### Illuminance threshold (numeric)
+On motion, "on" is only sent if the illuminance is not above this, 0 disables the check.
+Value can be found in the published state on the `illuminance_threshold` property.
+To read (`/get`) the value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/get` with payload `{"illuminance_threshold": ""}`.
+To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"illuminance_threshold": VALUE}`.
+The minimal value is `0` and the maximum value is `3576000`.
+The unit of this value is `lx`.
+
+### Illuminance offset (numeric)
+Illuminance sensor zero calibration in raw ADC units.
+Value can be found in the published state on the `illuminance_offset` property.
+To read (`/get`) the value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/get` with payload `{"illuminance_offset": ""}`.
+To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"illuminance_offset": VALUE}`.
+The minimal value is `0` and the maximum value is `65535`.
+
+### Illuminance maximum (numeric)
+Reported illuminance at full scale.
+Value can be found in the published state on the `illuminance_maximum` property.
+To read (`/get`) the value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/get` with payload `{"illuminance_maximum": ""}`.
+To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"illuminance_maximum": VALUE}`.
+The minimal value is `0` and the maximum value is `65535`.
+The unit of this value is `lx`.
+
+### Illuminance measurement interval (numeric)
+Illuminance measurement interval (default 20 seconds).
+Value can be found in the published state on the `illuminance_measurement_interval` property.
+To read (`/get`) the value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/get` with payload `{"illuminance_measurement_interval": ""}`.
+To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"illuminance_measurement_interval": VALUE}`.
+The minimal value is `3` and the maximum value is `60`.
+The unit of this value is `s`.
+
+### Motion LED (binary)
+Blink the LED on motion detection. LED feedback for button presses, pairing and identify is not affected. Firmware default ON..
+Value can be found in the published state on the `motion_led` property.
+To read (`/get`) the value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/get` with payload `{"motion_led": ""}`.
+To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"motion_led": "VALUE"}`.
+If value equals `ON` motion LED is ON, if `OFF` OFF.
 
 ### Action (enum)
 Triggered action (e.g. a button click).

@@ -17,8 +17,8 @@ pageClass: device-page
 |-----|-----|
 | Model | ZSS-S01-GWM-C-MS  |
 | Vendor  | [Moes](/supported-devices/#v=Moes)  |
-| Description | Door/window alarm sensor |
-| Exposes | contact, battery, voltage, tamper, battery_low |
+| Description | Door/window sensor |
+| Exposes | contact, battery, voltage, battery_low |
 | Picture | ![Moes ZSS-S01-GWM-C-MS](https://www.zigbee2mqtt.io/images/devices/ZSS-S01-GWM-C-MS.png) |
 
 
@@ -51,12 +51,6 @@ Voltage of the battery in millivolts.
 Value can be found in the published state on the `voltage` property.
 It's not possible to read (`/get`) or write (`/set`) this value.
 The unit of this value is `mV`.
-
-### Tamper (binary)
-Indicates whether the device is tampered.
-Value can be found in the published state on the `tamper` property.
-It's not possible to read (`/get`) or write (`/set`) this value.
-If value equals `true` tamper is ON, if `false` OFF.
 
 ### Battery low (binary)
 Indicates if the battery of this device is almost empty.

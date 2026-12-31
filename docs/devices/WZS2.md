@@ -18,7 +18,7 @@ pageClass: device-page
 | Model | WZS2  |
 | Vendor  | [Skydance](/supported-devices/#v=Skydance)  |
 | Description | Zigbee 3.0 CCT LED controller |
-| Exposes | light (state, brightness, color_temp), do_not_disturb, color_power_on_behavior, effect, scene_data |
+| Exposes | light (state, brightness, color_temp, level_config), do_not_disturb, color_power_on_behavior, effect, scene_data |
 | Picture | ![Skydance WZS2](https://www.zigbee2mqtt.io/images/devices/WZS2.png) |
 
 
@@ -77,7 +77,7 @@ When `do_not_disturb` is enabled and the light was switched off before a power c
 ## Exposes
 
 ### Light 
-This light supports the following features: `state`, `brightness`, `color_temp`.
+This light supports the following features: `state`, `brightness`, `color_temp`, `level_config`.
 - `state`: To control the state publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"state": "ON"}`, `{"state": "OFF"}` or `{"state": "TOGGLE"}`. To read the state send a message to `zigbee2mqtt/FRIENDLY_NAME/get` with payload `{"state": ""}`.
                 
 - `brightness`: To control the brightness publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"brightness": VALUE}` where `VALUE` is a number between `0` and `254`. To read the brightness send a message to `zigbee2mqtt/FRIENDLY_NAME/get` with payload `{"brightness": ""}`.

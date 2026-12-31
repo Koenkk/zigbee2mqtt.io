@@ -20,7 +20,7 @@ pageClass: device-page
 | Description | Zigbee LED Controller W (pro) |
 | Exposes | light (state, brightness), effect, power_on_behavior, identify |
 | Picture | ![Gledopto GL-C-009P](https://www.zigbee2mqtt.io/images/devices/GL-C-009P.png) |
-| White-label | Gledopto GL-C-009P_mini |
+| White-label | Gledopto GL-C-009P_mini, Gledopto GL-C-203P |
 
 
 

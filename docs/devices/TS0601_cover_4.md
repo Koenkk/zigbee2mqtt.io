@@ -18,7 +18,7 @@ pageClass: device-page
 | Model | TS0601_cover_4  |
 | Vendor  | [Tuya](/supported-devices/#v=Tuya)  |
 | Description | Cover |
-| Exposes | cover (state, position), motor_direction, motor_speed, opening_mode, set_upper_limit, set_bottom_limit, factory_reset |
+| Exposes | cover (state, position), motor_direction, motor_speed, moving, opening_mode, set_upper_limit, set_bottom_limit, factory_reset |
 | Picture | ![Tuya TS0601_cover_4](https://www.zigbee2mqtt.io/images/devices/TS0601_cover_4.png) |
 
 
@@ -58,6 +58,12 @@ It's not possible to read (`/get`) this value.
 To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"motor_speed": VALUE}`.
 The minimal value is `0` and the maximum value is `255`.
 The unit of this value is `rpm`.
+
+### Moving (enum)
+Motor movement, also when using the physical button.
+Value can be found in the published state on the `moving` property.
+It's not possible to read (`/get`) or write (`/set`) this value.
+The possible values are: `UP`, `STOP`, `DOWN`.
 
 ### Opening mode (enum)
 Opening mode.

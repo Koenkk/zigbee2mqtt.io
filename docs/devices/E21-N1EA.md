@@ -18,7 +18,7 @@ pageClass: device-page
 | Model | E21-N1EA  |
 | Vendor  | [Sengled](/supported-devices/#v=Sengled)  |
 | Description | Smart LED multicolor A19 bulb |
-| Exposes | light (state, brightness, color_temp, color_temp_startup, color_xy), power, energy |
+| Exposes | light (state, brightness, color_temp, color_temp_startup, color_xy, level_config), power, energy |
 | Picture | ![Sengled E21-N1EA](https://www.zigbee2mqtt.io/images/devices/E21-N1EA.png) |
 
 
@@ -57,7 +57,7 @@ This device supports OTA updates, for more information see [OTA updates](../guid
 ## Exposes
 
 ### Light 
-This light supports the following features: `state`, `brightness`, `color_temp`, `color_temp_startup`, `color_xy`.
+This light supports the following features: `state`, `brightness`, `color_temp`, `color_temp_startup`, `color_xy`, `level_config`.
 - `state`: To control the state publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"state": "ON"}`, `{"state": "OFF"}` or `{"state": "TOGGLE"}`. To read the state send a message to `zigbee2mqtt/FRIENDLY_NAME/get` with payload `{"state": ""}`.
                 
 - `brightness`: To control the brightness publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"brightness": VALUE}` where `VALUE` is a number between `0` and `254`. To read the brightness send a message to `zigbee2mqtt/FRIENDLY_NAME/get` with payload `{"brightness": ""}`.

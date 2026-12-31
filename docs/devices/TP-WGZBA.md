@@ -18,7 +18,7 @@ pageClass: device-page
 | Model | TP-WGZBA  |
 | Vendor  | [SONOFF](/supported-devices/#v=SONOFF)  |
 | Description | Zigbee thermostat panel |
-| Exposes | climate (occupied_heating_setpoint, local_temperature, local_temperature_calibration, system_mode, running_state), child_lock, open_window, open_window_detected, frost_protection_temperature, schedule_active_group, schedule_group_to_edit, weekly_schedule_sunday, weekly_schedule_monday, weekly_schedule_tuesday, weekly_schedule_wednesday, weekly_schedule_thursday, weekly_schedule_friday, weekly_schedule_saturday, temporary_mode_mode, temporary_mode_duration, temporary_mode_target_temperature, temperature_sensor_select, external_temperature_input, hysteresis_low, hysteresis_high, hydronic_underfloor_heating_relay_output, boiler_dry_contact_output, ntc_temperature, ntc_sensor_status, ntc_overheat_protection, ntc_overheat_protection_temperature, radar_detection, radar_sensitivity, radar_do_not_disturb, radar_do_not_disturb_period, standby_brightness, active_brightness, night_mode, night_mode_period, night_brightness, bluetooth_pairing, read_temperature_control_history, temperature_control_history, factory_reset |
+| Exposes | climate (occupied_heating_setpoint, local_temperature, local_temperature_calibration, system_mode, running_state), child_lock, open_window, open_window_detected, frost_protection_temperature, schedule_active_group, schedule_group_to_edit, weekly_schedule_sunday, weekly_schedule_monday, weekly_schedule_tuesday, weekly_schedule_wednesday, weekly_schedule_thursday, weekly_schedule_friday, weekly_schedule_saturday, temporary_mode_mode, temporary_mode_duration, temporary_mode_target_temperature, temperature_sensor_select, external_temperature_input, hysteresis_low, hysteresis_high, anti_stuck, anti_stuck_day, anti_stuck_time, anti_stuck_duration, holiday_enabled, holiday_start_time, holiday_end_time, holiday_target_temperature, hydronic_underfloor_heating_relay_output, boiler_dry_contact_output, ntc_temperature, ntc_sensor_status, ntc_overheat_protection, ntc_overheat_protection_temperature, radar_detection, occupancy_timeout, radar_sensitivity, radar_do_not_disturb, radar_do_not_disturb_period, occupancy, screen_temperature_display, standby_brightness, active_brightness, night_mode, night_mode_period, night_brightness, bluetooth_pairing, read_temperature_control_history, temperature_control_history, factory_reset |
 | Picture | ![SONOFF TP-WGZBA](https://www.zigbee2mqtt.io/images/devices/TP-WGZBA.png) |
 
 
@@ -37,6 +37,8 @@ This device supports OTA updates, for more information see [OTA updates](../guid
 *[How to use device type specific configuration](../guide/configuration/devices-groups.md#specific-device-options)*
 
 * `thermostat_unit`: Controls the temperature unit of the thermostat (default celsius). The value must be one of `celsius`, `fahrenheit`
+
+* `no_occupancy_since`: Sends a message after the last time no occupancy (occupancy: false) was detected. When setting this for example to [10, 60] a `{"no_occupancy_since": 10}` will be sent after 10 seconds and a `{"no_occupancy_since": 60}` after 60 seconds. The value must be a list of numbers.
 
 
 ## Exposes
@@ -187,6 +189,61 @@ To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/
 The minimal value is `0` and the maximum value is `2.6`.
 The unit of this value is `°C`.
 
+### Valve anti-sticking (binary)
+Helps prevent the valve from sticking after long periods of inactivity. When enabled, the thermostat turns on its 3 A powered relay output once a week for the set duration. Use this feature only if a thermal actuator is connected to this output..
+Value can be found in the published state on the `anti_stuck` property.
+To read (`/get`) the value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/get` with payload `{"anti_stuck": ""}`.
+To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"anti_stuck": "VALUE"}`.
+If value equals `ON` valve anti-sticking is ON, if `OFF` OFF.
+
+### Valve anti-sticking day (enum)
+Choose the day of the week for the cycle..
+Value can be found in the published state on the `anti_stuck_day` property.
+To read (`/get`) the value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/get` with payload `{"anti_stuck_day": ""}`.
+To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"anti_stuck_day": "VALUE"}`.
+The possible values are: `sunday`, `monday`, `tuesday`, `wednesday`, `thursday`, `friday`, `saturday`.
+
+### Valve anti-sticking start time (text)
+Set the start time in 24-hour format (HH:mm)..
+Value can be found in the published state on the `anti_stuck_time` property.
+To read (`/get`) the value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/get` with payload `{"anti_stuck_time": ""}`.
+To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"anti_stuck_time": "VALUE"}`.
+
+### Valve anti-sticking duration (numeric)
+Set how long the relay output stays on, in minutes..
+Value can be found in the published state on the `anti_stuck_duration` property.
+To read (`/get`) the value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/get` with payload `{"anti_stuck_duration": ""}`.
+To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"anti_stuck_duration": VALUE}`.
+The minimal value is `1` and the maximum value is `30`.
+The unit of this value is `min`.
+
+### Holiday mode (binary)
+When enabled, the thermostat applies your holiday heating settings at the scheduled start time and resumes normal heating control at the scheduled end time. The thermostat screen displays HO while holiday mode is active..
+Value can be found in the published state on the `holiday_enabled` property.
+To read (`/get`) the value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/get` with payload `{"holiday_enabled": ""}`.
+To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"holiday_enabled": VALUE}`.
+If value equals `true` holiday mode is ON, if `false` OFF.
+
+### Holiday begin time (text)
+Enter the local date and time when Holiday mode starts (YYYY-MM-DDTHH:mm)..
+Value can be found in the published state on the `holiday_start_time` property.
+To read (`/get`) the value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/get` with payload `{"holiday_start_time": ""}`.
+To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"holiday_start_time": "VALUE"}`.
+
+### Holiday end time (text)
+Enter the local date and time when Holiday mode ends (YYYY-MM-DDTHH:mm). The end time must be after the start time..
+Value can be found in the published state on the `holiday_end_time` property.
+To read (`/get`) the value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/get` with payload `{"holiday_end_time": ""}`.
+To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"holiday_end_time": "VALUE"}`.
+
+### Holiday mode target temperature (numeric)
+Set the temperature to maintain during the holiday.
+Value can be found in the published state on the `holiday_target_temperature` property.
+To read (`/get`) the value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/get` with payload `{"holiday_target_temperature": ""}`.
+To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"holiday_target_temperature": VALUE}`.
+The minimal value is `5` and the maximum value is `30`.
+The unit of this value is `°C`.
+
 ### Hydronic underfloor heating relay output (enum)
 Select how the 3 A relay operates. Normally open (NO): The output is powered during heating and unpowered when heating stops. Normally closed (NC): The output is unpowered during heating and powered when heating stops..
 Value can be found in the published state on the `hydronic_underfloor_heating_relay_output` property.
@@ -228,12 +285,20 @@ To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/
 The minimal value is `20` and the maximum value is `50`.
 The unit of this value is `°C`.
 
-### Radar detection (binary)
+### Radar detection switch (binary)
 Enable or disable radar presence detection..
 Value can be found in the published state on the `radar_detection` property.
 To read (`/get`) the value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/get` with payload `{"radar_detection": ""}`.
 To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"radar_detection": "VALUE"}`.
-If value equals `enable` radar detection is ON, if `disable` OFF.
+If value equals `enable` radar detection switch is ON, if `disable` OFF.
+
+### Occupancy hold time (numeric)
+Set how many seconds the status stays Occupied after the radar stops detecting anyone. If you turn off radar detection while the status is Occupied, it changes to Clear once the hold time expires..
+Value can be found in the published state on the `occupancy_timeout` property.
+To read (`/get`) the value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/get` with payload `{"occupancy_timeout": ""}`.
+To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"occupancy_timeout": VALUE}`.
+The minimal value is `10` and the maximum value is `3600`.
+The unit of this value is `s`.
 
 ### Radar sensitivity (enum)
 Radar detection sensitivity..
@@ -243,17 +308,31 @@ To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/
 The possible values are: `low`, `medium`, `high`.
 
 ### Radar do not disturb (binary)
-Do not wake the screen automatically when presence is detected during the configured period..
+Prevent radar detection from waking the screen automatically during the do-not-disturb period..
 Value can be found in the published state on the `radar_do_not_disturb` property.
 To read (`/get`) the value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/get` with payload `{"radar_do_not_disturb": ""}`.
 To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"radar_do_not_disturb": "VALUE"}`.
 If value equals `enable` radar do not disturb is ON, if `disable` OFF.
 
 ### Radar do not disturb period (text)
-During the scheduled period, presence detection will not wake the screen automatically. Format: HH:mm-HH:mm, e.g. 00:00-06:00..
+Period when radar detection does not wake the screen automatically. Format: HH:mm-HH:mm, e.g. 00:00-06:00..
 Value can be found in the published state on the `radar_do_not_disturb_period` property.
 To read (`/get`) the value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/get` with payload `{"radar_do_not_disturb_period": ""}`.
 To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"radar_do_not_disturb_period": "VALUE"}`.
+
+### Occupancy (binary)
+Shows Occupied when the thermostat’s radar detects someone within range. Presence detection is paused when radar detection is disabled or Radar Do Not Disturb is active..
+Value can be found in the published state on the `occupancy` property.
+To read (`/get`) the value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/get` with payload `{"occupancy": ""}`.
+It's not possible to write (`/set`) this value.
+If value equals `true` occupancy is ON, if `false` OFF.
+
+### Screen temperature display (enum)
+Choose whether the screen shows the room temperature or the set temperature. The screen shows the room temperature by default. Press the thermostat button twice to switch between the two..
+Value can be found in the published state on the `screen_temperature_display` property.
+To read (`/get`) the value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/get` with payload `{"screen_temperature_display": ""}`.
+To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"screen_temperature_display": "VALUE"}`.
+The possible values are: `ambient_temperature`, `target_temperature`.
 
 ### Standby brightness (numeric)
 Screen brightness when the device is idle..

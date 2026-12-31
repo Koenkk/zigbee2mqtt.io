@@ -19,6 +19,7 @@ pageClass: device-page
 | Vendor  | [Bosch](/supported-devices/#v=Bosch)  |
 | Description | Smart plug compact [+M] |
 | Exposes | switch (state), power_on_behavior, led_brightness, energy_saving_mode_enabled, energy_saving_mode_threshold, energy_saving_mode_timer, power, energy, produced_energy, reset_energy_meters |
+| Power consumption | [View power profile on Powercalc](https://library.powercalc.nl/profiles/bosch/bsp-fd) |
 | Picture | ![Bosch BSP-FD](https://www.zigbee2mqtt.io/images/devices/BSP-FD.png) |
 
 

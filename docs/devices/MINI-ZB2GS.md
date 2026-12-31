@@ -118,14 +118,14 @@ Device Inching function Settings. The device will automatically turn off (turn o
 Can be set by publishing to `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"inching_control_set_l1": {"inching_control_l1": "VALUE", "inching_time_l1": VALUE, "inching_mode_l1": "VALUE"}}`
 - `inching_control` (binary): Enable/disable inching function. allowed values: `ENABLE` or `DISABLE`
 - `inching_time` (numeric): Delay time for executing a inching action. min value is 0.5, max value is 3599.5, unit is seconds
-- `inching_mode` (binary): Set inching off or inching on mode. allowed values: `ON` or `OFF`
+- `inching_mode` (binary): Set inching off or inching on mode. OFF: turn off automatically after each turn on. ON: turn on automatically after each turn off. Defaults to ON when omitted. allowed values: `ON` or `OFF`
 
 ### Inching control set (composite, l2 endpoint)
 Device Inching function Settings. The device will automatically turn off (turn on) after each turn on (turn off) for a specified period of time..
 Can be set by publishing to `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"inching_control_set_l2": {"inching_control_l2": "VALUE", "inching_time_l2": VALUE, "inching_mode_l2": "VALUE"}}`
 - `inching_control` (binary): Enable/disable inching function. allowed values: `ENABLE` or `DISABLE`
 - `inching_time` (numeric): Delay time for executing a inching action. min value is 0.5, max value is 3599.5, unit is seconds
-- `inching_mode` (binary): Set inching off or inching on mode. allowed values: `ON` or `OFF`
+- `inching_mode` (binary): Set inching off or inching on mode. OFF: turn off automatically after each turn on. ON: turn on automatically after each turn off. Defaults to ON when omitted. allowed values: `ON` or `OFF`
 
 ### Network indicator (binary)
 Network indicator settings, turn off/on the blue online status network indicator..

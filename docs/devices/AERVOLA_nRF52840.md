@@ -1,7 +1,7 @@
 ---
-title: "Custom devices (DiY) AirWick_nRF52840 control via MQTT"
-description: "Integrate your Custom devices (DiY) AirWick_nRF52840 via Zigbee2MQTT with whatever smart home infrastructure you are using without the vendor's bridge or gateway."
-addedAt: 2026-10-31T19:31:40.326Z
+title: "Custom devices (DiY) AERVOLA_nRF52840 control via MQTT"
+description: "Integrate your Custom devices (DiY) AERVOLA_nRF52840 via Zigbee2MQTT with whatever smart home infrastructure you are using without the vendor's bridge or gateway."
+addedAt: 2026-12-31T16:51:17.943Z
 pageClass: device-page
 ---
 
@@ -11,15 +11,15 @@ pageClass: device-page
 <!-- Do not use h1 or h2 heading within "## Notes"-Section. -->
 <!-- !!!! -->
 
-# Custom devices (DiY) AirWick_nRF52840
+# Custom devices (DiY) AERVOLA_nRF52840
 
 |     |     |
 |-----|-----|
-| Model | AirWick_nRF52840  |
+| Model | AERVOLA_nRF52840  |
 | Vendor  | [Custom devices (DiY)](/supported-devices/#v=Custom%20devices%20(DiY))  |
-| Description | AirWick smart aerosol dispenser |
+| Description | Smart Zigbee aerosol dispenser |
 | Exposes | spray, mode, schedule_info, battery_v, battery, spray_duration_ms, auto_interval_min, program_mon_enabled, program_mon_start, program_mon_end, program_mon_interval_min, program_tue_enabled, program_tue_start, program_tue_end, program_tue_interval_min, program_wed_enabled, program_wed_start, program_wed_end, program_wed_interval_min, program_thu_enabled, program_thu_start, program_thu_end, program_thu_interval_min, program_fri_enabled, program_fri_start, program_fri_end, program_fri_interval_min, program_sat_enabled, program_sat_start, program_sat_end, program_sat_interval_min, program_sun_enabled, program_sun_start, program_sun_end, program_sun_interval_min, timezone_hours, spray_count, reset_counter, last_spray_reason, last_spray_time, next_spray_time, time_valid |
-| Picture | ![Custom devices (DiY) AirWick_nRF52840](https://www.zigbee2mqtt.io/images/devices/AirWick_nRF52840.png) |
+| Picture | ![Custom devices (DiY) AERVOLA_nRF52840](https://www.zigbee2mqtt.io/images/devices/AERVOLA_nRF52840.png) |
 
 
 

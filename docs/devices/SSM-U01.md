@@ -18,7 +18,7 @@ pageClass: device-page
 | Model | SSM-U01  |
 | Vendor  | [Aqara](/supported-devices/#v=Aqara)  |
 | Description | Single switch module T1 (with neutral) |
-| Exposes | switch (state), energy, power, device_temperature, power_outage_memory, power_outage_count, switch_type, voltage, current |
+| Exposes | switch (state), energy, power, device_temperature, power_outage_memory, power_outage_count, switch_type, voltage, current, state_change_source |
 | Picture | ![Aqara SSM-U01](https://www.zigbee2mqtt.io/images/devices/SSM-U01.png) |
 
 
@@ -121,4 +121,10 @@ Instantaneous measured electrical current.
 Value can be found in the published state on the `current` property.
 It's not possible to read (`/get`) or write (`/set`) this value.
 The unit of this value is `A`.
+
+### State change source (enum)
+Who made the last state change. manual: a person using the wall switch, zigbee: a remote command (app, automation...), power_restored: the device itself, when the power came back.
+Value can be found in the published state on the `state_change_source` property.
+It's not possible to read (`/get`) or write (`/set`) this value.
+The possible values are: `manual`, `zigbee`, `power_restored`, `unknown`.
 

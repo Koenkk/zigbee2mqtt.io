@@ -19,6 +19,7 @@ pageClass: device-page
 | Vendor  | [Nous](/supported-devices/#v=Nous)  |
 | Description | Outdoor smart socket |
 | Exposes | switch (state), countdown, power_outage_memory, switch_type_button, indicator_mode, power, current, voltage, energy, child_lock, identify |
+| Power consumption | [View power profile on Powercalc](https://library.powercalc.nl/profiles/nous/a6z) |
 | Picture | ![Nous A6Z](https://www.zigbee2mqtt.io/images/devices/A6Z.png) |
 
 

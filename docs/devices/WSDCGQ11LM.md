@@ -18,7 +18,7 @@ pageClass: device-page
 | Model | WSDCGQ11LM  |
 | Vendor  | [Aqara](/supported-devices/#v=Aqara)  |
 | Description | Temperature and humidity sensor |
-| Exposes | battery, temperature, humidity, pressure, voltage |
+| Exposes | battery, temperature, humidity, pressure, voltage, power_outage_count |
 | Picture | ![Aqara WSDCGQ11LM](https://www.zigbee2mqtt.io/images/devices/WSDCGQ11LM.png) |
 
 
@@ -99,4 +99,9 @@ Voltage of the battery in millivolts.
 Value can be found in the published state on the `voltage` property.
 It's not possible to read (`/get`) or write (`/set`) this value.
 The unit of this value is `mV`.
+
+### Power outage count (numeric)
+Number of power outages.
+Value can be found in the published state on the `power_outage_count` property.
+It's not possible to read (`/get`) or write (`/set`) this value.
 

@@ -275,13 +275,13 @@ Value can be found in the published state on the `days_profile_next_calendar` pr
 It's not possible to read (`/get`) or write (`/set`) this value.
 
 ### CCAIN (numeric)
-Point n of the withdrawn active load curve.
+Point n of the injected active load curve.
 Value can be found in the published state on the `injected_active_load_n` property.
 It's not possible to read (`/get`) or write (`/set`) this value.
 The unit of this value is `W`.
 
 ### CCAIN-1 (numeric)
-Point n-1 of the withdrawn active load curve.
+Point n-1 of the injected active load curve.
 Value can be found in the published state on the `injected_active_load_n1` property.
 It's not possible to read (`/get`) or write (`/set`) this value.
 The unit of this value is `W`.
@@ -456,7 +456,7 @@ It's not possible to read (`/get`) or write (`/set`) this value.
 
 ### MOTDETAT (text)
 Meter Status Word.
-Value can be found in the published state on the `MOTDETAT` property.
+Value can be found in the published state on the `mot_d_etat` property.
 It's not possible to read (`/get`) or write (`/set`) this value.
 
 ### HHPHC (numeric)

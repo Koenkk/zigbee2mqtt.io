@@ -18,7 +18,7 @@ pageClass: device-page
 | Model | GDSD12LM  |
 | Vendor  | [Aqara](/supported-devices/#v=Aqara)  |
 | Description | Track light V1 |
-| Exposes | light (state, brightness, color_temp, color_temp_startup), effect, power_on_behavior, power, voltage, current, energy, identify |
+| Exposes | light (state, brightness, color_temp, color_temp_startup, level_config), effect, power_on_behavior, power, voltage, current, energy, identify |
 | Picture | ![Aqara GDSD12LM](https://www.zigbee2mqtt.io/images/devices/GDSD12LM.png) |
 | White-label | Aqara GDGSD13LM |
 
@@ -62,7 +62,7 @@ pageClass: device-page
 ## Exposes
 
 ### Light 
-This light supports the following features: `state`, `brightness`, `color_temp`, `color_temp_startup`.
+This light supports the following features: `state`, `brightness`, `color_temp`, `color_temp_startup`, `level_config`.
 - `state`: To control the state publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"state": "ON"}`, `{"state": "OFF"}` or `{"state": "TOGGLE"}`. To read the state send a message to `zigbee2mqtt/FRIENDLY_NAME/get` with payload `{"state": ""}`.
                 
 - `brightness`: To control the brightness publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"brightness": VALUE}` where `VALUE` is a number between `0` and `254`. To read the brightness send a message to `zigbee2mqtt/FRIENDLY_NAME/get` with payload `{"brightness": ""}`.
