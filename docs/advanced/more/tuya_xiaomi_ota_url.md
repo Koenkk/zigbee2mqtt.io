@@ -13,7 +13,7 @@ If you know there is an update available, but you are unable to follow the steps
 A lot of these devices share update identifiers ("manufacturer code" and "image type").  
 To prevent conflicts, we must lock each update to the unique "model id" or "manufacturer name".
 
-Some Tuya devices (`TS0601`, datapoint-driven) have 2 MCUs: a Tuya module running the main device logic, and a Zigbee module for networking. Currently, only the Zigbee module can be updated with Zigbee2MQTT.
+Some Tuya devices (`TS0601`, datapoint-driven) have 2 MCUs: a Tuya module running the main device logic, and a Zigbee module for networking. Currently, only the Zigbee module can be updated with Zigbee2MQTT itself. The unofficial extension [z2m-tuya-mcu-ota](https://github.com/andi-at-1/z2m-tuya-mcu-ota) can update the Tuya module of some devices. The log of the gateway shows the links for both: `"type":9` is the Tuya module, `"type":3` the Zigbee module.
 
 Aqara updates sometimes have mistakes in the OTA files. This was seen on some switches:  
 The update has a wrong "file version", and Zigbee2MQTT thinks it's a downgrade. More info in [this thread](https://github.com/Koenkk/zigbee2mqtt/issues/31318).
