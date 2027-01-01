@@ -28,6 +28,12 @@ pageClass: device-page
 
 ### Pairing
 To pair this device you have to install the device via its installation code. The installation code can be obtained by scanning the QR-code on the inside of the battery cover with your smartphone. Then get the device into pairing mode. In zigbee2mqtt navigate to  "Settings" --> "Tools" and click on "Add install code". Paste the code you got from the QR-code and confirm by clicking "OK", then ensure permit joining is active. Wait for your device to be joined.
+
+**Warning**: If you are not using one of the common Zigbee channels you will have trouble pairing this device. The original Bosch Smart Home Controller support channels 11, 14, 15, 20, 25. These will most likely also work with the BSEN-M. So if you have trouble pairing the device (you will not see anything in the logs at all) check your Zigbee channel!
+
+
+### Factory resetting
+To factory reset the device remove the battery cage. While pressing and holding the device's back/tamper button, insert the battery cage. As soon as the device's LED is starting to blink orange, release the button and press and hold it again until the device's LED is lighting up green. The device will reboot. [Watch on YouTube](https://www.youtube.com/watch?v=rEgb-Jv0C8M)
 <!-- Notes END: Do not edit below this line -->
 
 
