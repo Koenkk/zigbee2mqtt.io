@@ -31,6 +31,16 @@ pageClass: device-page
 To put the device in pairing mode, hold the reset button for 5 seconds. The LED light should blink quickly and it makes a beep sound once paired.
 
 Some users required waiting until the pet feeder performs two audible beeps before turning pairing on in z2m for the device to join the mesh.
+
+If the feeder fails to join after migration to a different Zigbee network, and its LED flashes briefly before returning to solid blue or turning off, try the following power-on reset procedure:
+
+1. Disconnect USB power and remove any backup batteries.
+2. Hold the reset button for about 10 seconds, then release it.
+3. Enable joining in Zigbee2MQTT.
+4. Hold the reset button while reconnecting USB power.
+5. Continue holding the button through startup until the LED flashes and the feeder beeps.
+
+Verify that the device is successfully interviewed in Zigbee2MQTT. Check and restore the feeding schedule and other settings before relying on scheduled feeding.
 <!-- Notes END: Do not edit below this line -->
 
 
