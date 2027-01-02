@@ -6,14 +6,14 @@ export default {
             .substr(1)
             .split('&')
             .map((pairs) => pairs.split('='))
+            .filter(([k, v]) => k.length > 0 && v !== undefined && v.length > 0)
             .map(([k, v]) => {
                 if (this.arrayKeys.includes(k)) {
                     return [k, v.split(',').map((val) => decodeURIComponent(val))];
                 } else {
                     return [k, decodeURIComponent(v)];
                 }
-            })
-            .filter(([k, v]) => k.length > 0 && v.length > 0);
+            });
         return Object.fromEntries(entries);
     },
 
