@@ -328,11 +328,11 @@ advanced:
 - Default: `true`
 - <span style="color: red">Restart required to be effective</span>
 
-    ### log_syslog
+### log_syslog
 
-    syslog (enabled)
+syslog (enabled)
 
-    #### host
+#### host
 
 The host running syslogd, defaults to localhost.
 
