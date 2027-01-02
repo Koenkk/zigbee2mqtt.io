@@ -63,14 +63,6 @@ identity_effect:
   color: red # allowed: 'default', 'red', 'green', 'blue', 'lightblue', 'yellow', 'pink', 'white'
 \`\`\`
 `;
-    } else if (option.type === 'composite' && option.property === 'simulated_brightness') {
-        extra = `Example:
-\`\`\`yaml
-simulated_brightness:
-  delta: 20 # delta per interval, default = 20
-  interval: 200 # interval in milliseconds, default = 200
-\`\`\`
-`;
     } else if (option.type === 'composite' && option.property === 'battery_voltage_range') {
         extra = `Example:
 \`\`\`yaml
