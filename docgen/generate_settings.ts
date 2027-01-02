@@ -159,11 +159,11 @@ ${groupProperties(property.properties, newParents, property.required, definition
                     const others = property.oneOf?.filter((one) => typeof one === 'object' && !one.properties) || [];
 
                     nestedElements.push(`
-    ${'#'.repeat(parents.length + 2)} ${key}
+${'#'.repeat(parents.length + 2)} ${key}
 
-    ${oneOf.title || property.title || ''}
+${oneOf.title || property.title || ''}
 
-    ${groupProperties(oneOf.properties, newParents, oneOf.required, definitions).join('\r\n')}`);
+${groupProperties(oneOf.properties, newParents, oneOf.required, definitions).join('\r\n')}`);
 
                     for (const other of others) {
                         // override default (in parent, not in oneOf)
