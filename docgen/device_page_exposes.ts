@@ -47,8 +47,8 @@ function compositeDocs(composite: Composite) {
             ft = `allowed values: ${feature.values.map((v) => `\`${v}\``).join(', ')}`;
         } else if (feature.type === 'numeric') {
             ft = [
-                feature.value_min ? `min value is ${feature.value_min}` : null,
-                feature.value_max ? `max value is ${feature.value_max}` : null,
+                feature.value_min !== undefined ? `min value is ${feature.value_min}` : null,
+                feature.value_max !== undefined ? `max value is ${feature.value_max}` : null,
                 feature.unit ? `unit is ${feature.unit}` : null,
             ]
                 .filter((e) => e)
@@ -274,10 +274,10 @@ function getExposeDocs(expose: Expose, definition: Definition) {
                 `  - HSB space (hue, saturation, brightness): \`{"color": {"h": H, "s": S, "b": B}}\` e.g. \`{"color":{"h":360,"s":100,"b":100}}\` or \`{"color": {"hsb": "H,S,B"}}\` e.g. \`{"color":{"hsb":"360,100,100"}}\``,
             );
             lines.push(
-                `  - HSV space (hue, saturation, value):\`{"color": {"h": H, "s": S, "v": V}}\` e.g. \`{"color":{"h":360,"s":100,"v":100}}\` or \`{"color": {"hsv": "H,S,V"}}\` e.g. \`{"color":{"hsv":"360,100,100"}}\``,
+                `  - HSV space (hue, saturation, value): \`{"color": {"h": H, "s": S, "v": V}}\` e.g. \`{"color":{"h":360,"s":100,"v":100}}\` or \`{"color": {"hsv": "H,S,V"}}\` e.g. \`{"color":{"hsv":"360,100,100"}}\``,
             );
             lines.push(
-                `  - HSL space (hue, saturation, lightness)\`{"color": {"h": H, "s": S, "l": L}}\` e.g. \`{"color":{"h":360,"s":100,"l":100}}\` or \`{"color": {"hsl": "H,S,L"}}\` e.g. \`{"color":{"hsl":"360,100,100"}}\``,
+                `  - HSL space (hue, saturation, lightness): \`{"color": {"h": H, "s": S, "l": L}}\` e.g. \`{"color":{"h":360,"s":100,"l":100}}\` or \`{"color": {"hsl": "H,S,L"}}\` e.g. \`{"color":{"hsl":"360,100,100"}}\``,
             );
         }
 
@@ -341,7 +341,7 @@ function getExposeDocs(expose: Expose, definition: Definition) {
             }
 
             lines.push(`}`);
-            lines.push(`\`\`\`\``);
+            lines.push(`\`\`\``);
         }
     } else if (expose.type === 'climate') {
         const readGet = (expose: Feature) => {
@@ -395,14 +395,13 @@ function getExposeDocs(expose: Expose, definition: Definition) {
 
         const localTemperatureCalibration = expose.features.find((e) => e.name === 'local_temperature_calibration');
         if (localTemperatureCalibration) {
-            assert(localTemperature, `climate local_temperature feature should be present when local_temperature_calibration is present`);
             assert(localTemperatureCalibration.type === 'numeric', `climate local_temperature_calibration feature should be numeric`);
-            let line = `- \`${localTemperatureCalibration.name}\`: ${localTemperatureCalibration.description}. To control publish a message to topic \`zigbee2mqtt/FRIENDLY_NAME/set\` with payload \`{"${localTemperatureCalibration.property}": VALUE}.\``;
-            if (localTemperature.access & access.GET) {
-                line += `To read send a message to \`zigbee2mqtt/FRIENDLY_NAME/get\` with payload \`{"${localTemperature.property}": ""}\`.`;
+            let line = `- \`${localTemperatureCalibration.name}\`: ${localTemperatureCalibration.description}. To control publish a message to topic \`zigbee2mqtt/FRIENDLY_NAME/set\` with payload \`{"${localTemperatureCalibration.property}": VALUE}\`.`;
+            if (localTemperatureCalibration.access & access.GET) {
+                line += ` To read send a message to \`zigbee2mqtt/FRIENDLY_NAME/get\` with payload \`{"${localTemperatureCalibration.property}": ""}\`.`;
             }
             if (localTemperatureCalibration.value_min !== undefined) {
-                line += `The minimal value is \`${localTemperatureCalibration.value_min}\` and the maximum value is \`${localTemperatureCalibration.value_max}\` with a step size of \`${localTemperatureCalibration.value_step}\`.`;
+                line += ` The minimal value is \`${localTemperatureCalibration.value_min}\` and the maximum value is \`${localTemperatureCalibration.value_max}\` with a step size of \`${localTemperatureCalibration.value_step}\`.`;
             }
 
             lines.push(line);
